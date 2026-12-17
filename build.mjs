@@ -1,0 +1,415 @@
+// Static site builder for Lucas's St. George guide.
+// node build.mjs  ->  dist/
+// Content: src/content/places/*.md (grown-up guides) + src/stories/*.json (Lucas's books)
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { marked } from 'marked';
+import YAML from 'yaml';
+
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
+const BASE = process.env.BASE ?? '/stg_attractions/';
+const OUT = path.join(ROOT, 'dist');
+const SITE = 'Lucas & Desi Explore St. George';
+const VERSION = Date.now().toString(36);
+
+const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const url = p => BASE + p.replace(/^\//, '');
+const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
+const write = (p, s) => { const f = path.join(OUT, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };
+const exists = p => fs.existsSync(path.join(ROOT, p));
+
+// ---------- load content ----------
+function parsePlace(file) {
+  const raw = read(`src/content/places/${file}`).replace(/\r\n/g, '\n');
+  const m = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  if (!m) throw new Error(`No front matter in ${file}`);
+  const data = YAML.parse(m[1]);
+  const sections = {};
+  for (const part of m[2].split(/^## /m).slice(1)) {
+    const nl = part.indexOf('\n');
+    sections[part.slice(0, nl).trim().toLowerCase()] = part.slice(nl + 1).trim();
+  }
+  return { ...data, sections };
+}
+const sec = (p, name) => p.sections[name] ?? '';
+const bullets = md => md.split('\n').filter(l => /^\s*[-*] /.test(l)).map(l => l.replace(/^\s*[-*] /, '').trim());
+
+const places = fs.readdirSync(path.join(ROOT, 'src/content/places')).filter(f => f.endsWith('.md')).map(parsePlace);
+const stories = {};
+for (const p of places) {
+  const f = `src/stories/${p.slug}.json`;
+  if (exists(f)) stories[p.slug] = JSON.parse(read(f));
+}
+const order = JSON.parse(read('src/order.json'));
+places.sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
+
+const img = (slug, name) => url(`img/${slug}/${name}.webp`);
+const coverOf = p => (stories[p.slug] && exists(`public/img/${p.slug}/cover.webp`)) ? img(p.slug, 'cover') : url('img/site/desi.webp');
+
+// ---------- layout ----------
+const nav = active => `
+<header class="top">
+  <a class="brand" href="${url('')}"><img src="${url('img/site/desi-head.webp')}" alt="" width="40" height="40"><span>Lucas &amp; Desi</span></a>
+  <nav>
+    <a href="${url('')}#places"${active === 'places' ? ' aria-current="page"' : ''}>Places</a>
+    <a href="${url('map/')}"${active === 'map' ? ' aria-current="page"' : ''}>Map</a>
+    <a href="${url('passport/')}"${active === 'passport' ? ' aria-current="page"' : ''}>Passport</a>
+  </nav>
+</header>`;
+
+const footer = () => `
+<footer class="foot band">
+  <img src="${url('img/site/desi.webp')}" alt="" width="96" height="96">
+  <p>Made with love for Lucas, Christmas 2026.<br>Facts last checked December 2026. Fees, hours and road conditions change, so check the official links before a big trip.</p>
+</footer>`;
+
+const page = ({ title, desc = '', body, active = '', bodyClass = '', head = '' }) => `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#7cc3e8">
+<link rel="manifest" href="${url('manifest.webmanifest')}">
+<link rel="icon" href="${url('img/site/icon-192.png')}">
+<link rel="apple-touch-icon" href="${url('img/site/icon-192.png')}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="${url('site.css')}?v=${VERSION}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:image" content="${url('img/site/hero.webp')}">
+${head}
+</head>
+<body class="${bodyClass}">
+${body}
+<script>window.BASE=${JSON.stringify(BASE)};window.PLACES=${JSON.stringify(places.map(p => ({ slug: p.slug, title: p.title, cover: coverOf(p) })))};</script>
+<script src="${url('site.js')}?v=${VERSION}" defer></script>
+</body>
+</html>`;
+
+// ---------- home ----------
+const groups = [
+  { name: 'Right in town', note: 'Under 15 minutes. Perfect for a morning before nap.', test: m => m < 15 },
+  { name: 'A short drive', note: 'Fifteen to forty minutes. Pack snacks.', test: m => m >= 15 && m <= 40 },
+  { name: 'Big day trips', note: 'Worth the car seat time. Plan around naps.', test: m => m > 40 },
+];
+
+const card = p => `
+<a class="card" href="${url(`places/${p.slug}/`)}" data-slug="${p.slug}">
+  <span class="card-img"><img src="${coverOf(p)}" alt="" loading="lazy" width="600" height="400"><span class="stamp-badge" hidden>Visited</span></span>
+  <span class="card-body">
+    <strong>${esc(p.title)}</strong>
+    <span>${esc(p.tagline)}</span>
+    <small>${esc(p.town)} · ${p.driveMinutes} min drive · ${esc(p.timeNeeded)}</small>
+  </span>
+</a>`;
+
+const home = page({
+  title: SITE,
+  desc: 'A guide to St. George, Utah for Lucas and his grown-ups, with picture books for every stop.',
+  active: 'home',
+  bodyClass: 'home',
+  body: `${nav('home')}
+<main>
+<section class="hero">
+  <img class="hero-art" src="${url('img/site/hero.webp')}" alt="Desi the desert tortoise looking out over the red cliffs of St. George" width="1600" height="900">
+  <div class="hero-text">
+    <h1>Lucas &amp; Desi explore St.&nbsp;George</h1>
+    <p>Twelve adventures around St. George, each with a guide for the grown-ups and a picture book for Lucas.</p>
+    <a class="btn" href="#places">Pick an adventure</a>
+  </div>
+</section>
+
+<section class="band hello">
+  <img src="${url('img/site/desi-wave.webp')}" alt="Desi waving hello" width="320" height="320">
+  <div>
+    <h2>Hi Lucas! I'm Desi.</h2>
+    <p>I'm a desert tortoise, and the red hills around your house are my home too. Desert tortoises have lived here for a very, very long time, longer than the roads and the houses and even the pioneers. I know all the best places: where the ducks swim, where the dinosaurs walked, and where the sand is soft and red.</p>
+    <p>Grab your grown-ups. Let's go see!</p>
+  </div>
+</section>
+
+<section class="band how">
+  <h2>How this guide works</h2>
+  <ol class="steps">
+    <li><img src="${url('img/site/step-read.webp')}" alt="" loading="lazy"><strong>Grown-ups read up</strong><span>Each place has the story behind it, the numbers worth knowing, and the practical stuff: fees, parking, shade, bathrooms, and toddler-sized trails.</span></li>
+    <li><img src="${url('img/site/step-book.webp')}" alt="" loading="lazy"><strong>Read Lucas's book</strong><span>A short picture book for every place. Read it at home before you go, then open it on your phone at the spot and find things together.</span></li>
+    <li><img src="${url('img/site/step-stamp.webp')}" alt="" loading="lazy"><strong>Collect a stamp</strong><span>Tap "We went here!" to stamp Lucas's passport with the date and a little memory of the day.</span></li>
+  </ol>
+</section>
+
+<section class="band places" id="places">
+  <h2>Pick an adventure</h2>
+  <p class="passport-progress" hidden></p>
+  ${groups.map(g => {
+    const list = places.filter(p => g.test(p.driveMinutes));
+    return list.length ? `<h3>${g.name}</h3><p class="group-note">${g.note}</p><div class="grid">${list.map(card).join('')}</div>` : '';
+  }).join('')}
+</section>
+
+<section class="band note" id="note">
+  <div class="letter">
+    <h2>A note for Lucas</h2>
+    <p>Merry Christmas, little buddy. You live in one of the most beautiful corners of the whole world: red rocks, black lava, white cliffs, and a sky that goes on forever. I made you this guide so you and your mom and dad can go find it all, one adventure at a time.</p>
+    <p>Some day you'll be too big for picture books. I hope you never get too big for adventures.</p>
+    <p class="sign">Love,<br>Uncle Jacob</p>
+  </div>
+</section>
+</main>
+${footer()}`,
+});
+write('index.html', home);
+
+// ---------- place pages ----------
+const strollerLabel = { yes: 'Stroller friendly', partly: 'Stroller in parts', no: 'Bring a carrier' };
+const shadeLabel = { little: 'Little shade', some: 'Some shade', lots: 'Lots of shade' };
+
+function numbers(md) {
+  return bullets(md).map(b => {
+    const m = b.match(/^\*\*(.+?)\*\*\s*[-–—:]?\s*(.*)$/);
+    return m ? `<li><b>${marked.parseInline(m[1])}</b><span>${marked.parseInline(m[2])}</span></li>` : `<li><span>${marked.parseInline(b)}</span></li>`;
+  }).join('');
+}
+
+places.forEach((p, i) => {
+  const story = stories[p.slug];
+  const prev = places[(i - 1 + places.length) % places.length];
+  const next = places[(i + 1) % places.length];
+  const spot = bullets(sec(p, 'things lucas can spot'));
+  const facts = [
+    ['Drive', p.driveMinutes ? `${p.driveMinutes} min from downtown` : 'Right downtown'],
+    ['Time', p.timeNeeded],
+    ['Best months', Array.isArray(p.bestSeasons) ? p.bestSeasons.join(', ') : p.bestSeasons],
+    ['Best time', p.bestTime],
+  ];
+  const tags = [strollerLabel[p.stroller], shadeLabel[p.shade], p.changingTable && /^yes/i.test(p.changingTable) ? 'Changing table' : null].filter(Boolean);
+  const body = `${nav('places')}
+<main class="place" data-slug="${p.slug}">
+<section class="place-hero">
+  <img src="${coverOf(p)}" alt="" width="1600" height="1000">
+  <div class="place-hero-text">
+    <p class="crumb"><a href="${url('')}#places">All places</a> · ${esc(p.town)}</p>
+    <h1>${esc(p.title)}</h1>
+    <p class="tagline">${esc(p.tagline)}</p>
+    <div class="actions">
+      ${story ? `<a class="btn" href="${url(`places/${p.slug}/book/`)}">Read Lucas's book</a>` : ''}
+      <button class="btn ghost stamp-btn" type="button" id="stamp-${p.slug}">We went here!</button>
+    </div>
+  </div>
+</section>
+
+<section class="band facts">
+  <dl>${facts.filter(f => f[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+  <ul class="tags">${tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+</section>
+
+<div class="band two-col">
+  <article class="prose">
+    <h2>The story</h2>
+    ${marked.parse(sec(p, 'the story'))}
+  </article>
+  <aside class="numbers">
+    <h2>By the numbers</h2>
+    <ul>${numbers(sec(p, 'by the numbers'))}</ul>
+  </aside>
+</div>
+
+<section class="band lucas-band">
+  <div class="prose">
+    <h2>With Lucas</h2>
+    ${marked.parse(sec(p, 'with lucas'))}
+  </div>
+  ${spot.length ? `<div class="spot">
+    <h3>Spot it!</h3>
+    <p>Things to find together. Tap each one when Lucas sees it.</p>
+    <ul>${spot.map((s, k) => `<li><label><input type="checkbox" id="spot-${p.slug}-${k}"> <span>${marked.parseInline(s)}</span></label></li>`).join('')}</ul>
+  </div>` : ''}
+</section>
+
+<div class="band two-col">
+  <article class="prose">
+    <h2>Plan your visit</h2>
+    ${marked.parse(sec(p, 'plan your visit'))}
+    <h3>The practical bits</h3>
+    <dl class="practical">
+      ${[['Cost', p.cost], ['Hours', p.hours], ['Parking', p.parking], ['Reservations', p.reservations], ['Strollers', p.strollerNote], ['Restrooms', p.restrooms], ['Changing table', p.changingTable], ['Water', p.water], ['Dogs', p.dogs]].filter(x => x[1]).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}
+    </dl>
+  </article>
+  <aside class="dont-miss">
+    <h2>Don't miss</h2>
+    <ul>${bullets(sec(p, "don't miss")).map(b => `<li>${marked.parseInline(b)}</li>`).join('')}</ul>
+    <h3>Links</h3>
+    <ul class="links">
+      <li><a href="${esc(p.officialUrl)}" rel="noopener" target="_blank">Official website</a></li>
+      ${(p.links || []).map(l => `<li><a href="${esc(l.url)}" rel="noopener" target="_blank">${esc(l.label)}</a></li>`).join('')}
+      <li><a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(p.mapsQuery || `${p.title}, ${p.town}, Utah`)}" rel="noopener" target="_blank">Directions</a></li>
+    </ul>
+    <p class="checked">Last checked ${esc(p.lastChecked)}.</p>
+  </aside>
+</div>
+
+${story ? `<section class="band book-teaser">
+  <a href="${url(`places/${p.slug}/book/`)}">
+    <img src="${img(p.slug, 'p1')}" alt="" loading="lazy" width="800" height="530">
+    <span><small>Lucas's book</small><strong>${esc(story.title)}</strong><span class="btn">Open the book</span></span>
+  </a>
+</section>` : ''}
+
+<nav class="band pager">
+  <a href="${url(`places/${prev.slug}/`)}"><small>Previous</small>${esc(prev.title)}</a>
+  <a href="${url(`places/${next.slug}/`)}"><small>Next</small>${esc(next.title)}</a>
+</nav>
+</main>
+<dialog id="stamp-dialog">
+  <form method="dialog">
+    <h2>Stamp the passport</h2>
+    <label for="stamp-date">When did you go?</label>
+    <input type="date" id="stamp-date" required>
+    <label for="stamp-note">A little memory (optional)</label>
+    <textarea id="stamp-note" rows="3" placeholder="Lucas laughed at the ducks..."></textarea>
+    <div class="actions"><button class="btn" value="save" id="stamp-save">Stamp it</button><button class="btn ghost" value="cancel" formnovalidate>Cancel</button></div>
+  </form>
+</dialog>
+${footer()}`;
+  write(`places/${p.slug}/index.html`, page({ title: `${p.title} · ${SITE}`, desc: p.tagline, body, active: 'places' }));
+
+  // ---------- book ----------
+  if (story) {
+    const pages = [
+      { cover: true, img: img(p.slug, 'cover'), text: story.title },
+      ...story.pages.map((pg, k) => ({ img: img(p.slug, `p${k + 1}`), text: pg.text, cue: pg.cue })),
+      { end: true, img: url('img/site/desi-wave.webp'), text: story.end || 'The end. Bye-bye! See you next time, Lucas!' },
+    ];
+    const bookBody = `
+<main class="book" data-slug="${p.slug}">
+  <div class="book-bar">
+    <a class="book-x" href="${url(`places/${p.slug}/`)}" aria-label="Back to ${esc(p.title)}">&larr;</a>
+    <span class="book-count" aria-live="polite"></span>
+    <button class="book-full" type="button" id="book-full" aria-label="Full screen">⤢</button>
+  </div>
+  <div class="pages">
+  ${pages.map((pg, k) => `
+    <section class="bpage${pg.cover ? ' cover' : ''}${pg.end ? ' end' : ''}" data-i="${k}"${k ? ' hidden' : ''}>
+      <div class="bimg"><img src="${pg.img}" alt="" ${k > 1 ? 'loading="lazy"' : ''} width="1200" height="800"></div>
+      <div class="btext">
+        ${pg.cover ? `<small>A book for Lucas</small><h1>${esc(pg.text)}</h1>` : `<p>${esc(pg.text)}</p>`}
+        ${pg.cue ? `<p class="cue">${esc(pg.cue)}</p>` : ''}
+        ${pg.end ? `<button class="btn stamp-btn" type="button" id="stamp-end-${p.slug}">We went here! Stamp it</button>` : ''}
+      </div>
+    </section>`).join('')}
+  </div>
+  <button class="turn prev" type="button" id="turn-prev" aria-label="Previous page"></button>
+  <button class="turn next" type="button" id="turn-next" aria-label="Next page"></button>
+</main>
+<dialog id="stamp-dialog">
+  <form method="dialog">
+    <h2>Stamp the passport</h2>
+    <label for="stamp-date">When did you go?</label>
+    <input type="date" id="stamp-date" required>
+    <label for="stamp-note">A little memory (optional)</label>
+    <textarea id="stamp-note" rows="3"></textarea>
+    <div class="actions"><button class="btn" value="save" id="stamp-save">Stamp it</button><button class="btn ghost" value="cancel" formnovalidate>Cancel</button></div>
+  </form>
+</dialog>`;
+    write(`places/${p.slug}/book/index.html`, page({ title: `${story.title} · Lucas's book`, desc: `A picture book for Lucas about ${p.title}.`, body: bookBody, bodyClass: 'book-body' }));
+  }
+});
+
+// ---------- passport ----------
+write('passport/index.html', page({
+  title: `Lucas's passport · ${SITE}`,
+  active: 'passport',
+  body: `${nav('passport')}
+<main class="band passport">
+  <h1>Lucas's adventure passport</h1>
+  <p class="lede">Every place you visit gets a stamp. Stamps are saved on this phone or computer.</p>
+  <p class="passport-count"></p>
+  <div class="stamps" id="stamps"></div>
+  <details class="backup">
+    <summary>Move stamps to another phone</summary>
+    <p>Copy this code on the old phone, then paste it on the new one.</p>
+    <textarea id="backup-code" rows="3" readonly></textarea>
+    <div class="actions"><button class="btn ghost" type="button" id="backup-copy">Copy code</button></div>
+    <label for="restore-code">Paste a code here</label>
+    <textarea id="restore-code" rows="3"></textarea>
+    <div class="actions"><button class="btn ghost" type="button" id="restore-btn">Load stamps</button></div>
+  </details>
+</main>
+${footer()}`,
+}));
+
+// ---------- map ----------
+// Two pictorial maps: the region (day trips) and a zoom into town. Pins are each place's cover art.
+const DOWNTOWN = { lat: 37.1041, lng: -113.5841 };
+function mapSvg(list, { pad, label, w = 1000, r = 44, home = true }) {
+  const lats = list.map(p => p.lat).concat(home ? [DOWNTOWN.lat] : []);
+  const lngs = list.map(p => p.lng).concat(home ? [DOWNTOWN.lng] : []);
+  const box = { n: Math.max(...lats) + pad, s: Math.min(...lats) - pad, w: Math.min(...lngs) - pad * 1.6, e: Math.max(...lngs) + pad * 1.6 };
+  const kx = Math.cos((box.n + box.s) / 2 * Math.PI / 180);
+  const h = Math.round(w * (box.n - box.s) / ((box.e - box.w) * kx));
+  const proj = (lat, lng) => [((lng - box.w) / (box.e - box.w)) * w, ((box.n - lat) / (box.n - box.s)) * h];
+  const [hx, hy] = proj(DOWNTOWN.lat, DOWNTOWN.lng);
+  const pins = list.map(p => {
+    const [x, y] = proj(p.lat, p.lng);
+    const name = p.title.replace(/ State Park| National Park| All Abilities Park| Nature Center & Park|, .*$/, '');
+    const below = y < h * 0.5;
+    return `<a href="${url(`places/${p.slug}/`)}" class="map-pin" data-slug="${p.slug}">
+      <clipPath id="c-${p.slug}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath>
+      <circle cx="${x}" cy="${y}" r="${r + 7}" class="pin-ring"/>
+      <image href="${coverOf(p)}" x="${x - r * 1.5}" y="${y - r}" width="${r * 3}" height="${r * 2}" clip-path="url(#c-${p.slug})" preserveAspectRatio="xMidYMid slice"/>
+      <text x="${x}" y="${below ? y + r + 36 : y - r - 18}" text-anchor="middle">${esc(name)}</text></a>`;
+  }).join('');
+  const roads = list.map(p => { const [x, y] = proj(p.lat, p.lng); return `<path d="M${hx},${hy} Q${(hx + x) / 2 + (y - hy) * 0.15},${(hy + y) / 2 - (x - hx) * 0.15} ${x},${y}" class="map-road"/>`; }).join('');
+  return `<svg class="map" viewBox="${-r * 2} ${-r * 2} ${w + r * 4} ${h + r * 4}" role="img" aria-label="${esc(label)}">
+    <rect x="${-r * 2}" y="${-r * 2}" width="${w + r * 4}" height="${h + r * 4}" rx="28" class="map-bg"/>
+    ${home ? roads : ''}
+    ${home ? `<g class="map-home"><circle cx="${hx}" cy="${hy}" r="12"/><text x="${hx}" y="${hy + 44}" text-anchor="middle">Downtown</text></g>` : ''}
+    ${pins}</svg>`;
+}
+const inTown = places.filter(p => p.driveMinutes < 15);
+const outTown = places.filter(p => p.driveMinutes >= 15);
+write('map/index.html', page({
+  title: `Map · ${SITE}`,
+  active: 'map',
+  body: `${nav('map')}
+<main class="band map-page">
+  <h1>Where the adventures are</h1>
+  <p class="lede">Tap any picture to open that place. Stamped places get a golden ring.</p>
+  <h2>Day trips from St. George</h2>
+  <div class="map-wrap">${mapSvg(outTown, { pad: 0.03, label: 'Map of the day trips around St. George', r: 46 })}</div>
+  <h2>Right in town</h2>
+  <p class="lede">All six are within about ten minutes of downtown, close enough to do two in one morning.</p>
+  <ul class="town">${inTown.map(p => `<li><a href="${url(`places/${p.slug}/`)}" class="map-pin" data-slug="${p.slug}"><img src="${coverOf(p)}" alt="" loading="lazy"><strong>${esc(p.title)}</strong><small>${p.driveMinutes ? `${p.driveMinutes} min` : 'Downtown'}</small></a></li>`).join('')}</ul>
+  <h2>Drive times</h2>
+  <ul class="drives">
+    ${[...places].sort((a, b) => a.driveMinutes - b.driveMinutes).map(p => `<li><a href="${url(`places/${p.slug}/`)}">${esc(p.title)}</a><span class="bar"><span style="width:${Math.max(2, Math.min(100, p.driveMinutes / 0.65))}%"></span></span><b>${p.driveMinutes ? `${p.driveMinutes} min` : 'Downtown'}</b></li>`).join('')}
+  </ul>
+</main>
+${footer()}`,
+}));
+
+// ---------- static assets ----------
+function copyDir(src, dst) {
+  if (!fs.existsSync(src)) return;
+  fs.mkdirSync(dst, { recursive: true });
+  for (const e of fs.readdirSync(src, { withFileTypes: true })) {
+    const s = path.join(src, e.name), d = path.join(dst, e.name);
+    e.isDirectory() ? copyDir(s, d) : fs.copyFileSync(s, d);
+  }
+}
+copyDir(path.join(ROOT, 'public'), OUT);
+write('site.css', read('src/site.css'));
+write('site.js', read('src/site.js'));
+write('manifest.webmanifest', JSON.stringify({
+  name: SITE, short_name: 'Lucas & Desi', start_url: BASE, scope: BASE, display: 'standalone',
+  background_color: '#fffdf8', theme_color: '#7cc3e8',
+  icons: [{ src: url('img/site/icon-192.png'), sizes: '192x192', type: 'image/png' }, { src: url('img/site/icon-512.png'), sizes: '512x512', type: 'image/png' }],
+}, null, 2));
+const shell = ['', 'site.css', 'site.js', 'map/', 'passport/', 'img/site/desi.webp', 'img/site/desi-head.webp', 'img/site/hero.webp', 'img/site/desi-wave.webp'].map(url);
+write('sw.js', read('src/sw.js').replace('__VERSION__', VERSION).replace('__SHELL__', JSON.stringify(shell)).replace('__BASE__', BASE));
+fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
+console.log(`Built ${places.length} places, ${Object.keys(stories).length} books -> dist/ (base ${BASE})`);

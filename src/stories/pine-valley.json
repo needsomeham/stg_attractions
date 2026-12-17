@@ -1,0 +1,37 @@
+{
+ "title": "Desi Goes to the Mountains",
+ "cover": "DESI in a mountain valley with tall pine trees, a small white wooden church with a pointy steeple, a wooden fence",
+ "pages": [
+  {
+   "text": "Desi goes up to the mountains.",
+   "cue": "Point to the tall trees.",
+   "prompt": "DESI on a mountain road surrounded by tall green pine trees, gray-green mountains behind"
+  },
+  {
+   "text": "A white church with a pointy top!",
+   "cue": "Can Lucas find the pointy top?",
+   "prompt": "DESI looking at a small old white wooden church with a pointy steeple in a green meadow"
+  },
+  {
+   "text": "Pinecones! Bumpy pinecones.",
+   "cue": "Find a pinecone to hold.",
+   "prompt": "DESI holding a big pinecone, more pinecones on the forest floor under pine trees"
+  },
+  {
+   "text": "Snow! Cold, cold, cold.",
+   "cue": "Touch the snow. Brrr! (Winter)",
+   "prompt": "DESI happily standing in soft white snow under snowy pine trees, snowflakes falling"
+  },
+  {
+   "text": "Horses in the field. Neigh!",
+   "cue": "Can Lucas say neigh?",
+   "prompt": "DESI watching two gentle horses in a green field behind a wooden fence"
+  },
+  {
+   "text": "A wooden fence. Walk along it.",
+   "cue": "Count the posts. One, two, three!",
+   "prompt": "DESI walking along a rustic wooden rail fence in a mountain meadow with wildflowers"
+  }
+ ],
+ "end": "Bye-bye, mountains! Bye-bye, pine trees!"
+}

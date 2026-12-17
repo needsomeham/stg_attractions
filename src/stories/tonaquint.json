@@ -1,0 +1,37 @@
+{
+ "title": "Desi Says Hello to the Ducks",
+ "cover": "DESI sitting at the edge of a calm green pond with cattails, ducks swimming, big shady trees around",
+ "pages": [
+  {
+   "text": "Desi goes to the pond. Come too, Lucas!",
+   "cue": "Point to the water.",
+   "prompt": "DESI walking on a garden path toward a calm pond surrounded by big green trees and flowers"
+  },
+  {
+   "text": "Ducks! Quack, quack, quack!",
+   "cue": "Can Lucas say quack?",
+   "prompt": "DESI smiling at three ducks swimming in a calm pond with cattails, ripples on the water"
+  },
+  {
+   "text": "A turtle on a log. Hello, cousin!",
+   "cue": "Turtles like to sit in the sun. Can you find one?",
+   "prompt": "DESI waving at a little green pond turtle sunning on a log in the water"
+  },
+  {
+   "text": "Swish, swish. A fish!",
+   "cue": "Look into the water. See anything swimming?",
+   "prompt": "DESI peering into clear pond water at a small orange fish swimming among water plants"
+  },
+  {
+   "text": "A squirrel runs up the tree. Zoom!",
+   "cue": "Point up, up, up the tree.",
+   "prompt": "DESI watching a fluffy squirrel run up the trunk of a big tree, leaves overhead"
+  },
+  {
+   "text": "Tweet, tweet! A little bird sings.",
+   "cue": "Shhh. Listen. Can you hear a bird?",
+   "prompt": "DESI listening with eyes closed and smiling as a little songbird sings on a branch above with flowers"
+  }
+ ],
+ "end": "Bye-bye, ducks! Quack, quack!"
+}

@@ -1,0 +1,37 @@
+{
+ "title": "Desi Goes to the Beach",
+ "cover": "DESI on a red-orange sand beach beside bright blue water, big rounded red rocks, a little boat far away",
+ "pages": [
+  {
+   "text": "Desi goes to the red beach!",
+   "cue": "Point to the blue water.",
+   "prompt": "DESI on a red-orange sand beach looking at a big blue lake, rounded red rocks around"
+  },
+  {
+   "text": "Red sand! Dig, dig, dig.",
+   "cue": "Can Lucas dig in the sand?",
+   "prompt": "DESI digging happily in red-orange sand with a little toy shovel and a bucket"
+  },
+  {
+   "text": "Little waves. Splish, splash!",
+   "cue": "Touch the water with your toes.",
+   "prompt": "DESI at the edge of blue water as tiny gentle waves wash over her feet on red sand"
+  },
+  {
+   "text": "A boat! Bye-bye, boat!",
+   "cue": "Wave at the boats.",
+   "prompt": "DESI waving at a small boat sailing on a blue lake, red rocks along the shore"
+  },
+  {
+   "text": "Footprints in the sand. Whose are those?",
+   "cue": "Make footprints. Big and little!",
+   "prompt": "DESI looking at a trail of little tortoise footprints and bird footprints in red sand"
+  },
+  {
+   "text": "A bird by the water. Hello, bird!",
+   "cue": "Find a bird.",
+   "prompt": "DESI meeting a friendly white egret standing at the edge of blue water on a red sand beach"
+  }
+ ],
+ "end": "Bye-bye, beach! Bye-bye, blue water!"
+}

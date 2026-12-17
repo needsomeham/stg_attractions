@@ -1,0 +1,42 @@
+{
+ "title": "Desi in Snow Canyon",
+ "cover": "DESI on soft red sand dunes in a canyon with red and white striped cliffs, black lava rock and a blue sky",
+ "pages": [
+  {
+   "text": "Desi goes to the big red canyon.",
+   "cue": "Point to the red rocks. Point to the white rocks.",
+   "prompt": "DESI on a path in a wide canyon with tall red and white striped sandstone cliffs and black lava rocks"
+  },
+  {
+   "text": "Soft red sand. Squish, squish!",
+   "cue": "Feel the sand. Is it warm?",
+   "prompt": "DESI walking on soft red sand dunes, leaving little footprints, smooth wavy sand around"
+  },
+  {
+   "text": "Wheee! Slide down the dune!",
+   "cue": "Can Lucas slide down the sand?",
+   "prompt": "DESI sliding happily down a gentle red sand dune on her shell, sand flying up"
+  },
+  {
+   "text": "Black lava rocks. Bumpy, bumpy.",
+   "cue": "Touch the bumpy black rock.",
+   "prompt": "DESI walking carefully over bumpy black lava rocks with red cliffs behind"
+  },
+  {
+   "text": "A little cave. Hello in there!",
+   "cue": "Say hello! Does the cave say it back?",
+   "prompt": "DESI peeking into the opening of a black lava rock cave, red rock cliffs and blue sky behind"
+  },
+  {
+   "text": "A great big stone tortoise! Hello, Grandpa!",
+   "cue": "Walk the short Tortoise Walk to find the giant stone tortoise.",
+   "prompt": "DESI happily hugging the front leg of a huge carved gray granite tortoise statue in the desert, the statue much bigger than her, red cliffs behind"
+  },
+  {
+   "text": "A narrow canyon. Cool and shady.",
+   "cue": "Walk in Jenny's Canyon together.",
+   "prompt": "DESI walking through a narrow cool slot canyon with smooth curving red rock walls, light glowing from above"
+  }
+ ],
+ "end": "Bye-bye, Snow Canyon! Bye-bye, red sand!"
+}

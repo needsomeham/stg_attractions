@@ -1,0 +1,37 @@
+{
+ "title": "Desi Visits Zion",
+ "cover": "DESI on a riverside path with enormous towering orange and red canyon walls, a sparkling river and green cottonwood trees",
+ "pages": [
+  {
+   "text": "Desi goes to see the big, big rocks.",
+   "cue": "Look up, up, up! Point to the top.",
+   "prompt": "DESI looking way up at enormous towering orange and red canyon walls, tiny next to them"
+  },
+  {
+   "text": "A river! Splash, splash.",
+   "cue": "Listen to the river. Find the water.",
+   "prompt": "DESI beside a clear river splashing over round rocks, cottonwood trees, canyon walls behind"
+  },
+  {
+   "text": "A bridge. Walk across. Clip, clop!",
+   "cue": "Walk over the bridge together.",
+   "prompt": "DESI walking across a little wooden footbridge over a river, big red cliffs behind"
+  },
+  {
+   "text": "Deer! Big ears. Shhh.",
+   "cue": "Shhh. Can you see the deer?",
+   "prompt": "DESI quietly watching a gentle mule deer with big ears eating grass in a meadow by a canyon"
+  },
+  {
+   "text": "Gobble gobble! A turkey!",
+   "cue": "Can Lucas say gobble gobble?",
+   "prompt": "DESI giggling as two wild turkeys walk past on a grassy path in a canyon"
+  },
+  {
+   "text": "Drip, drip. Water on the rock wall.",
+   "cue": "Find the wet rocks and green plants.",
+   "prompt": "DESI looking at water dripping down a wet canyon rock wall covered in little green ferns"
+  }
+ ],
+ "end": "Bye-bye, big rocks! Bye-bye, river!"
+}

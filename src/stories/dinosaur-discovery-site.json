@@ -1,0 +1,37 @@
+{
+ "title": "Desi Finds Dinosaur Footprints",
+ "cover": "DESI in a bright sunny museum hall looking up in wonder at a tall friendly dinosaur skeleton, big windows, flat stone slabs on the floor",
+ "pages": [
+  {
+   "text": "Desi goes to see the dinosaurs!",
+   "cue": "Point to the dinosaur.",
+   "prompt": "DESI walking into a bright museum hall and looking up at a big dinosaur skeleton"
+  },
+  {
+   "text": "Long, long ago, dinosaurs walked here.",
+   "cue": "Stomp, stomp, stomp!",
+   "prompt": "a friendly cartoon dinosaur walking along a muddy lake shore long ago, leaving big footprints, with DESI watching from a rock"
+  },
+  {
+   "text": "Big footprints! Stomp, stomp!",
+   "cue": "Find the big footprints in the rock. Can Lucas put his hand in one?",
+   "prompt": "a big friendly green cartoon dinosaur stomping happily along a muddy lake shore long ago, a line of deep footprints behind it, DESI cheering from a rock"
+  },
+  {
+   "text": "A little dinosaur. A big dinosaur.",
+   "cue": "Find a big track and a little track. Which one is big?",
+   "prompt": "a big friendly cartoon dinosaur and a tiny baby dinosaur walking together along a muddy shore by a lake, DESI watching and smiling from a rock nearby"
+  },
+  {
+   "text": "A big dinosaur skeleton. Hello!",
+   "cue": "Can Lucas find the teeth?",
+   "prompt": "DESI looking up at a tall dinosaur skeleton with a big friendly head in a museum, a little gasp"
+  },
+  {
+   "text": "Desi stomps like a dinosaur. Roar!",
+   "cue": "Can Lucas be a dinosaur? Roar!",
+   "prompt": "DESI stomping and roaring playfully like a dinosaur, leaving little tortoise footprints in sand"
+  }
+ ],
+ "end": "Bye-bye, dinosaurs! Stomp, stomp!"
+}

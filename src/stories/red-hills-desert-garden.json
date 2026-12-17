@@ -1,0 +1,37 @@
+{
+ "title": "Desi Visits the Desert Garden",
+ "cover": "DESI in a desert garden path with blooming cactus flowers, yucca and a little clear stream running between red rocks, red hills behind",
+ "pages": [
+  {
+   "text": "Desi goes to the desert garden.",
+   "cue": "Point to the cactus. Pokey! Don't touch.",
+   "prompt": "DESI walking along a path through a desert garden with cactus, yucca and colorful wildflowers, red hills behind"
+  },
+  {
+   "text": "A window in the rock! Fish swim by.",
+   "cue": "Find the window into the water. Little fish that live only in this river swim there.",
+   "prompt": "DESI looking through a round glass window set in a red rock canyon wall into clear blue-green water with small silver fish swimming"
+  },
+  {
+   "text": "Shhh. Desi's tortoise cousins are sleeping.",
+   "cue": "Wild tortoises nap underground all winter. Whisper goodnight!",
+   "prompt": "cozy cross-section view of a sandy burrow under red desert hills at dusk, a bigger desert tortoise sleeping inside, DESI peeking in and whispering"
+  },
+  {
+   "text": "A little stream. Fish swim by!",
+   "cue": "Look for tiny fish in the water.",
+   "prompt": "DESI on a small wooden bridge over a clear little stream, looking down at tiny silver fish"
+  },
+  {
+   "text": "Dinosaurs walked here! Stomp, stomp!",
+   "cue": "Find the dinosaur footprints in the rock. Can Lucas stomp?",
+   "prompt": "a friendly small cartoon dinosaur splashing through a shallow stream long ago, leaving footprints in red mud, DESI watching happily from a bank with cactus and flowers"
+  },
+  {
+   "text": "Pretty cactus flowers. Pink and yellow!",
+   "cue": "What colors can you see?",
+   "prompt": "DESI admiring bright pink and yellow flowers blooming on prickly pear cactus, smelling them"
+  }
+ ],
+ "end": "Bye-bye, tortoise friends! Slow and steady!"
+}
