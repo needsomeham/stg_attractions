@@ -100,7 +100,7 @@ const groups = [
 
 const card = p => `
 <a class="card" href="${url(`places/${p.slug}/`)}" data-slug="${p.slug}">
-  <span class="card-img"><img src="${coverOf(p)}" alt="" loading="lazy" width="600" height="400"><span class="stamp-badge" hidden>Visited</span></span>
+  <span class="card-img art"><img src="${coverOf(p)}" alt="" loading="lazy" width="600" height="400"><span class="stamp-badge" hidden>Visited</span></span>
   <span class="card-body">
     <strong>${esc(p.title)}</strong>
     <span>${esc(p.tagline)}</span>
@@ -124,7 +124,7 @@ const home = page({
   </div>
 </section>
 
-<section class="band hello">
+<section class="band hello textured">
   <img src="${url('img/site/desi-wave.webp')}" alt="Desi waving hello" width="320" height="320">
   <div>
     <h2>Hi Lucas! I'm Desi.</h2>
@@ -136,13 +136,13 @@ const home = page({
 <section class="band how">
   <h2>How this guide works</h2>
   <ol class="steps">
-    <li><img src="${url('img/site/step-read.webp')}" alt="" loading="lazy"><strong>Grown-ups read up</strong><span>Each place has the story behind it, the numbers worth knowing, and the practical stuff: fees, parking, shade, bathrooms, and toddler-sized trails.</span></li>
-    <li><img src="${url('img/site/step-book.webp')}" alt="" loading="lazy"><strong>Read Lucas's book</strong><span>A short picture book for every place. Read it at home before you go, then open it on your phone at the spot and find things together.</span></li>
-    <li><img src="${url('img/site/step-stamp.webp')}" alt="" loading="lazy"><strong>Collect a stamp</strong><span>Tap "We went here!" to stamp Lucas's passport with the date and a little memory of the day.</span></li>
+    <li><span class="art"><img src="${url('img/site/step-read.webp')}" alt="" loading="lazy"></span><strong>Grown-ups read up</strong><span>Each place has the story behind it, the numbers worth knowing, and the practical stuff: fees, parking, shade, bathrooms, and toddler-sized trails.</span></li>
+    <li><span class="art"><img src="${url('img/site/step-book.webp')}" alt="" loading="lazy"></span><strong>Read Lucas's book</strong><span>A short picture book for every place. Read it at home before you go, then open it on your phone at the spot and find things together.</span></li>
+    <li><span class="art"><img src="${url('img/site/step-stamp.webp')}" alt="" loading="lazy"></span><strong>Collect a stamp</strong><span>Tap "We went here!" to stamp Lucas's passport with the date and a little memory of the day.</span></li>
   </ol>
 </section>
 
-<section class="band places" id="places">
+<section class="band places textured" id="places">
   <h2>Pick an adventure</h2>
   <p class="passport-progress" hidden></p>
   ${groups.map(g => {
@@ -151,7 +151,7 @@ const home = page({
   }).join('')}
 </section>
 
-<section class="band note" id="note">
+<section class="band note textured" id="note">
   <div class="letter">
     <h2>A note for Lucas</h2>
     <p>Merry Christmas, little buddy. You live in one of the most beautiful corners of the whole world: red rocks, black lava, white cliffs, and a sky that goes on forever. I made you this guide so you and your mom and dad can go find it all, one adventure at a time.</p>
@@ -190,7 +190,7 @@ places.forEach((p, i) => {
   const body = `${nav('places')}
 <main class="place" data-slug="${p.slug}">
 <section class="place-hero">
-  <img src="${coverOf(p)}" alt="" width="1600" height="1000">
+  <span class="art"><img src="${coverOf(p)}" alt="" width="1600" height="1000"></span>
   <div class="place-hero-text">
     <p class="crumb"><a href="${url('')}#places">All places</a> · ${esc(p.town)}</p>
     <h1>${esc(p.title)}</h1>
@@ -218,7 +218,7 @@ places.forEach((p, i) => {
   </aside>
 </div>
 
-<section class="band lucas-band">
+<section class="band lucas-band textured">
   <div class="prose">
     <h2>With Lucas</h2>
     ${marked.parse(sec(p, 'with lucas'))}
@@ -252,9 +252,9 @@ places.forEach((p, i) => {
   </aside>
 </div>
 
-${story ? `<section class="band book-teaser">
+${story ? `<section class="band book-teaser textured">
   <a href="${url(`places/${p.slug}/book/`)}">
-    <img src="${img(p.slug, 'p1')}" alt="" loading="lazy" width="800" height="530">
+    <span class="art tilt"><img src="${img(p.slug, 'p1')}" alt="" loading="lazy" width="800" height="530"></span>
     <span><small>Lucas's book</small><strong>${esc(story.title)}</strong><span class="btn">Open the book</span></span>
   </a>
 </section>` : ''}
