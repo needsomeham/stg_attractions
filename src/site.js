@@ -12,7 +12,12 @@
   const text = (el, s) => { el.textContent = s; return el; };
 
   // ----- stamps -----
-  let stamps = load(KEY);
+  const slugs = new Set(places.map(p => p.slug));
+  // keep only well-formed stamps for places that exist (guards against old or hand-edited data)
+  const clean = obj => Object.fromEntries(Object.entries(obj && typeof obj === 'object' && !Array.isArray(obj) ? obj : {})
+    .filter(([k, v]) => slugs.has(k) && v && typeof v.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v.date))
+    .map(([k, v]) => [k, { date: v.date, note: typeof v.note === 'string' ? v.note.slice(0, 500) : '' }]));
+  let stamps = clean(load(KEY));
   const refresh = () => {
     const n = Object.keys(stamps).length;
     $$('.card[data-slug]').forEach(c => { const b = $('.stamp-badge', c); if (b) b.hidden = !stamps[c.dataset.slug]; });
@@ -34,6 +39,7 @@
       const s = stamps[slug];
       $('#stamp-date').value = s?.date || today();
       $('#stamp-note').value = s?.note || '';
+      dlg.returnValue = '';   // so Escape or Android Back cancels instead of re-saving
       dlg.showModal();
     }));
     dlg.addEventListener('close', () => {
@@ -66,11 +72,17 @@
     const code = $('#backup-code');
     if (code) code.value = btoa(unescape(encodeURIComponent(JSON.stringify(stamps))));
   }
-  $('#backup-copy')?.addEventListener('click', e => { navigator.clipboard?.writeText($('#backup-code').value); text(e.target, 'Copied!'); });
+  $('#backup-copy')?.addEventListener('click', async e => {
+    const box = $('#backup-code');
+    try { await navigator.clipboard.writeText(box.value); text(e.target, 'Copied!'); }
+    catch { box.focus(); box.select(); text(e.target, 'Selected. Copy it from the box.'); }
+  });
   $('#restore-btn')?.addEventListener('click', e => {
     try {
       const got = JSON.parse(decodeURIComponent(escape(atob($('#restore-code').value.trim()))));
-      stamps = { ...stamps, ...got }; save(KEY, stamps); refresh(); text(e.target, 'Loaded!');
+      const add = clean(got);
+      if (!Object.keys(add).length) throw new Error('empty');
+      stamps = { ...stamps, ...add }; save(KEY, stamps); refresh(); text(e.target, `Loaded ${Object.keys(add).length} stamps!`);
     } catch { text(e.target, "That code didn't work"); }
   });
 
@@ -80,6 +92,50 @@
     i.checked = !!spots[i.id];
     i.addEventListener('change', () => { spots[i.id] = i.checked; save(SPOT, spots); });
   });
+  $('#spot-reset')?.addEventListener('click', () => {
+    $$('.spot input').forEach(i => { i.checked = false; delete spots[i.id]; });
+    save(SPOT, spots);
+  });
+
+  // ----- "great right now" badges (from each place's best months) -----
+  const month = new Date().getMonth();
+  const monthName = new Date().toLocaleDateString(undefined, { month: 'long' });
+  $$('.card[data-seasons]').forEach(c => {
+    let list = []; try { list = JSON.parse(c.dataset.seasons); } catch {}
+    const hit = list.find(s => s.months.includes(month));
+    const b = $('.season-badge', c);
+    if (hit && b) { b.hidden = false; text(b, hit.why ? `Great in ${monthName}: ${hit.why}` : `Great in ${monthName}`); }
+  });
+
+  // ----- offline: save book pictures straight into the cache (no service worker round trip needed) -----
+  const MEDIA_CACHE = 'lucas-media';
+  const saveAll = async urls => {
+    const c = await caches.open(MEDIA_CACHE);
+    let done = 0;
+    for (const u of urls) {
+      if (!(await c.match(u))) { const r = await fetch(u); if (!r.ok) throw new Error(u); await c.put(u, r); }
+      done++; dispatchEvent(new CustomEvent('saved-one', { detail: { done, total: urls.length } }));
+    }
+  };
+  const saveBox = $('#save-all');
+  if (saveBox && 'caches' in window) {
+    const btn = $('button', saveBox), msg = $('p', saveBox);
+    fetch(`${base}offline.json`).then(r => r.json()).then(async ({ media, mb }) => {
+      const c = await caches.open(MEDIA_CACHE);
+      const have = (await Promise.all(media.map(u => c.match(u)))).filter(Boolean).length;
+      saveBox.hidden = false;
+      if (have === media.length) { text(msg, 'Every book is saved on this phone. They work with no signal.'); btn.hidden = true; return; }
+      text(btn, `Save every book (${mb} MB)`);
+      btn.addEventListener('click', async () => {
+        btn.disabled = true;
+        const on = e => text(btn, `Saving ${e.detail.done} of ${e.detail.total}...`);
+        addEventListener('saved-one', on);
+        try { await saveAll(media); text(msg, 'Done! Every book is saved on this phone.'); btn.hidden = true; }
+        catch { text(btn, 'Try again (best on Wi-Fi)'); btn.disabled = false; }
+        removeEventListener('saved-one', on);
+      });
+    }).catch(() => {});
+  }
 
   // ----- book -----
   const book = $('.book');
@@ -97,6 +153,8 @@
     $('#turn-prev').addEventListener('click', () => show(i - 1));
     addEventListener('keydown', e => {
       if (document.querySelector('dialog[open]')) return;
+      if (e.target.closest?.('a,input,textarea,select')) return;
+      if ((e.key === ' ' || e.key === 'Enter') && e.target.closest?.('button')) return;   // let the focused button act once
       if (['ArrowRight', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); show(i + 1); }
       if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(i - 1); }
     });
@@ -109,11 +167,11 @@
     });
     const full = $('#book-full');
     if (!document.fullscreenEnabled) full.hidden = true;
-    full.addEventListener('click', () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen());
+    full.addEventListener('click', () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {}));
     show(parseInt(location.hash.slice(1)) || 0);
     addEventListener('hashchange', () => show(parseInt(location.hash.slice(1)) || 0));
     // warm the cache so the book works with no signal at the trailhead
-    if ('serviceWorker' in navigator) navigator.serviceWorker.ready.then(() => pages.forEach(p => { const im = p.querySelector('img'); if (im) fetch(im.src).catch(() => {}); }));
+    if ('caches' in window) saveAll(pages.map(p => p.querySelector('img')?.src).filter(Boolean)).catch(() => {});
   }
 
   refresh();

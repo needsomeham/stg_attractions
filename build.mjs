@@ -6,18 +6,31 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { marked } from 'marked';
 import YAML from 'yaml';
+import crypto from 'node:crypto';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const BASE = process.env.BASE ?? '/stg_attractions/';
 const OUT = path.join(ROOT, 'dist');
 const SITE = 'Lucas & Desi Explore St. George';
-const VERSION = Date.now().toString(36);
+const ORIGIN = process.env.ORIGIN ?? 'https://needsomeham.github.io';
+const md5 = b => crypto.createHash('md5').update(b).digest('hex').slice(0, 8);
 
 const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const url = p => BASE + p.replace(/^\//, '');
 const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
-const write = (p, s) => { const f = path.join(OUT, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };
+const write = (p, s) => { if (p.endsWith('index.html')) pageUrls.add(url(p.replace(/index\.html$/, ''))); const f = path.join(OUT, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };
 const exists = p => fs.existsSync(path.join(ROOT, p));
+// Asset URLs carry a content hash, so the offline cache can keep images across deploys
+// and only refetch the ones that actually changed.
+const hashes = {};
+const asset = p => {
+  if (!(p in hashes)) { const f = path.join(ROOT, 'public', p); hashes[p] = fs.existsSync(f) ? md5(fs.readFileSync(f)) : '0'; }
+  return `${url(p)}?h=${hashes[p]}`;
+};
+const CSS = `${url('site.css')}?h=${md5(read('src/site.css'))}`;
+const JS = `${url('site.js')}?h=${md5(read('src/site.js'))}`;
+const pageUrls = new Set();   // every HTML page: precached for offline
+const media = new Set();   // book pictures: saved when a book is opened, or all at once
 
 // ---------- load content ----------
 function parsePlace(file) {
@@ -44,13 +57,13 @@ for (const p of places) {
 const order = JSON.parse(read('src/order.json'));
 places.sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
 
-const img = (slug, name) => url(`img/${slug}/${name}.webp`);
-const coverOf = p => (stories[p.slug] && exists(`public/img/${p.slug}/cover.webp`)) ? img(p.slug, 'cover') : url('img/site/desi.webp');
+const img = (slug, name) => asset(`img/${slug}/${name}.webp`);
+const coverOf = p => (stories[p.slug] && exists(`public/img/${p.slug}/cover.webp`)) ? img(p.slug, 'cover') : asset('img/site/desi.webp');
 
 // ---------- layout ----------
 const nav = active => `
 <header class="top">
-  <a class="brand" href="${url('')}"><img src="${url('img/site/desi-head.webp')}" alt="" width="40" height="40"><span>Lucas &amp; Desi</span></a>
+  <a class="brand" href="${url('')}"><img src="${asset('img/site/desi-head.webp')}" alt="" width="40" height="40"><span>Lucas &amp; Desi</span></a>
   <nav>
     <a href="${url('')}#places"${active === 'places' ? ' aria-current="page"' : ''}>Places</a>
     <a href="${url('map/')}"${active === 'map' ? ' aria-current="page"' : ''}>Map</a>
@@ -60,7 +73,7 @@ const nav = active => `
 
 const footer = () => `
 <footer class="foot band">
-  <img src="${url('img/site/desi.webp')}" alt="" width="96" height="96">
+  <img src="${asset('img/site/desi.webp')}" alt="" width="96" height="96">
   <p>Made with love for Lucas, Christmas 2026.<br>Facts last checked December 2026. Fees, hours and road conditions change, so check the official links before a big trip.</p>
 </footer>`;
 
@@ -79,15 +92,21 @@ const page = ({ title, desc = '', body, active = '', bodyClass = '', head = '' }
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${url('site.css')}?v=${VERSION}">
+<link rel="stylesheet" href="${CSS}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(SITE)}">
 <meta property="og:title" content="${esc(title)}">
-<meta property="og:image" content="${url('img/site/hero.webp')}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:image" content="${ORIGIN}${url('img/site/og.jpg')}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 ${head}
 </head>
 <body class="${bodyClass}">
 ${body}
 <script>window.BASE=${JSON.stringify(BASE)};window.PLACES=${JSON.stringify(places.map(p => ({ slug: p.slug, title: p.title, cover: coverOf(p) })))};</script>
-<script src="${url('site.js')}?v=${VERSION}" defer></script>
+<script src="${JS}" defer></script>
 </body>
 </html>`;
 
@@ -98,9 +117,23 @@ const groups = [
   { name: 'Big day trips', note: 'Worth the car seat time. Plan around naps.', test: m => m > 40 },
 ];
 
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+// "Mar-May (spring blooms)" -> { months: [2,3,4], why: 'spring blooms' }. Year-round entries are skipped:
+// the badge should mean "this is a particularly good month", not "always fine".
+function seasons(p) {
+  const list = Array.isArray(p.bestSeasons) ? p.bestSeasons : [p.bestSeasons].filter(Boolean);
+  return list.flatMap(str => {
+    if (/year-round/i.test(str)) return [];
+    const m = str.match(/(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w*(?:\s*-\s*(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec))?/);
+    if (!m) return [];
+    const a = MONTHS.indexOf(m[1]), b = m[2] ? MONTHS.indexOf(m[2]) : a;
+    const months = []; for (let k = a; ; k = (k + 1) % 12) { months.push(k); if (k === b) break; }
+    return [{ months, why: (str.match(/\(([^)]+)\)/) || [])[1] || '' }];
+  });
+}
 const card = p => `
-<a class="card" href="${url(`places/${p.slug}/`)}" data-slug="${p.slug}">
-  <span class="card-img art"><img src="${coverOf(p)}" alt="" loading="lazy" width="600" height="400"><span class="stamp-badge" hidden>Visited</span></span>
+<a class="card" href="${url(`places/${p.slug}/`)}" data-slug="${p.slug}" data-seasons="${esc(JSON.stringify(seasons(p)))}">
+  <span class="card-img art"><img src="${coverOf(p)}" alt="" loading="lazy" width="600" height="400"><span class="stamp-badge" hidden>Visited</span><span class="season-badge" hidden></span></span>
   <span class="card-body">
     <strong>${esc(p.title)}</strong>
     <span>${esc(p.tagline)}</span>
@@ -116,7 +149,7 @@ const home = page({
   body: `${nav('home')}
 <main>
 <section class="hero">
-  <img class="hero-art" src="${url('img/site/hero.webp')}" alt="Desi the desert tortoise looking out over the red cliffs of St. George" width="1600" height="900">
+  <img class="hero-art" src="${asset('img/site/hero.webp')}" alt="Desi the desert tortoise looking out over the red cliffs of St. George" width="1600" height="900">
   <div class="hero-text">
     <h1>Lucas &amp; Desi explore St.&nbsp;George</h1>
     <p>Twelve adventures around St. George, each with a guide for the grown-ups and a picture book for Lucas.</p>
@@ -125,7 +158,7 @@ const home = page({
 </section>
 
 <section class="band hello textured">
-  <img src="${url('img/site/desi-wave.webp')}" alt="Desi waving hello" width="320" height="320">
+  <img src="${asset('img/site/desi-wave.webp')}" alt="Desi waving hello" width="320" height="320">
   <div>
     <h2>Hi Lucas! I'm Desi.</h2>
     <p>I'm a desert tortoise, and the red hills around your house are my home too. Desert tortoises have lived here for a very, very long time, longer than the roads and the houses and even the pioneers. I know all the best places: where the ducks swim, where the dinosaurs walked, and where the sand is soft and red.</p>
@@ -136,10 +169,14 @@ const home = page({
 <section class="band how">
   <h2>How this guide works</h2>
   <ol class="steps">
-    <li><span class="art"><img src="${url('img/site/step-read.webp')}" alt="" loading="lazy"></span><strong>Grown-ups read up</strong><span>Each place has the story behind it, the numbers worth knowing, and the practical stuff: fees, parking, shade, bathrooms, and toddler-sized trails.</span></li>
-    <li><span class="art"><img src="${url('img/site/step-book.webp')}" alt="" loading="lazy"></span><strong>Read Lucas's book</strong><span>A short picture book for every place. Read it at home before you go, then open it on your phone at the spot and find things together.</span></li>
-    <li><span class="art"><img src="${url('img/site/step-stamp.webp')}" alt="" loading="lazy"></span><strong>Collect a stamp</strong><span>Tap "We went here!" to stamp Lucas's passport with the date and a little memory of the day.</span></li>
+    <li><span class="art"><img src="${asset('img/site/step-read.webp')}" alt="" loading="lazy"></span><strong>Grown-ups read up</strong><span>Each place has the story behind it, the numbers worth knowing, and the practical stuff: fees, parking, shade, bathrooms, and toddler-sized trails.</span></li>
+    <li><span class="art"><img src="${asset('img/site/step-book.webp')}" alt="" loading="lazy"></span><strong>Read Lucas's book</strong><span>A short picture book for every place. Read it at home before you go, then open it on your phone at the spot and find things together.</span></li>
+    <li><span class="art"><img src="${asset('img/site/step-stamp.webp')}" alt="" loading="lazy"></span><strong>Collect a stamp</strong><span>Tap "We went here!" to stamp Lucas's passport with the date and a little memory of the day.</span></li>
   </ol>
+  <div class="save-all" id="save-all" hidden>
+    <div><strong>Heading somewhere with no signal?</strong><p>Save every book on this phone so they open anywhere. Adding the site to the home screen keeps them saved longest.</p></div>
+    <button class="btn ghost" type="button" id="save-all-btn">Save every book</button>
+  </div>
 </section>
 
 <section class="band places textured" id="places">
@@ -227,6 +264,7 @@ places.forEach((p, i) => {
     <h3>Spot it!</h3>
     <p>Things to find together. Tap each one when Lucas sees it.</p>
     <ul>${spot.map((s, k) => `<li><label><input type="checkbox" id="spot-${p.slug}-${k}"> <span>${marked.parseInline(s)}</span></label></li>`).join('')}</ul>
+    <button class="link-btn" type="button" id="spot-reset">Start over for next visit</button>
   </div>` : ''}
 </section>
 
@@ -282,8 +320,9 @@ ${footer()}`;
     const pages = [
       { cover: true, img: img(p.slug, 'cover'), text: story.title },
       ...story.pages.map((pg, k) => ({ img: img(p.slug, `p${k + 1}`), text: pg.text, cue: pg.cue })),
-      { end: true, img: url('img/site/desi-wave.webp'), text: story.end || 'The end. Bye-bye! See you next time, Lucas!' },
+      { end: true, img: asset('img/site/desi-wave.webp'), text: story.end || 'The end. Bye-bye! See you next time, Lucas!' },
     ];
+    pages.forEach(pg => media.add(pg.img));
     const bookBody = `
 <main class="book" data-slug="${p.slug}">
   <div class="book-bar">
@@ -329,6 +368,10 @@ write('passport/index.html', page({
   <p class="lede">Every place you visit gets a stamp. Stamps are saved on this phone or computer.</p>
   <p class="passport-count"></p>
   <div class="stamps" id="stamps"></div>
+  <div class="save-all" id="save-all" hidden>
+    <div><strong>Heading somewhere with no signal?</strong><p>Save every book on this phone so they open anywhere. Adding the site to the home screen keeps them saved longest.</p></div>
+    <button class="btn ghost" type="button" id="save-all-btn">Save every book</button>
+  </div>
   <details class="backup">
     <summary>Move stamps to another phone</summary>
     <p>Copy this code on the old phone, then paste it on the new one.</p>
@@ -409,7 +452,28 @@ write('manifest.webmanifest', JSON.stringify({
   background_color: '#fffdf8', theme_color: '#7cc3e8',
   icons: [{ src: url('img/site/icon-192.png'), sizes: '192x192', type: 'image/png' }, { src: url('img/site/icon-512.png'), sizes: '512x512', type: 'image/png' }],
 }, null, 2));
-const shell = ['', 'site.css', 'site.js', 'map/', 'passport/', 'img/site/desi.webp', 'img/site/desi-head.webp', 'img/site/hero.webp', 'img/site/desi-wave.webp'].map(url);
-write('sw.js', read('src/sw.js').replace('__VERSION__', VERSION).replace('__SHELL__', JSON.stringify(shell)).replace('__BASE__', BASE));
+// ---------- 404 ----------
+fs.writeFileSync(path.join(OUT, '404.html'), page({
+  title: `Lost in the desert · ${SITE}`,
+  body: `${nav('')}
+<main class="band lost">
+  <img src="${asset('img/site/desi-wave.webp')}" alt="Desi waving" width="320" height="320">
+  <h1>Oops! Desi took a wrong turn.</h1>
+  <p class="lede">That page isn't here. Let's head back to the adventures.</p>
+  <div class="actions"><a class="btn" href="${url('')}">Back to the start</a><a class="btn ghost" href="${url('passport/')}">Lucas's passport</a></div>
+</main>
+${footer()}`,
+}));
+
+// ---------- offline ----------
+// shell: every page, styles, script, site art and covers, cached when the site is first opened (about 2 MB).
+// media: book pictures, cached when a book is opened or with "Save every book" (about 9 MB).
+const siteArt = fs.readdirSync(path.join(ROOT, 'public/img/site')).filter(f => f.endsWith('.webp')).map(f => asset(`img/site/${f}`));
+const shell = [...new Set([...pageUrls, CSS, JS, ...siteArt, ...places.map(coverOf), url('img/site/icon-192.png')])];
+const mediaList = [...media].filter(u => !shell.includes(u));
+const mediaBytes = mediaList.reduce((n, u) => n + fs.statSync(path.join(ROOT, 'public', u.slice(BASE.length).split('?')[0])).size, 0);
+write('offline.json', JSON.stringify({ media: mediaList, mb: Math.round(mediaBytes / 1e6) }));
+const swVersion = md5(JSON.stringify(shell) + read('src/sw.js'));
+write('sw.js', read('src/sw.js').replace('__VERSION__', swVersion).replace('__SHELL__', JSON.stringify(shell)).replace('__MEDIA__', JSON.stringify(mediaList)).replace(/__BASE__/g, BASE));
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
-console.log(`Built ${places.length} places, ${Object.keys(stories).length} books -> dist/ (base ${BASE})`);
+console.log(`Built ${places.length} places, ${Object.keys(stories).length} books -> dist/ (base ${BASE}); offline shell ${shell.length} files, ${mediaList.length} book pictures (${Math.round(mediaBytes / 1e6)} MB)`);

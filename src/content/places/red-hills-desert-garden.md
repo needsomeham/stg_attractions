@@ -26,8 +26,8 @@ links:
     url: "https://redhillsdesertgarden.com/things-to-do/"
   - label: "Opening press release, 2015 (PDF)"
     url: "https://cms3.revize.com/revize/stgeorge/Documents/Government/City%20News/Press%20Releases/redhillsdesertgardenopenstothepublic.pdf"
-  - label: "Red Cliffs Desert Reserve (tortoise habitat next door)"
-    url: "https://www.redcliffsdesertreserve.com/"
+  - label: "Red Cliffs National Conservation Area (tortoise habitat next door)"
+    url: "https://www.blm.gov/programs/national-conservation-lands/utah/red-cliffs-nca"
 lastChecked: "December 2026"
 ---
 
