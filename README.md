@@ -30,6 +30,13 @@ python tools/gen_art.py <slug> [cover p1 ...] [--count 2]   # candidates -> art/
 python tools/publish_art.py <slug>                         # -> public/img/<slug>/*.webp
 ```
 
+What makes a good book page (learned the hard way):
+- Every book needs a tiny plot: something to find, fix or reach, a refrain that repeats, and a happy ending.
+- Prompts start with the action and the camera angle, and `DESI` comes last. With Desi first, every page gets the same pose.
+- Look at every picture beside its words. Check counts, stray people or lettering, and that nothing shown contradicts the cue.
+- Two pictures were finished by hand after generation: the dinosaur footprints (`dinosaur-discovery-site` p1) and the
+  five towers (`kolob-canyons` p5). Regenerating those pages loses that work.
+
 ## Adding a place
 1. Write `src/content/places/<slug>.md` in the same format as the others.
 2. Write `src/stories/<slug>.json`, generate and publish its art.

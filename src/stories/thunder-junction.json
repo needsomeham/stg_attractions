@@ -1,37 +1,42 @@
 {
- "title": "Desi and the Dinosaur Playground",
+ "title": "Wait for Desi!",
  "cover": "DESI at a colorful playground with friendly giant dinosaur sculptures, a little toy train and a play volcano",
  "pages": [
   {
-   "text": "Desi goes to the dinosaur park!",
-   "cue": "Point to the big dinosaurs.",
-   "prompt": "DESI arriving at a colorful playground full of friendly giant dinosaur statues, sunny day"
+   "text": "Choo choo! A train! Wait for Desi!",
+   "cue": "Wave at the little train. Choo choo!",
+   "prompt": "A cheerful small red park train with a black smokestack rolls by from left to right. On a grassy path well away from the track, running and waving one front foot: DESI"
   },
   {
-   "text": "A big dinosaur! Roar!",
+   "text": "Chugga chugga! Past the dinosaur. Roar!",
    "cue": "Can Lucas roar like a dinosaur?",
-   "prompt": "DESI looking up at a huge friendly long-necked dinosaur statue at a playground, both smiling"
+   "prompt": "A small red park train passes a giant friendly green long-necked dinosaur statue. Far behind on a path, hurrying with little legs: DESI"
   },
   {
-   "text": "Wheee! Down the slide.",
-   "cue": "Slide with a grown-up.",
-   "prompt": "DESI zooming down a colorful playground slide with happy surprise, wind in her bandana"
+   "text": "Chugga chugga! Past the volcano. Puff, puff!",
+   "cue": "Watch for the smoke. It can be loud, so hold hands!",
+   "prompt": "A small red park train rolls past a big brown volcano puffing round white smoke. On a grassy path in front, hurrying, tongue out, tired little legs: DESI, blue sky, green trees"
   },
   {
-   "text": "Choo choo! The train goes in the tunnel!",
-   "cue": "Wave at the little train. Where did it go? There it is!",
-   "prompt": "DESI waving at a small old-fashioned red and black steam locomotive kiddie train chugging out of a red rock tunnel on a little track in a park"
+   "text": "Into the dark tunnel. Where did it go?",
+   "cue": "Hide your face in your hands. Where's Lucas?",
+   "prompt": "A dark empty round tunnel in a red rock hill, a train track going in, no train. Sitting on the grass beside it, puzzled, one front foot scratching her head: DESI"
   },
   {
-   "text": "The volcano goes puff, puff! Smoke!",
-   "cue": "Watch the volcano puff. It can be loud, so hold hands.",
-   "prompt": "DESI looking amazed at a big friendly play volcano on a playground puffing a little white cloud of smoke from its top, dinosaurs nearby"
+   "text": "Choo choo! There it is!",
+   "cue": "Peek-a-boo! There's Lucas!",
+   "prompt": "A small red park train with a round smiling front bursts out of a dark red rock tunnel, white steam puffing. On the grass at the side, jumping for joy: DESI"
   },
   {
-   "text": "Bang the pipes! Boom, boom, ding!",
-   "cue": "Find the musical pipes and play a song together.",
-   "prompt": "DESI happily tapping colorful outdoor musical play pipes and chimes on a playground with a little drumstick, music notes floating"
+   "text": "The train stops. All aboard, Desi!",
+   "cue": "Climb on up! Lucas rides on a lap.",
+   "prompt": "A small red park train stopped at a little wooden station with a striped roof. Climbing up the step into an open train car, smiling: DESI"
+  },
+  {
+   "text": "Chugga chugga, choo choo! Wheee!",
+   "cue": "Bounce Lucas on your knee like a train.",
+   "prompt": "Riding in the open car of a small red park train, front feet up in the air, mouth wide open laughing, bandana flying in the wind, trees whizzing by: DESI"
   }
  ],
- "end": "Bye-bye, dinosaurs! Roar!"
+ "end": "Bye-bye, train! Choo choo!"
 }

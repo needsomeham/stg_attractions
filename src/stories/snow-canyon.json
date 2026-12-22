@@ -1,42 +1,42 @@
 {
- "title": "Desi in Snow Canyon",
- "cover": "DESI on soft red sand dunes in a canyon with red and white striped cliffs, black lava rock and a blue sky",
+ "title": "Where Is Grandpa Tortoise?",
+ "cover": "Shading its eyes with one front foot, searching far into the distance from the top of a red rock: DESI, red and white striped canyon cliffs and cold plain black boulders behind",
  "pages": [
   {
-   "text": "Desi goes to the big red canyon.",
-   "cue": "Point to the red rocks. Point to the white rocks.",
+   "text": "Desi is looking for Grandpa. Grandpa is big and round!",
+   "cue": "Make a big round circle with your arms.",
    "prompt": "DESI on a path in a wide canyon with tall red and white striped sandstone cliffs and black lava rocks"
   },
   {
-   "text": "Soft red sand. Squish, squish!",
-   "cue": "Feel the sand. Is it warm?",
-   "prompt": "DESI walking on soft red sand dunes, leaving little footprints, smooth wavy sand around"
+   "text": "Big and round! Is it Grandpa? No! A red rock.",
+   "cue": "Pat the red rock. Pat, pat, pat.",
+   "prompt": "A huge smooth round red boulder shaped a little like a tortoise shell. Hugging and patting its side, much smaller than the boulder: DESI, sandy canyon"
   },
   {
-   "text": "Wheee! Slide down the dune!",
-   "cue": "Can Lucas slide down the sand?",
-   "prompt": "DESI sliding happily down a gentle red sand dune on her shell, sand flying up"
-  },
-  {
-   "text": "Black lava rocks. Bumpy, bumpy.",
-   "cue": "Touch the bumpy black rock.",
+   "text": "Black and bumpy! Is it Grandpa? No! Lava rock.",
+   "cue": "Touch the bumpy black rock. It came from a volcano!",
    "prompt": "DESI walking carefully over bumpy black lava rocks with red cliffs behind"
   },
   {
-   "text": "A little cave. Hello in there!",
-   "cue": "Say hello! Does the cave say it back?",
-   "prompt": "DESI peeking into the opening of a black lava rock cave, red rock cliffs and blue sky behind"
+   "text": "Hello in there! Is it Grandpa? No! A little cave.",
+   "cue": "Call hello! Does the cave say it back?",
+   "prompt": "Seen from behind, a dark round cave mouth in black lava rock. Leaning in at the entrance to call into it, back of shell toward us: DESI"
   },
   {
-   "text": "A great big stone tortoise! Hello, Grandpa!",
+   "text": "Up the sand, and... wheee! Down, down, down!",
+   "cue": "Climb up the soft sand. Can Lucas slide down?",
+   "prompt": "Action scene: sliding fast DOWN a steep red sand dune on her belly, legs spread wide in the air, mouth open laughing, sand spraying behind: DESI"
+  },
+  {
+   "text": "Big and round... It's Grandpa! Hello, Grandpa!",
    "cue": "Walk the short Tortoise Walk to find the giant stone tortoise.",
-   "prompt": "DESI happily hugging the front leg of a huge carved gray granite tortoise statue in the desert, the statue much bigger than her, red cliffs behind"
+   "prompt": "At the right, a giant carved gray granite tortoise statue on a stone base. At the left, face to face with the statue, looking up at it and smiling with joy: DESI, desert bushes, blue sky"
   },
   {
-   "text": "A narrow canyon. Cool and shady.",
-   "cue": "Walk in Jenny's Canyon together.",
-   "prompt": "DESI walking through a narrow cool slot canyon with smooth curving red rock walls, light glowing from above"
+   "text": "Grandpa is made of stone. Desi hugs him anyway.",
+   "cue": "Give Grandpa a pat. Now a hug for Lucas!",
+   "prompt": "SLEEPING, smiling sweetly, leaning its cheek and one front foot against a giant smooth gray granite tortoise statue in a gentle hug, desert bushes, warm light"
   }
  ],
- "end": "Bye-bye, Snow Canyon! Bye-bye, red sand!"
+ "end": "Bye-bye, Grandpa! See you soon!"
 }

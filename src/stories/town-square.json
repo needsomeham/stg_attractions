@@ -1,37 +1,42 @@
 {
- "title": "Desi Goes to Town",
- "cover": "DESI smiling in a sunny town park, a red brick building with a tall white steeple behind, green grass, big shade trees and a little splash fountain",
+ "title": "What's That Sound?",
+ "cover": "Close-up: DESI tilts her head and listens with a delighted open smile, colorful music notes floating all around, green town park behind",
  "pages": [
   {
-   "text": "Desi goes to town. Come too, Lucas!",
-   "cue": "Point to the tall white steeple.",
-   "prompt": "DESI walking happily along a path in a green park, a red brick church building with a tall white steeple behind, big shade trees"
+   "text": "La, la, la! What's that sound?",
+   "cue": "Cup your hand to your ear. What can Lucas hear?",
+   "prompt": "DESI stops on a park path, one front foot lifted, head turned back to listen, small music notes drifting in from the edge of the picture, big shady trees"
   },
   {
-   "text": "Whoosh! Water jumps up, up, up!",
-   "cue": "Can Lucas jump up too? (Splash pad runs in warm months.)",
+   "text": "Is it the tall steeple? No, no, no.",
+   "cue": "Point up to the white steeple. Shake your heads: no, no, no!",
+   "prompt": "Looking up from the ground at a red sandstone church with a very tall white steeple against blue sky, seen from behind and very small at the bottom: DESI"
+  },
+  {
+   "text": "Is it the jumping water? No, no, no.",
+   "cue": "Whoosh! Can Lucas jump up too? (The splash pad runs in warm months.)",
    "prompt": "DESI giggling as little fountains of water shoot up from the ground around her on a sunny splash pad, droplets sparkling"
   },
   {
-   "text": "Splish, splash! A little stream.",
-   "cue": "Touch the water. Is it cold?",
+   "text": "Is it the little stream? No, no, no.",
+   "cue": "Splish, splash! Is the water cold?",
    "prompt": "DESI dipping one front foot into a shallow little stream that runs over smooth stones through a park, tiny splashes"
   },
   {
-   "text": "Round and round goes the carousel.",
-   "cue": "Wave bye-bye and hello as it goes around!",
+   "text": "La, la, la! Closer, closer...",
+   "cue": "Whisper it. Tiptoe, tiptoe!",
+   "prompt": "DESI tiptoes sneaking past a big tree trunk, excited wide eyes, music notes floating, and in the distance the striped round roof of a carousel glows"
+  },
+  {
+   "text": "It's the carousel!",
+   "cue": "Clap, clap, clap! Which animal does Lucas like?",
+   "prompt": "Wide view of a big old-fashioned carousel with painted horses, gold poles and a striped roof, music notes in the air. In front, small, cheering on her back legs with both front feet up: DESI"
+  },
+  {
+   "text": "Round and round and round! Wheee!",
+   "cue": "Turn around together. Round and round!",
    "prompt": "DESI riding a colorful carousel horse on a merry-go-round with a striped canopy, other carousel animals around, joyful"
-  },
-  {
-   "text": "A horse! A giraffe! Up and down.",
-   "cue": "Which animal does Lucas want to ride?",
-   "prompt": "close view of colorful painted carousel animals, a horse, a giraffe and a rabbit, with DESI peeking out between them smiling"
-  },
-  {
-   "text": "Big trees, cool shade. Ahhh.",
-   "cue": "Find a shady spot for a snack.",
-   "prompt": "DESI resting on green grass under a huge leafy shade tree, eating a little strawberry, calm and sleepy"
   }
  ],
- "end": "Bye-bye, town! Bye-bye, carousel!"
+ "end": "Bye-bye, carousel! La, la, la!"
 }

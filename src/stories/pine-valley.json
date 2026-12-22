@@ -1,37 +1,42 @@
 {
- "title": "Desi Goes to the Mountains",
- "cover": "DESI in a mountain valley with tall pine trees, a small white wooden church with a pointy steeple, a wooden fence",
+ "title": "Brrr, Desi!",
+ "cover": "Wearing a red knit hat with a pompom, catching snowflakes on her tongue: DESI, snowy pine trees and mountains behind",
  "pages": [
   {
-   "text": "Desi goes up to the mountains.",
-   "cue": "Point to the tall trees.",
-   "prompt": "DESI on a mountain road surrounded by tall green pine trees, gray-green mountains behind"
+   "text": "Snow! A snowflake lands on Desi's nose.",
+   "cue": "Touch Lucas's nose. Boop!",
+   "prompt": "Close-up: one white snowflake sits on the tip of her nose, eyes crossed looking at it: DESI, soft snowy pine forest behind"
   },
   {
-   "text": "A white church with a pointy top!",
-   "cue": "Can Lucas find the pointy top?",
-   "prompt": "DESI looking at a small old white wooden church with a pointy steeple in a green meadow"
+   "text": "Brrr! Cold nose. Cold toes.",
+   "cue": "Brrr! Rub Lucas's hands warm. (No snow? Feel the cool mountain air.)",
+   "prompt": "Shivering in deep snow, front legs hugging its own body, small worried closed mouth, blue-tinted nose, wiggly shiver lines around: DESI, snowy pine trees"
   },
   {
-   "text": "Pinecones! Bumpy pinecones.",
-   "cue": "Find a pinecone to hold.",
-   "prompt": "DESI holding a big pinecone, more pinecones on the forest floor under pine trees"
+   "text": "Horse is warm. Fuzzy, fuzzy coat!",
+   "cue": "Can Lucas say neigh? Look for horses in the fields.",
+   "prompt": "A big fluffy brown horse in a snowy field behind a wooden fence, breath puffing. Looking up at it from the snow, shivering: DESI"
   },
   {
-   "text": "Snow! Cold, cold, cold.",
-   "cue": "Touch the snow. Brrr! (Winter)",
-   "prompt": "DESI happily standing in soft white snow under snowy pine trees, snowflakes falling"
+   "text": "Squirrel is warm. Big, fluffy tail!",
+   "cue": "Look up in the pine trees. Anybody home?",
+   "prompt": "A cozy red squirrel on a snowy pine branch, wrapped in its own big fluffy tail like a blanket. Looking up from below, shivering: DESI"
   },
   {
-   "text": "Horses in the field. Neigh!",
-   "cue": "Can Lucas say neigh?",
-   "prompt": "DESI watching two gentle horses in a green field behind a wooden fence"
+   "text": "Desi hides in the shell. Brrr! Still cold.",
+   "cue": "Hide under a blanket. Where's Lucas?",
+   "prompt": "Hiding inside its shell in falling snow, only the top of the round green face with two big round shiny cartoon eyes peeking out from under the shell rim, snow piled on top: DESI"
   },
   {
-   "text": "A wooden fence. Walk along it.",
-   "cue": "Count the posts. One, two, three!",
-   "prompt": "DESI walking along a rustic wooden rail fence in a mountain meadow with wildflowers"
+   "text": "A red hat! A red scarf! Warm, warm, warm.",
+   "cue": "Hat on! Is Lucas cozy too?",
+   "prompt": "Snug and smiling with eyes closed, wearing a red knit hat with a pompom and a long red scarf: DESI, soft snow falling, pine trees"
+  },
+  {
+   "text": "Crunch, crunch, crunch! Desi loves the snow!",
+   "cue": "Can Lucas find the white church with the pointy top?",
+   "prompt": "Wearing a red knit hat and red scarf, leaping in the snow and tossing snow up in the air, laughing: DESI, a white wooden church with a pointed steeple and snowy mountains behind"
   }
  ],
- "end": "Bye-bye, mountains! Bye-bye, pine trees!"
+ "end": "Bye-bye, snow! Bye-bye, mountains!"
 }

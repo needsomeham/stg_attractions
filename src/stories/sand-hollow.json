@@ -1,37 +1,42 @@
 {
- "title": "Desi Goes to the Beach",
+ "title": "Dig, Dig, Swish!",
  "cover": "DESI on a red-orange sand beach beside bright blue water, big rounded red rocks, a little boat far away",
  "pages": [
   {
-   "text": "Desi goes to the red beach!",
-   "cue": "Point to the blue water.",
-   "prompt": "DESI on a red-orange sand beach looking at a big blue lake, rounded red rocks around"
+   "text": "Dig, dig, dig! Desi makes a little castle.",
+   "cue": "Dig, dig, dig in the red sand!",
+   "prompt": "Happily patting a small red sand castle with her front feet, a blue bucket and shovel beside her: DESI, at the edge of a calm blue lake"
   },
   {
-   "text": "Red sand! Dig, dig, dig.",
-   "cue": "Can Lucas dig in the sand?",
-   "prompt": "DESI digging happily in red-orange sand with a little toy shovel and a bucket"
+   "text": "Swish! Here comes a wave. Uh-oh! All gone.",
+   "cue": "Wash your hands through the air. Swish! All gone!",
+   "prompt": "A foamy blue wave washes over a melting lump of red sand. Beside it, front feet on her cheeks, surprised round mouth: DESI"
   },
   {
-   "text": "Little waves. Splish, splash!",
-   "cue": "Touch the water with your toes.",
-   "prompt": "DESI at the edge of blue water as tiny gentle waves wash over her feet on red sand"
+   "text": "Dig, dig, dig! Desi makes a bigger castle.",
+   "cue": "Pat, pat, pat the sand.",
+   "prompt": "Digging fast with both front feet, red sand flying up behind her, a medium red sand castle with two towers beside her: DESI, blue lake behind"
   },
   {
-   "text": "A boat! Bye-bye, boat!",
-   "cue": "Wave at the boats.",
-   "prompt": "DESI waving at a small boat sailing on a blue lake, red rocks along the shore"
+   "text": "Swish! Here comes a wave. Uh-oh! All gone.",
+   "cue": "Say it together: uh-oh!",
+   "prompt": "Sitting in shallow foamy water with a wet lump of red sand on top of her head, grumpy funny frown: DESI, blue lake"
   },
   {
-   "text": "Footprints in the sand. Whose are those?",
-   "cue": "Make footprints. Big and little!",
-   "prompt": "DESI looking at a trail of little tortoise footprints and bird footprints in red sand"
-  },
-  {
-   "text": "A bird by the water. Hello, bird!",
-   "cue": "Find a bird.",
+   "text": "Hello, bird! Bird says, \"Up here, Desi!\"",
+   "cue": "Look for a bird by the water. Hello, bird!",
    "prompt": "DESI meeting a friendly white egret standing at the edge of blue water on a red sand beach"
+  },
+  {
+   "text": "Dig, dig, dig! Desi makes a great BIG castle.",
+   "cue": "Reach up high. So big!",
+   "prompt": "A great big red sand castle with many towers and a little flag, taller than DESI, who stands on tiptoe to pat the top. High dry beach, blue lake far behind, a white egret watching"
+  },
+  {
+   "text": "Swish! Here comes a wave... Hooray! Still there!",
+   "cue": "Clap for Desi! Clap for Lucas!",
+   "prompt": "A great big red sand castle with towers and a flag stands safe on the beach, a small wave stopping far below it. Cheering, front feet high: DESI, beside a white egret with wings open"
   }
  ],
- "end": "Bye-bye, beach! Bye-bye, blue water!"
+ "end": "Bye-bye, castle! Swish, swish!"
 }

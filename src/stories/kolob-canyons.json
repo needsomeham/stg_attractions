@@ -1,37 +1,42 @@
 {
- "title": "Desi Drives Up High",
+ "title": "One, Two, Three, Kolob!",
  "cover": "DESI at a scenic overlook with dramatic tall red rock finger canyons, pine trees and snow on distant peaks",
  "pages": [
   {
-   "text": "Desi goes for a ride. Up, up, up!",
-   "cue": "Point up the mountain!",
-   "prompt": "DESI looking out of a little car window at a winding road going up toward red rock mountains"
+   "text": "ONE little car. Up, up, up!",
+   "cue": "Hold up one finger. One!",
+   "prompt": "One small yellow car drives up a winding road between red cliffs and green trees. Leaning out of the car window, bandana flying, happy: DESI"
   },
   {
-   "text": "Tall red rocks like big fingers!",
-   "cue": "Hold up your fingers. Like the rocks!",
-   "prompt": "DESI gazing at tall red rock canyons shaped like giant fingers, blue sky"
+   "text": "TWO black ravens. Caw, caw!",
+   "cue": "Hold up two fingers. One, two! Can Lucas say caw?",
+   "prompt": "Two black ravens glide side by side in a wide blue sky over red cliffs. Below on a rock, looking up at them with an open happy mouth, waving one front foot: DESI"
   },
   {
-   "text": "Green trees. Smell the pine.",
-   "cue": "Sniff, sniff! What does it smell like?",
-   "prompt": "DESI sniffing a green pine branch with juniper and pine trees around on a mountain"
+   "text": "THREE green trees. Sniff, sniff, sniff!",
+   "cue": "Count and sniff. One, two, three!",
+   "prompt": "Exactly three green pine trees in a row on a red hill. Nose lifted high to smell them, eyes shut, blissful: DESI, in front"
   },
   {
-   "text": "Caw, caw! A black raven.",
-   "cue": "Can Lucas say caw?",
-   "prompt": "DESI watching a black raven flying in the wind above red cliffs"
+   "text": "FOUR round rocks. Step, step, step, step!",
+   "cue": "One, two, three, four! Find four little rocks.",
+   "prompt": "Four big round gray boulders in a neat row on plain bare smooth sand, evenly spaced, nothing else on the ground. Standing on top of the last boulder at the right, proud: DESI, plain pale sky"
   },
   {
-   "text": "Rocks on the trail. Step, step.",
-   "cue": "Pick up a little rock. Then put it back!",
-   "prompt": "DESI on a rocky trail with pebbles and small rocks, pine trees around"
+   "text": "FIVE red fingers, tall as the sky!",
+   "cue": "Hold up your whole hand. One, two, three, four, five!",
+   "prompt": "Five giant tall narrow red sandstone cliffs stand in a row, evenly spaced, rough rock with flat tops and green trees at their feet, blue sky between them. Very small at the bottom: DESI looking up"
   },
   {
-   "text": "Far away, blue mountains.",
-   "cue": "Look far, far away.",
+   "text": "High five, Kolob! High five, Lucas!",
+   "cue": "High five! Again! Again!",
+   "prompt": "Close-up: holding one front foot up flat toward us, big laughing smile: DESI, red canyon cliffs and green pine trees behind"
+  },
+  {
+   "text": "And way, way out there... too many mountains to count!",
+   "cue": "Look far, far away. Wave to the blue mountains.",
    "prompt": "DESI sitting on an overlook looking at faraway blue mountains layered into the distance"
   }
  ],
- "end": "Bye-bye, big red fingers! Bye-bye, mountains!"
+ "end": "Bye-bye, red fingers! One, two, three, bye!"
 }

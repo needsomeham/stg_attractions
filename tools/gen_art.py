@@ -12,10 +12,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 GW = os.environ.get('LME_STUDIO', 'http://127.0.0.1:8189')
-STYLE = ("Gentle board book illustration in soft loose watercolor with thin pencil outlines, pale airy "
-         "pastel washes, bright daylight, white paper showing through, simple rounded shapes, calm and cozy. Scene:")
-DESI = ("a small round baby desert tortoise with a honey-tan domed shell, olive-green skin, big shiny dark "
-        "eyes, rosy cheeks and a little teal bandana")
+STYLE = ("Board book illustration in soft loose watercolor, thin pencil outlines, pale airy pastel washes, "
+         "LIGHT, white paper showing through, simple rounded shapes. ")
+# Never put the name "Desi" in the prompt: the model letters it onto the picture.
+DESI = ("a baby tortoise with a honey-tan domed shell, olive-green skin, big shiny dark eyes, rosy cheeks "
+        "and a teal bandana around the neck")
+
+SLEEPING = ("a sleeping baby tortoise with a honey-tan domed shell, olive-green skin, tightly closed eyes, rosy cheeks "
+            "and a teal bandana around the neck")
 
 def call(path, body=None):
     req = urllib.request.Request(GW + path, data=json.dumps(body).encode() if body else None,
@@ -38,8 +42,9 @@ def generate(prompt, count, size='landscape', seed=None):
         if st['state'] == 'done': return job['seed'], st['raw'] or st['images']
         if st['state'] == 'error': raise RuntimeError(f'job failed: {st}')
 
-def full_prompt(p):
-    text = STYLE + ' ' + p.replace('DESI', DESI)
+def full_prompt(p, light='bright daylight'):
+    # Lead with the action and the camera angle; if Desi comes first the model always draws the same pose.
+    text = STYLE.replace('LIGHT', light) + p.replace('SLEEPING', SLEEPING).replace('DESI', DESI)
     if len(text) > 600: raise SystemExit(f'prompt too long ({len(text)}): {p[:60]}...')
     return text
 
@@ -56,12 +61,13 @@ def main():
     out = ROOT / 'art/raw' / slug; out.mkdir(parents=True, exist_ok=True)
     for name, prompt in jobs:
         if names and name not in names: continue
-        seed, files = generate(full_prompt(prompt), count)
+        seed, files = generate(full_prompt(prompt, story.get('light', 'bright daylight')), count)
         saved = []
         for k, f in enumerate(files):
             q = urllib.parse.urlencode({'f': f['filename'], 'sf': f.get('subfolder', '')}) if isinstance(f, dict) else f.split('?', 1)[1]
             data = urllib.request.urlopen(GW + '/api/image?' + q, timeout=60).read()
             dst = out / f'{name}_{seed}_{k}.png'; dst.write_bytes(data); saved.append(dst.name)
+        picks = json.loads(picks_f.read_text()) if picks_f.exists() else {}   # re-read: picks may be edited mid-run
         picks.setdefault(slug, {})[name] = saved[0]
         print(name, *saved, flush=True)
         picks_f.write_text(json.dumps(picks, indent=1))

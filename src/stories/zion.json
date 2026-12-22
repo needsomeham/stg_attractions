@@ -1,37 +1,42 @@
 {
- "title": "Desi Visits Zion",
+ "title": "Big Zion, Little Desi",
  "cover": "DESI on a riverside path with enormous towering orange and red canyon walls, a sparkling river and green cottonwood trees",
  "pages": [
   {
-   "text": "Desi goes to see the big, big rocks.",
-   "cue": "Look up, up, up! Point to the top.",
-   "prompt": "DESI looking way up at enormous towering orange and red canyon walls, tiny next to them"
+   "text": "Big, big rocks! Little, little Desi.",
+   "cue": "Look up, up, up! Can Lucas see the top?",
+   "prompt": "Enormous towering red canyon walls fill the whole picture, reaching to the sky. At the very bottom, tiny as a pebble on the path: a tiny baby tortoise with a teal bandana, looking up"
   },
   {
-   "text": "A river! Splash, splash.",
-   "cue": "Listen to the river. Find the water.",
+   "text": "Big, big river! Little, little splash.",
+   "cue": "Listen to the river. Splash!",
    "prompt": "DESI beside a clear river splashing over round rocks, cottonwood trees, canyon walls behind"
   },
   {
-   "text": "A bridge. Walk across. Clip, clop!",
-   "cue": "Walk over the bridge together.",
+   "text": "Big, big bridge! Little, little steps.",
+   "cue": "Walk across together. Tip, tap, tip, tap!",
    "prompt": "DESI walking across a little wooden footbridge over a river, big red cliffs behind"
   },
   {
-   "text": "Deer! Big ears. Shhh.",
-   "cue": "Shhh. Can you see the deer?",
-   "prompt": "DESI quietly watching a gentle mule deer with big ears eating grass in a meadow by a canyon"
+   "text": "Big, big deer! Little, little deer. Shhh.",
+   "cue": "Look on the grass for deer. Shhh!",
+   "prompt": "A tall brown mother deer with big ears nuzzles her small spotted fawn, both standing on green grass at the right. Far at the left behind some grass, watching quietly: DESI. Red canyon cliffs behind"
   },
   {
-   "text": "Gobble gobble! A turkey!",
-   "cue": "Can Lucas say gobble gobble?",
-   "prompt": "DESI giggling as two wild turkeys walk past on a grassy path in a canyon"
+   "text": "Big, big turkey! Little, little turkeys.",
+   "cue": "Gobble, gobble! Can Lucas gobble?",
+   "prompt": "A big wild turkey walks in a line with four tiny fluffy turkey chicks behind it. Marching along at the end of the line, last in the row: DESI, red cliffs behind"
   },
   {
-   "text": "Drip, drip. Water on the rock wall.",
-   "cue": "Find the wet rocks and green plants.",
+   "text": "Big, big wall! Little, little drips.",
+   "cue": "Find the wet rocks and green plants. Drip, drip!",
    "prompt": "DESI looking at water dripping down a wet canyon rock wall covered in little green ferns"
+  },
+  {
+   "text": "Little, little Desi. Big, BIG hug!",
+   "cue": "Little Lucas, big hug! Squeeze!",
+   "prompt": "Eyes closed and smiling, front legs stretched as wide as they can go, hugging a giant smooth red rock: DESI, warm golden sunset light"
   }
  ],
- "end": "Bye-bye, big rocks! Bye-bye, river!"
+ "end": "Bye-bye, big Zion! Bye-bye, little Lucas!"
 }

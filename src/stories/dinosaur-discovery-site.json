@@ -1,36 +1,41 @@
 {
- "title": "Desi Finds Dinosaur Footprints",
+ "title": "Who Went Stomp?",
  "cover": "DESI in a bright sunny museum hall looking up in wonder at a tall friendly dinosaur skeleton, big windows, flat stone slabs on the floor",
  "pages": [
   {
-   "text": "Desi goes to see the dinosaurs!",
-   "cue": "Point to the dinosaur.",
-   "prompt": "DESI walking into a bright museum hall and looking up at a big dinosaur skeleton"
+   "text": "Big footprints in the rock! Who went stomp?",
+   "cue": "Find a big footprint. How many toes? One, two, three!",
+   "prompt": "A big smooth flat empty slab of tan rock fills the lower half of the picture, plain and bare. Standing at the far edge of it, looking down amazed: DESI, sunny museum hall behind"
   },
   {
-   "text": "Long, long ago, dinosaurs walked here.",
-   "cue": "Stomp, stomp, stomp!",
-   "prompt": "a friendly cartoon dinosaur walking along a muddy lake shore long ago, leaving big footprints, with DESI watching from a rock"
+   "text": "Was it Duck? Waddle, waddle. No! Too little.",
+   "cue": "Waddle like a duck!",
+   "prompt": "A small white duck waddles past with wings out, wet sand. Watching it and shaking her head: DESI, blue lake behind"
   },
   {
-   "text": "Big footprints! Stomp, stomp!",
-   "cue": "Find the big footprints in the rock. Can Lucas put his hand in one?",
+   "text": "Was it Bunny? Hop, hop. No! Too little.",
+   "cue": "Hop, hop, hop with Lucas!",
+   "prompt": "A small brown bunny in mid-hop high in the air, ears flying. Looking up at it, mouth open: DESI, blue lake behind"
+  },
+  {
+   "text": "Was it Desi? Step, step. No! Too little.",
+   "cue": "Take tiny steps. Step, step, step.",
+   "prompt": "Looking down at her own little front foot, lifted up in front of her face, curious: DESI, on a wide empty sandy lake shore, blue water behind"
+  },
+  {
+   "text": "Stomp! Stomp! STOMP! Who is it?",
+   "cue": "Get louder each time. Stomp, stomp, STOMP!",
+   "prompt": "Two gigantic green dinosaur legs with three-toed feet stand like tree trunks, the body too tall to fit in the picture. Tiny between them, looking straight up: DESI, lake shore"
+  },
+  {
+   "text": "It's a dinosaur! ROAR!",
+   "cue": "Long, long ago, dinosaurs walked right here!",
    "prompt": "a big friendly green cartoon dinosaur stomping happily along a muddy lake shore long ago, a line of deep footprints behind it, DESI cheering from a rock"
   },
   {
-   "text": "A little dinosaur. A big dinosaur.",
-   "cue": "Find a big track and a little track. Which one is big?",
-   "prompt": "a big friendly cartoon dinosaur and a tiny baby dinosaur walking together along a muddy shore by a lake, DESI watching and smiling from a rock nearby"
-  },
-  {
-   "text": "A big dinosaur skeleton. Hello!",
-   "cue": "Can Lucas find the teeth?",
-   "prompt": "DESI looking up at a tall dinosaur skeleton with a big friendly head in a museum, a little gasp"
-  },
-  {
-   "text": "Desi stomps like a dinosaur. Roar!",
-   "cue": "Can Lucas be a dinosaur? Roar!",
-   "prompt": "DESI stomping and roaring playfully like a dinosaur, leaving little tortoise footprints in sand"
+   "text": "Stomp like a dinosaur, Desi! ROAR!",
+   "cue": "Can Lucas stomp and roar?",
+   "prompt": "Standing tall on her back legs like a dinosaur, front feet held up, happy round open mouth with a pink tongue, giggling, one back foot stomping up dust puffs: DESI, plain sandy ground"
   }
  ],
  "end": "Bye-bye, dinosaurs! Stomp, stomp!"

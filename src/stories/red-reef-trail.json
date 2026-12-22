@@ -1,36 +1,41 @@
 {
- "title": "Desi Splashes at Red Reef",
+ "title": "Where Is the Water?",
  "cover": "DESI beside a small waterfall splashing into a clear pool between tall red rock walls, green cottonwood trees",
  "pages": [
   {
-   "text": "Desi walks in a red rock canyon.",
-   "cue": "Point to the red walls.",
-   "prompt": "DESI walking on a sandy trail between tall red rock canyon walls, green cottonwood trees"
+   "text": "The sun is hot. Desi wants to splash!",
+   "cue": "Point to the sun. Phew! Hot, hot, hot.",
+   "prompt": "Big bright yellow sun over red canyon walls. Hot and droopy, tongue out, wiping her forehead with one front foot: DESI, on a dry sandy trail"
   },
   {
-   "text": "Soft sand on the trail. Step, step.",
-   "cue": "Can Lucas make footprints?",
-   "prompt": "DESI looking back at her little footprints in soft orange sand on a canyon trail"
+   "text": "Soft sand. Step, step. No water here!",
+   "cue": "Can Lucas make footprints in the sand?",
+   "prompt": "Seen from behind, plodding away from us along a dry sandy trail that winds between high red canyon walls: DESI, small in a wide view"
   },
   {
-   "text": "Listen! Water running. Splash!",
-   "cue": "Shhh. Can you hear the water?",
-   "prompt": "DESI listening to a little creek running over smooth red rocks, water sparkling"
+   "text": "A big green tree. Ahh, shade! No water here!",
+   "cue": "Find a shady tree. Ahh!",
+   "prompt": "A giant green cottonwood tree with wide cool shade. Flopped down flat on her belly in the shade at its roots, legs stretched out, relaxed: DESI, red cliffs behind"
   },
   {
-   "text": "A waterfall! Whoosh!",
-   "cue": "Find the little waterfall.",
+   "text": "Hello, lizard! Where is the water?",
+   "cue": "Lizards do push-ups. Can Lucas?",
+   "prompt": "DESI watching a small lizard doing push-ups on a warm red rock, both happy"
+  },
+  {
+   "text": "Shhh. Listen. Drip, drip, drip...",
+   "cue": "Quiet as can be. Can you hear water?",
+   "prompt": "Clear water drops drip from a mossy ledge of red rock into a tiny puddle. Watching the drops fall, eyes wide, mouth a little round o, very still and quiet: DESI, red canyon behind"
+  },
+  {
+   "text": "Whoosh! A waterfall!",
+   "cue": "Find the little waterfall. Whoosh!",
    "prompt": "DESI amazed in front of a small waterfall pouring into a clear green pool between red rocks"
   },
   {
-   "text": "Swirly red rock. Round and round.",
-   "cue": "Trace the swirly lines with your finger.",
-   "prompt": "DESI tracing swirly striped patterns on smooth red sandstone with one foot"
-  },
-  {
-   "text": "A lizard says hi. Push-ups!",
-   "cue": "Lizards do push-ups! Can Lucas?",
-   "prompt": "DESI watching a small lizard doing push-ups on a warm red rock, both happy"
+   "text": "Splash, splash, splash! Happy, happy Desi.",
+   "cue": "Dip your fingers in and splash, splash! Hold on tight to Lucas.",
+   "prompt": "Splashing in a shallow clear pool under a small waterfall, front feet up, water drops flying everywhere, eyes shut and laughing with joy: DESI"
   }
  ],
  "end": "Bye-bye, waterfall! Splash, splash!"

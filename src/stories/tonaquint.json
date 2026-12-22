@@ -1,37 +1,42 @@
 {
- "title": "Desi Says Hello to the Ducks",
- "cover": "DESI sitting at the edge of a calm green pond with cattails, ducks swimming, big shady trees around",
+ "title": "Where Is Little Duck?",
+ "cover": "A brown mother duck with a worried face stands at the left of a pond bank. At the right, looking behind a clump of green reeds, searching: DESI. Between them a tiny fluffy yellow duckling hides in the reeds, only its head showing",
  "pages": [
   {
-   "text": "Desi goes to the pond. Come too, Lucas!",
-   "cue": "Point to the water.",
-   "prompt": "DESI walking on a garden path toward a calm pond surrounded by big green trees and flowers"
+   "text": "Quack, quack! Where is Little Duck?",
+   "cue": "Look around the pond. Can Lucas say quack?",
+   "prompt": "A brown mother duck on the pond grass quacks with her wings spread wide. Facing her, listening kindly: DESI. Pond and reeds behind"
   },
   {
-   "text": "Ducks! Quack, quack, quack!",
-   "cue": "Can Lucas say quack?",
-   "prompt": "DESI smiling at three ducks swimming in a calm pond with cattails, ripples on the water"
+   "text": "Is Little Duck on the log? No! That's a turtle.",
+   "cue": "Look for turtles sitting in the sun.",
+   "prompt": "A small green pond turtle with yellow stripes naps on a log in the water. Leaning over from the bank to look at it, surprised: DESI"
   },
   {
-   "text": "A turtle on a log. Hello, cousin!",
-   "cue": "Turtles like to sit in the sun. Can you find one?",
-   "prompt": "DESI waving at a little green pond turtle sunning on a log in the water"
-  },
-  {
-   "text": "Swish, swish. A fish!",
-   "cue": "Look into the water. See anything swimming?",
+   "text": "Is Little Duck in the water? No! That's a fish.",
+   "cue": "Swish, swish! See anything swimming?",
    "prompt": "DESI peering into clear pond water at a small orange fish swimming among water plants"
   },
   {
-   "text": "A squirrel runs up the tree. Zoom!",
+   "text": "Is Little Duck in the tree? No! That's a squirrel.",
    "cue": "Point up, up, up the tree.",
    "prompt": "DESI watching a fluffy squirrel run up the trunk of a big tree, leaves overhead"
   },
   {
-   "text": "Tweet, tweet! A little bird sings.",
-   "cue": "Shhh. Listen. Can you hear a bird?",
-   "prompt": "DESI listening with eyes closed and smiling as a little songbird sings on a branch above with flowers"
+   "text": "Shhh. Peep, peep! Who is in the grass?",
+   "cue": "Whisper it! Get ready...",
+   "prompt": "Tall green reeds fill most of the picture, a few reeds shaking. Crouched low in front, one front foot held up to her mouth for quiet, wide curious eyes: DESI"
+  },
+  {
+   "text": "Peep, peep! There you are, Little Duck!",
+   "cue": "Peek-a-boo! Hide your eyes and pop out.",
+   "prompt": "A tiny fluffy yellow duckling bursts out of tall green reeds with wings up, happy. Laughing with open mouth beside it: DESI"
+  },
+  {
+   "text": "Mama Duck and Little Duck. Swim, swim, swim.",
+   "cue": "A big hug for Lucas, just like Mama Duck.",
+   "prompt": "A brown mother duck and one tiny fluffy yellow duckling swim close together on a sunny blue pond, seen up close. Small on the far bank, waving one front foot: DESI"
   }
  ],
- "end": "Bye-bye, ducks! Quack, quack!"
+ "end": "Bye-bye, Little Duck! Peep, peep!"
 }

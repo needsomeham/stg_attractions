@@ -1,37 +1,42 @@
 {
- "title": "Desi Climbs the Red Rocks",
+ "title": "Up, Up, Up!",
  "cover": "DESI standing proudly on top of a big round red sandstone boulder, more rounded red rocks around, blue sky with puffy clouds",
  "pages": [
   {
-   "text": "Desi climbs the red rocks. Up, up, up!",
-   "cue": "Point to the big red rocks.",
-   "prompt": "DESI climbing up a gently sloped round red sandstone rock, determined and happy, blue sky behind"
-  },
-  {
-   "text": "Big white letters on the hill!",
+   "text": "Big white letters, way up high! Let's go, Desi!",
    "cue": "Can Lucas find the big white letters? They spell DIXIE.",
    "prompt": "DESI looking up at a big red rock hill with the word \"DIXIE\" painted on it in giant white capital letters, wide view, blue sky"
   },
   {
-   "text": "A little crack in the rock. Peek-a-boo!",
-   "cue": "Play peek-a-boo around a rock.",
-   "prompt": "DESI playfully peeking her head out from a narrow gap between two tall red sandstone rocks, only her head and bandana showing, playing peek-a-boo"
+   "text": "Up, up, up! Climb, Desi, climb.",
+   "cue": "Lift Lucas up, up, up!",
+   "prompt": "DESI climbing up a gently sloped round red sandstone rock, determined and happy, blue sky behind"
   },
   {
-   "text": "A lizard! Hello, lizard.",
-   "cue": "Lizards love warm rocks. Look but don't touch.",
-   "prompt": "DESI nose to nose with a small friendly gray-brown lizard sitting on a warm red rock, both curious"
+   "text": "Uh-oh! Down, down, down!",
+   "cue": "Oops! Slide Lucas down your legs.",
+   "prompt": "Action scene: sliding backward down a smooth steep red rock on her belly, legs spread wide, surprised round open mouth, motion lines and dust: DESI"
   },
   {
-   "text": "Way down there, tiny cars. Beep beep!",
-   "cue": "Look down at the town. Where is Lucas's house?",
+   "text": "Up, up, up! Hello, lizard!",
+   "cue": "Look on the warm rocks for a lizard. Wave, don't touch.",
+   "prompt": "A small friendly gray lizard doing a push-up on a sloping red rock, and climbing up right beside it, smiling at it: DESI, blue sky"
+  },
+  {
+   "text": "Up, up, up! Squeeze, Desi, squeeze.",
+   "cue": "Give Lucas a big squeeze!",
+   "prompt": "A very narrow crack between two tall red rock walls. Squeezed tight in the middle with cheeks puffed out, pushing through toward us: DESI"
+  },
+  {
+   "text": "The top! Desi did it! Hooray!",
+   "cue": "Arms up high! Hooray for Lucas!",
+   "prompt": "Cheering on the very top of a round red rock dome, standing on her back legs, both front feet high in the air, eyes happily shut, huge puffy white clouds and wide blue sky: DESI"
+  },
+  {
+   "text": "Way down there, tiny cars. Beep, beep!",
+   "cue": "Look down at the town together. Where is Lucas's house?",
    "prompt": "DESI on a red rock ledge looking down at a little town far below with tiny cars, roads and green trees"
-  },
-  {
-   "text": "Puffy clouds in the big blue sky.",
-   "cue": "Lie back and look at the clouds.",
-   "prompt": "DESI lying on her back on a smooth red rock, looking up at big puffy white clouds in a wide blue sky"
   }
  ],
- "end": "Bye-bye, red rocks! See you next time!"
+ "end": "Bye-bye, red rocks! Down, down, down!"
 }
