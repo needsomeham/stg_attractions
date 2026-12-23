@@ -265,37 +265,52 @@ dialog input:focus-visible,dialog textarea:focus-visible,.backup textarea:focus-
 /* ---------- map ---------- */
 .map-page h1{margin-bottom:var(--s2)}
 .map-page h2{margin:var(--s8) 0 var(--s4)}
-.map-wrap{overflow-x:auto;border-radius:28px;box-shadow:var(--e2)}
-.map{display:block;width:100%;min-width:600px;height:auto;max-height:80vh}
-.map-bg{fill:light-dark(#fbe9dc,#2a211d)}
-.map-road{fill:none;stroke:var(--rock);stroke-opacity:.45;stroke-width:4;stroke-dasharray:2 12;stroke-linecap:round}
-.map-home circle{fill:var(--ink)}
-.map-home text{font:800 24px var(--display);fill:var(--soft)}
-.pin-ring{fill:var(--bg);stroke:var(--rock);stroke-width:4}
-.map-pin.on .pin-ring{stroke:var(--sun);stroke-width:10}
-.map-pin text{font:800 26px var(--display);fill:var(--ink);paint-order:stroke;stroke:var(--rock-pale);stroke-width:6px}
-svg .map-pin{transform-box:fill-box;transform-origin:center;transition:transform var(--med) var(--spring)}
-svg .map-pin:hover{transform:scale(1.06)}
-svg .map-pin:hover text{fill:var(--rock)}
-svg .map-pin:active{transform:scale(.97)}
-svg .map-pin:focus-visible{outline:none}
-svg .map-pin:focus-visible .pin-ring{stroke-width:10;stroke:var(--ink)}
-.town{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(160px,100%),1fr));gap:var(--s6) var(--s5)}
-.town a{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--s2);text-decoration:none;color:var(--ink);border-radius:var(--r);padding:var(--s2)}
-.town a:hover{color:var(--rock)}
-.town img{width:128px;aspect-ratio:1;object-fit:cover;border-radius:50%;border:5px solid var(--bg);box-shadow:0 0 0 4px var(--rock),var(--e2);margin-bottom:var(--s2);transition:transform var(--med) var(--spring)}
-.town a:hover img{transform:scale(1.06) rotate(-3deg)}
-.town a:active img{transform:scale(.96)}
-.town .on img{box-shadow:0 0 0 8px var(--sun),var(--e2)}
-.town strong{font:800 18px/1.2 var(--display)}
-.town small{color:var(--soft)}
+/* an illustration, so it stays a daylight painting in dark mode too. Everything scales with the map (cqw). */
+.storymap{--ink:#2b211c;--paper:#fffaf0;--brick:#b63a17;position:relative;container-type:inline-size;border-radius:var(--r);background:var(--paper);box-shadow:var(--e2);overflow:hidden}
+.storymap-art,.storymap-ink{display:block;width:100%;height:auto}
+.storymap-ink{position:absolute;inset:0;font:800 34px var(--display);text-anchor:middle;pointer-events:none}
+.storymap-ink text{fill:#5b3524;paint-order:stroke;stroke:var(--paper);stroke-width:9px;stroke-linejoin:round}
+.storymap-ink .land{fill:#33593f;letter-spacing:.04em}
+.storymap-ink .water{fill:#1f6d92}
+.storymap-ink .street{font-size:27px}
+.shield rect{fill:#2f6d95;stroke:var(--paper);stroke-width:5}
+.storymap-ink .shield text{fill:#fff;stroke:none;font-size:34px}
+.compass circle{fill:var(--paper);stroke:#5b3524;stroke-width:5}
+.compass .n{fill:var(--brick)}.compass .s{fill:#5b3524}
+.scale path{fill:none;stroke:#5b3524;stroke-width:6;stroke-linecap:round}
+.string{fill:none;stroke:var(--paper);stroke-width:9;stroke-linecap:round;filter:drop-shadow(0 2px 2px rgb(80 35 15 / .5))}
+.spot-pin{fill:var(--brick);stroke:var(--paper);stroke-width:7}
+.sticker{position:absolute;width:14cqw;translate:-50% -50%;display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:var(--ink);border-radius:var(--r-sm);transition:transform var(--med) var(--spring)}
+.sticker img{width:100%;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 .3cqw .4cqw rgb(80 35 15 / .45));transition:transform var(--med) var(--spring)}
+.sticker b{position:relative;margin-top:-1.2cqw;padding:.1em .6em;border-radius:var(--r-pill);background:var(--paper);font:800 clamp(12px,1.9cqw,20px)/1.35 var(--display);white-space:nowrap;box-shadow:0 1px 4px rgb(80 35 15 / .4)}
+.sticker small{margin-top:3px;padding:0 .6em;border-radius:var(--r-pill);background:rgb(255 250 240 / .85);font:700 clamp(11px,1.35cqw,14px)/1.4 var(--text);white-space:nowrap}
+.sticker.round img{width:80%;border-radius:50%;border:.5cqw solid #fff;object-fit:cover}
+.sticker:hover,.sticker:focus-visible{color:var(--ink);z-index:3}
+.sticker:hover img{transform:scale(1.12) rotate(-4deg)}
+.sticker:active img{transform:scale(.95)}
+.sticker:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
+.sticker.on::after{content:"";position:absolute;top:0;right:0;width:4.6cqw;min-width:22px;aspect-ratio:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.8 9.4 9 8.6z' fill='%23ffc83a' stroke='%238a5a00' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.balloon{position:absolute;left:70%;top:66%;width:12cqw;aspect-ratio:1;object-fit:contain;pointer-events:none;filter:drop-shadow(1.4cqw 2.4cqw .8cqw rgb(80 35 15 / .28));animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(0,0) rotate(-2deg)}50%{transform:translate(28%,-12%) rotate(2deg)}to{transform:translate(60%,4%) rotate(-1deg)}}
+@container (max-width:640px){
+  .sticker{width:16cqw}
+  .sticker small,.storymap-ink .minor{display:none}
+  .storymap-ink,.storymap-ink .shield text{font-size:52px}
+  .storymap-ink .scale text{font-size:48px}
+  .shield rect{transform-box:fill-box;transform-origin:center;transform:scale(1.35)}
+  .spot-pin{r:20px}
+}
+@container (max-width:350px){.sticker b{font-size:10.5px;padding-inline:.4em}}
+/* on phones the map runs edge to edge so the stickers are big enough for little fingers */
+@media (max-width:640px){.storymap{margin-inline:calc(var(--gutter) * -1);border-radius:0}}
+.map-credit{margin:var(--s4) 0 0;font-size:14px;color:var(--soft)}
 .drives{list-style:none;padding:0;margin:0;display:grid;gap:var(--s3)}
 .drives li{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 5em;gap:var(--s4);align-items:center}
 .drives a{font-weight:700;line-height:1.35}
 .drives .bar{height:14px;background:var(--sky-pale);border-radius:var(--r-pill);overflow:hidden}
 .drives .bar span{display:block;height:100%;background:var(--rock);border-radius:var(--r-pill)}
 .drives b{text-align:right;font-family:var(--display)}
-@media (max-width:600px){.drives li{grid-template-columns:minmax(0,1fr) 4.5em;gap:var(--s2) var(--s3)}.drives .bar{grid-column:1/-1;grid-row:2}}
+@media (max-width:600px){.drives li{grid-template-columns:minmax(0,1fr) 5.5em;gap:var(--s2) var(--s3)}.drives .bar{grid-column:1/-1;grid-row:2}}
 
 /* ---------- book (always a light paper book) ---------- */
 html:has(.book-body),.book-body{height:100%}

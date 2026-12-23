@@ -386,47 +386,72 @@ ${footer()}`,
 }));
 
 // ---------- map ----------
-// Two pictorial maps: the region (day trips) and a zoom into town. Pins are each place's cover art.
-const DOWNTOWN = { lat: 37.1041, lng: -113.5841 };
-function mapSvg(list, { pad, label, w = 1000, r = 44, home = true }) {
-  const lats = list.map(p => p.lat).concat(home ? [DOWNTOWN.lat] : []);
-  const lngs = list.map(p => p.lng).concat(home ? [DOWNTOWN.lng] : []);
-  const box = { n: Math.max(...lats) + pad, s: Math.min(...lats) - pad, w: Math.min(...lngs) - pad * 1.6, e: Math.max(...lngs) + pad * 1.6 };
-  const kx = Math.cos((box.n + box.s) / 2 * Math.PI / 180);
-  const h = Math.round(w * (box.n - box.s) / ((box.e - box.w) * kx));
-  const proj = (lat, lng) => [((lng - box.w) / (box.e - box.w)) * w, ((box.n - lat) / (box.n - box.s)) * h];
-  const [hx, hy] = proj(DOWNTOWN.lat, DOWNTOWN.lng);
-  const pins = list.map(p => {
-    const [x, y] = proj(p.lat, p.lng);
-    const name = p.title.replace(/ State Park| National Park| All Abilities Park| Nature Center & Park|, .*$/, '');
-    const below = y < h * 0.5;
-    return `<a href="${url(`places/${p.slug}/`)}" class="map-pin" data-slug="${p.slug}">
-      <clipPath id="c-${p.slug}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath>
-      <circle cx="${x}" cy="${y}" r="${r + 7}" class="pin-ring"/>
-      <image href="${coverOf(p)}" x="${x - r * 1.5}" y="${y - r}" width="${r * 3}" height="${r * 2}" clip-path="url(#c-${p.slug})" preserveAspectRatio="xMidYMid slice"/>
-      <text x="${x}" y="${below ? y + r + 36 : y - r - 18}" text-anchor="middle">${esc(name)}</text></a>`;
-  }).join('');
-  const roads = list.map(p => { const [x, y] = proj(p.lat, p.lng); return `<path d="M${hx},${hy} Q${(hx + x) / 2 + (y - hy) * 0.15},${(hy + y) / 2 - (x - hx) * 0.15} ${x},${y}" class="map-road"/>`; }).join('');
-  return `<svg class="map" viewBox="${-r * 2} ${-r * 2} ${w + r * 4} ${h + r * 4}" role="img" aria-label="${esc(label)}">
-    <rect x="${-r * 2}" y="${-r * 2}" width="${w + r * 4}" height="${h + r * 4}" rx="28" class="map-bg"/>
-    ${home ? roads : ''}
-    ${home ? `<g class="map-home"><circle cx="${hx}" cy="${hy}" r="12"/><text x="${hx}" y="${hy + 44}" text-anchor="middle">Downtown</text></g>` : ''}
-    ${pins}</svg>`;
+// Two storybook maps painted from real geography by tools/make_map.py (boxes must match MAPS there).
+// Each red pin is the place's true spot; "at" is where its sticker sits, in % of the map, tied to the pin by a string.
+const mapArt = name => asset(`img/map/${name}.webp`);
+const STICKERS = {
+  'snow-canyon': { name: 'Snow Canyon', at: [13, 45] },
+  'pine-valley': { name: 'Pine Valley', at: [41, 15] },
+  'red-reef-trail': { name: 'Red Reef', at: [32, 54] },
+  'sand-hollow': { name: 'Sand Hollow', at: [55, 84] },
+  'kolob-canyons': { name: 'Kolob Canyons', at: [72, 18] },
+  zion: { name: 'Zion', at: [88, 42] },
+  'town-square': { name: 'Town Square', at: [29, 42] },
+  'pioneer-park': { name: 'Pioneer Park', at: [32, 13] },
+  'red-hills-desert-garden': { name: 'Desert Garden', at: [64, 14] },
+  'dinosaur-discovery-site': { name: 'Dinosaurs', at: [86, 64] },
+  tonaquint: { name: 'Tonaquint', at: [13, 66] },
+  'thunder-junction': { name: 'Thunder Junction', at: [41, 84] },
+};
+const DOWNTOWN = { lat: 37.1077, lng: -113.5842 };
+const MAPS = {
+  region: { n: 37.515, s: 36.985, w: -113.79, e: -112.87, h: 1302, label: 'Illustrated map of the drives around St. George' },
+  town: { n: 37.131, s: 37.063, w: -113.632, e: -113.518, h: 1346, label: 'Illustrated map of St. George' },
+};
+function storyMap(id, list, { words = '', extra = '', extraPins = [] }) {
+  const m = MAPS[id];
+  const pct = (lat, lng) => [(lng - m.w) / (m.e - m.w) * 100, (m.n - lat) / (m.n - m.s) * 100];
+  const stops = [...list.map(p => ({ ...STICKERS[p.slug], xy: pct(p.lat, p.lng), p })), ...extraPins.map(e => ({ ...e, xy: pct(e.lat, e.lng) }))];
+  const X = v => (v * 18).toFixed(1), Y = v => (v * m.h / 100).toFixed(1);
+  const strings = stops.map(({ xy: [x, y], at: [a, b] }) => `<path class="string" d="M${X(x)},${Y(y)} Q${X((x + a) / 2 + (b - y) * .12)},${Y((y + b) / 2 - (a - x) * .12)} ${X(a)},${Y(b)}"/>`).join('');
+  const pins = stops.map(({ xy: [x, y] }) => `<circle class="spot-pin" cx="${X(x)}" cy="${Y(y)}" r="15"/>`).join('');
+  const links = stops.map(({ p, name, at, href, img: src, note, round }) => `
+    <a class="sticker map-pin${round ? ' round' : ''}" style="left:${at[0]}%;top:${at[1]}%" href="${href ?? url(`places/${p.slug}/`)}"${p ? ` data-slug="${p.slug}"` : ''}>
+      <img src="${src ?? mapArt(p.slug)}" alt="" width="360" height="360"><b>${esc(name)}</b><small>${note ?? (p.driveMinutes ? `${p.driveMinutes} min` : 'Downtown')}</small></a>`).join('');
+  return `<div class="storymap" id="map-${id}">
+    <img class="storymap-art" src="${mapArt(id)}" alt="${esc(m.label)}" width="1800" height="${m.h}">
+    <svg class="storymap-ink" viewBox="0 0 1800 ${m.h}" aria-hidden="true">${words}${strings}${pins}</svg>
+    ${extra}${links}
+  </div>`;
 }
+const shield = (x, y, t) => `<g class="shield"><rect x="${x - 38}" y="${y - 25}" width="76" height="50" rx="16"/><text x="${x}" y="${y + 12}">${t}</text></g>`;
+const compass = (x, y) => `<g class="compass" transform="translate(${x} ${y})"><circle r="58"/><path class="n" d="M0-50 15 0H-15Z"/><path class="s" d="M0 50 15 0H-15Z"/><text y="-70">N</text></g>`;
+const scale = (x, y, w, t) => `<g class="scale"><path d="M${x} ${y - 12}v24M${x} ${y}h${w}M${x + w} ${y - 12}v24"/><text x="${x + w / 2}" y="${y - 24}">${t}</text></g>`;
 const inTown = places.filter(p => p.driveMinutes < 15);
 const outTown = places.filter(p => p.driveMinutes >= 15);
 write('map/index.html', page({
   title: `Map · ${SITE}`,
+  desc: 'Desi\'s storybook map of St. George, Utah, drawn from the real roads, rivers and mountains.',
   active: 'map',
   body: `${nav('map')}
 <main class="band map-page">
-  <h1>Where the adventures are</h1>
-  <p class="lede">Tap any picture to open that place. Stamped places get a golden ring.</p>
-  <h2>Day trips from St. George</h2>
-  <div class="map-wrap">${mapSvg(outTown, { pad: 0.03, label: 'Map of the day trips around St. George', r: 46 })}</div>
-  <h2>Right in town</h2>
-  <p class="lede">All six are within about ten minutes of downtown, close enough to do two in one morning.</p>
-  <ul class="town">${inTown.map(p => `<li><a href="${url(`places/${p.slug}/`)}" class="map-pin" data-slug="${p.slug}"><img src="${coverOf(p)}" alt="" loading="lazy"><strong>${esc(p.title)}</strong><small>${p.driveMinutes ? `${p.driveMinutes} min` : 'Downtown'}</small></a></li>`).join('')}</ul>
+  <h1>Desi's adventure map</h1>
+  <p class="lede">These are the real roads, rivers and mountains around home. Follow Desi's little red footprints from downtown, then tap a sticker to open that place. Places you've visited get a golden star.</p>
+  <h2>Big adventures</h2>
+  ${storyMap('region', outTown, {
+    words: `<path id="pvm" d="M650 650Q850 560 990 330" fill="none"/><text class="land minor"><textPath href="#pvm" startOffset="50%">Pine Valley Mountains</textPath></text>
+      <text class="water minor" x="640" y="1048">Virgin River</text><text class="town-name minor" x="1085" y="850">Hurricane</text><text class="town-name minor" x="150" y="395">Veyo</text>
+      ${shield(915, 610, '15')}${shield(1265, 790, '9')}${shield(312, 112, '18')}${compass(130, 170)}${scale(1330, 1190, 356, '10 miles')}`,
+    extra: `<img class="balloon" src="${mapArt('balloon')}" alt="" width="360" height="360">`,
+    extraPins: [{ name: 'In town', note: 'Six more places', lat: DOWNTOWN.lat, lng: DOWNTOWN.lng, at: [15, 86], round: true, href: '#in-town', img: asset('img/site/desi-head.webp') }],
+  })}
+  <h2 id="in-town">Right in town</h2>
+  <p class="lede">All six are within about ten minutes of downtown, close enough to do two in one morning. Tonaquint and Thunder Junction are practically next door to each other.</p>
+  ${storyMap('town', inTown, {
+    words: `<text class="water" x="1210" y="960">Virgin River</text><text class="street minor" x="940" y="396">St. George Blvd</text><text class="street minor" transform="translate(700 600) rotate(72)">Bluff Street</text>
+      <text class="land minor" x="895" y="120">Red Hills</text>${shield(950, 780, '15')}${compass(1660, 1180)}${scale(1180, 1255, 286, '1 mile')}`,
+  })}
+  <p class="map-credit">Map drawn from <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">© OpenStreetMap contributors</a> data and real elevation from <a href="https://registry.opendata.aws/terrain-tiles/" rel="noopener" target="_blank">AWS Terrain Tiles</a>. It's for dreaming and pointing; use the Directions link on each place to drive there.</p>
   <h2>Drive times</h2>
   <ul class="drives">
     ${[...places].sort((a, b) => a.driveMinutes - b.driveMinutes).map(p => `<li><a href="${url(`places/${p.slug}/`)}">${esc(p.title)}</a><span class="bar"><span style="width:${Math.max(2, Math.min(100, p.driveMinutes / 0.65))}%"></span></span><b>${p.driveMinutes ? `${p.driveMinutes} min` : 'Downtown'}</b></li>`).join('')}
@@ -466,10 +491,11 @@ ${footer()}`,
 }));
 
 // ---------- offline ----------
-// shell: every page, styles, script, site art and covers, cached when the site is first opened (about 2 MB).
+// shell: every page, styles, script, site art, maps and covers, cached when the site is first opened (about 3 MB).
 // media: book pictures, cached when a book is opened or with "Save every book" (about 9 MB).
 const siteArt = fs.readdirSync(path.join(ROOT, 'public/img/site')).filter(f => f.endsWith('.webp')).map(f => asset(`img/site/${f}`));
-const shell = [...new Set([...pageUrls, CSS, JS, ...siteArt, ...places.map(coverOf), url('img/site/icon-192.png')])];
+const mapFiles = fs.readdirSync(path.join(ROOT, 'public/img/map')).filter(f => f.endsWith('.webp')).map(f => asset(`img/map/${f}`));
+const shell = [...new Set([...pageUrls, CSS, JS, ...siteArt, ...mapFiles, ...places.map(coverOf), url('img/site/icon-192.png')])];
 const mediaList = [...media].filter(u => !shell.includes(u));
 const mediaBytes = mediaList.reduce((n, u) => n + fs.statSync(path.join(ROOT, 'public', u.slice(BASE.length).split('?')[0])).size, 0);
 write('offline.json', JSON.stringify({ media: mediaList, mb: Math.round(mediaBytes / 1e6) }));

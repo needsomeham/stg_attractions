@@ -41,3 +41,14 @@ What makes a good book page (learned the hard way):
 1. Write `src/content/places/<slug>.md` in the same format as the others.
 2. Write `src/stories/<slug>.json`, generate and publish its art.
 3. Add the slug to `src/order.json`, then build.
+
+## The map page
+
+Both maps are real geography painted in the book style. `python tools/make_map.py` draws them from OpenStreetMap
+(roads, rivers, lakes, parks) and real elevation, and lays Desi's footprints along the actual drive from downtown to
+each place, using the `lat`/`lng` in each place's front matter. Add `--fetch` to download fresh map data (needed on a
+new computer; the downloads live in the uncommitted `art/raw/map`).
+
+- Moved or added a place? Fix its `lat`/`lng`, rerun `make_map.py`, and set where its sticker sits in `STICKERS` in `build.mjs`.
+- The stickers come from `tools/gen_stickers.py` (GPU), then `tools/gen_stickers.py --cut` makes the die-cut outline.
+- The OpenStreetMap credit under the maps is required by its licence. Keep it.

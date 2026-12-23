@@ -4,8 +4,8 @@ slug: "pioneer-park"
 tagline: "Climb the Sugarloaf, read the giant DIXIE, and see the whole city from a red rock lookout."
 town: "St. George"
 driveMinutes: 5
-lat: 37.1160
-lng: -113.5865
+lat: 37.1156
+lng: -113.5795
 timeNeeded: "1-2 hours"
 bestSeasons: ["Oct-Apr"]
 bestTime: "Early morning or the hour before sunset. The rock has almost no shade and gets hot fast; sunset over the city is the classic view."
