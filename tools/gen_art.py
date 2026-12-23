@@ -45,9 +45,10 @@ def generate(prompt, count, size='landscape', seed=None):
         if st['state'] == 'done': return job['seed'], st['raw'] or st['images']
         if st['state'] == 'error': raise RuntimeError(f'job failed: {st}')
 
-def full_prompt(p, light='bright daylight'):
+def full_prompt(p, light='bright daylight', backdrop=''):
     # Lead with the action and the camera angle; if Desi comes first the model always draws the same pose.
-    text = STYLE.replace('LIGHT', light) + p.replace('SLEEPING', SLEEPING).replace('DESI', DESI).replace('LIZARD', LIZARD)
+    # BACKDROP (story-level) keeps the scenery southern Utah: a bare "lake" or "beach" comes back ringed with forest.
+    text = STYLE.replace('LIGHT', light) + p.replace('BACKDROP', backdrop).replace('SLEEPING', SLEEPING).replace('DESI', DESI).replace('LIZARD', LIZARD)
     if len(text) > 600: raise SystemExit(f'prompt too long ({len(text)}): {p[:60]}...')
     return text
 
@@ -64,7 +65,7 @@ def main():
     out = ROOT / 'art/raw' / slug; out.mkdir(parents=True, exist_ok=True)
     for name, prompt in jobs:
         if names and name not in names: continue
-        seed, files = generate(full_prompt(prompt, story.get('light', 'bright daylight')), count)
+        seed, files = generate(full_prompt(prompt, story.get('light', 'bright daylight'), story.get('backdrop', '')), count)
         saved = []
         for k, f in enumerate(files):
             q = urllib.parse.urlencode({'f': f['filename'], 'sf': f.get('subfolder', '')}) if isinstance(f, dict) else f.split('?', 1)[1]

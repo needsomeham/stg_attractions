@@ -141,9 +141,51 @@
   const book = $('.book');
   if (book) {
     const pages = $$('.bpage', book);
-    let i = 0;
-    const show = n => {
+    const paper = $('.pages', book);
+    const calm = matchMedia('(prefers-reduced-motion:reduce)');
+    const TURN = 760;
+    let i = -1, endTurn = null;
+    // Turn a paper leaf over the binding. Forward swings it right to left; back is the same turn in reverse.
+    // Returns a handle so a finger can hold the leaf part-way (see the drag code below).
+    const turn = (from, to, held = false) => {
+      endTurn?.();
+      if (calm.matches || !paper.animate) return null;
+      const fwd = to > from, early = pages[Math.min(from, to)], late = pages[Math.max(from, to)];
+      const copy = (p, cls) => {
+        const d = document.createElement('div'), c = p.cloneNode(true);
+        c.hidden = false; c.querySelectorAll('[id]').forEach(e => e.removeAttribute('id')); c.querySelectorAll('img').forEach(m => { m.loading = 'eager'; });
+        d.className = cls; d.append(c); return d;
+      };
+      const shade = () => { const s = document.createElement('div'); s.className = 'shade'; return s; };
+      const stage = document.createElement('div'), leaf = document.createElement('div');
+      stage.className = 'stage'; leaf.className = 'leaf'; stage.setAttribute('aria-hidden', 'true'); stage.inert = true;
+      const under = copy(late, 'under'), front = copy(early, 'face front right'), back = copy(late, 'face back left');
+      const s1 = shade(), s2 = shade(), s3 = shade();
+      under.append(s1); front.append(s2); back.append(s3);
+      leaf.append(front, back); stage.append(under, copy(early, 'still left'), leaf); paper.append(stage);
+      const o = { duration: TURN, easing: held ? 'linear' : 'cubic-bezier(.4,.05,.3,1)', direction: fwd ? 'normal' : 'reverse', fill: 'both' };
+      const run = leaf.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-90deg) skewY(-2deg)', offset: .5 }, { transform: 'rotateY(-180deg)' }], o);
+      const all = [run,
+        s1.animate([{ opacity: .55 }, { opacity: 0 }], o),
+        s2.animate([{ opacity: 0 }, { opacity: .7, offset: .5 }, { opacity: .7 }], o),
+        s3.animate([{ opacity: .7 }, { opacity: .7, offset: .5 }, { opacity: 0 }], o)];
+      let timer;
+      const finish = endTurn = () => { clearTimeout(timer); if (endTurn === finish) endTurn = null; stage.remove(); };
+      run.onfinish = finish;
+      const guard = () => { timer = setTimeout(finish, TURN + 240); };   // a hidden tab never finishes animations
+      if (held) all.forEach(x => x.pause()); else guard();
+      return {
+        at: t => all.forEach(x => { x.currentTime = t * TURN; }),
+        go: () => { all.forEach(x => { x.playbackRate = 1.4; x.play(); }); guard(); },
+        back: () => { if (run.currentTime <= 0) return finish(); all.forEach(x => { x.playbackRate = -1.4; x.play(); }); guard(); },
+      };
+    };
+    const show = (n, turned = false) => {
+      const was = i;
       i = Math.max(0, Math.min(pages.length - 1, n));
+      if (i === was) return;
+      if (was >= 0 && !turned) turn(was, i);
+      paper.style.setProperty('--read', (i / (pages.length - 1)).toFixed(3));
       pages.forEach((p, k) => { p.hidden = k !== i; });
       const words = $('.btext', pages[i]); if (words) words.scrollTop = 0;
       text($('.book-count'), i === 0 ? 'Tap to start' : `${i} / ${pages.length - 1}`);
@@ -167,13 +209,41 @@
       if (['ArrowRight', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); show(i + 1); }
       if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(i - 1); }
     });
-    let x0 = null;
-    book.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
-    book.addEventListener('touchend', e => {
-      if (x0 === null) return;
-      const dx = e.changedTouches[0].clientX - x0; x0 = null;
-      if (Math.abs(dx) > 50) { e.preventDefault(); show(i + (dx < 0 ? 1 : -1)); }
+    // Swipe or drag: the page follows the finger, then finishes the turn or falls back when let go.
+    let drag = null, swallow = false;
+    book.addEventListener('pointerdown', e => {
+      swallow = false;
+      if (!e.isPrimary || e.button || e.target.closest('a,summary,button:not(.turn)')) return;
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, when: e.timeStamp, to: null, leaf: null };
     });
+    book.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (drag.to === null) {
+        if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+        const to = i + (dx < 0 ? 1 : -1);
+        if (to < 0 || to >= pages.length) return;
+        drag.to = to; drag.sign = dx < 0 ? -1 : 1; swallow = true;
+        try { book.setPointerCapture(e.pointerId); } catch {}
+        drag.leaf = turn(i, to, true);
+      }
+      drag.far = Math.max(0, dx * drag.sign);
+      const c = Math.max(-1, 1 - 2 * drag.far / (paper.clientWidth * .85));   // keeps the paper's edge under the finger
+      drag.leaf?.at(Math.min(.98, Math.acos(c) / Math.PI));
+    });
+    const drop = e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const { to, leaf, far, when } = drag; drag = null;
+      setTimeout(() => { swallow = false; });   // the click after a swipe, if any, comes first
+      if (to === null) return;
+      const flick = far > 30 && far / Math.max(1, e.timeStamp - when) > .35;
+      if (e.type === 'pointerup' && (flick || far > paper.clientWidth * .3)) { show(to, true); leaf?.go(); }
+      else leaf?.back();
+    };
+    book.addEventListener('pointerup', drop);
+    book.addEventListener('pointercancel', drop);
+    book.addEventListener('click', e => { if (swallow) { swallow = false; e.preventDefault(); e.stopPropagation(); } }, true);   // a swipe is not also a tap
+    book.addEventListener('dragstart', e => e.preventDefault());
     const full = $('#book-full');
     if (!document.fullscreenEnabled) full.hidden = true;
     full.addEventListener('click', () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {}));

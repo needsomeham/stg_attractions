@@ -77,7 +77,7 @@ const footer = () => `
   <p>Made with love for Lucas, Christmas 2026.<br>Facts last checked December 2026. Fees, hours and road conditions change, so check the official links before a big trip.</p>
 </footer>`;
 
-const page = ({ title, desc = '', body, active = '', bodyClass = '', head = '' }) => `<!doctype html>
+const page = ({ title, desc = '', body, active = '', bodyClass = '', head = '', theme = '<meta name="theme-color" content="#7cc3e8">' }) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -85,7 +85,7 @@ const page = ({ title, desc = '', body, active = '', bodyClass = '', head = '' }
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#7cc3e8">
+${theme}
 <link rel="manifest" href="${url('manifest.webmanifest')}">
 <link rel="icon" href="${url('img/site/icon-192.png')}">
 <link rel="apple-touch-icon" href="${url('img/site/icon-192.png')}">
@@ -202,6 +202,12 @@ ${footer()}`,
 write('index.html', home);
 
 // ---------- place pages ----------
+// Cloth colour of each book's cover board.
+const CLOTH = {
+  'town-square': '#8c3b4a', 'pioneer-park': '#b4512d', tonaquint: '#2f7a78', 'red-hills-desert-garden': '#34406e',
+  'thunder-junction': '#b23a2e', 'dinosaur-discovery-site': '#4f7a4a', 'snow-canyon': '#a2492a', 'red-reef-trail': '#2f7f94',
+  'sand-hollow': '#27699a', zion: '#96402b', 'kolob-canyons': '#a83c2c', 'pine-valley': '#2f5f4c',
+};
 const strollerLabel = { yes: 'Stroller friendly', partly: 'Stroller in parts', no: 'Bring a carrier' };
 const shadeLabel = { little: 'Little shade', some: 'Some shade', lots: 'Lots of shade' };
 
@@ -324,13 +330,13 @@ ${footer()}`;
     ];
     pages.forEach(pg => media.add(pg.img));
     const bookBody = `
-<main class="book${story.pages.some(pg => pg.do) ? ' long' : ''}" data-slug="${p.slug}">
+<main class="book${story.pages.some(pg => pg.do) ? ' long' : ''}" data-slug="${p.slug}" style="--cloth:${CLOTH[p.slug] ?? '#b4512d'}">
   <div class="book-bar">
     <a class="book-x" href="${url(`places/${p.slug}/`)}" aria-label="Back to ${esc(p.title)}">&larr;</a>
     <span class="book-count" aria-live="polite"></span>
     <button class="book-full" type="button" id="book-full" aria-label="Full screen">⤢</button>
   </div>
-  <div class="pages">
+  <div class="board"><div class="pages">
   ${pages.map((pg, k) => `
     <section class="bpage${pg.cover ? ' cover' : ''}${pg.end ? ' end' : ''}" data-i="${k}"${k ? ' hidden' : ''}>
       <div class="bimg"><img src="${pg.img}" alt="" ${k > 1 ? 'loading="lazy"' : ''} width="1200" height="800"></div>
@@ -342,7 +348,7 @@ ${footer()}`;
         ${pg.end ? `<button class="btn stamp-btn" type="button" id="stamp-end-${p.slug}">We went here! Stamp it</button>` : ''}
       </div>
     </section>`).join('')}
-  </div>
+  </div></div>
   <button class="turn prev" type="button" id="turn-prev" aria-label="Previous page"></button>
   <button class="turn next" type="button" id="turn-next" aria-label="Next page"></button>
 </main>
@@ -356,7 +362,8 @@ ${footer()}`;
     <div class="actions"><button class="btn" value="save" id="stamp-save">Stamp it</button><button class="btn ghost" value="cancel" formnovalidate>Cancel</button></div>
   </form>
 </dialog>`;
-    write(`places/${p.slug}/book/index.html`, page({ title: `${story.title} · Lucas's book`, desc: `A picture book for Lucas about ${p.title}.`, body: bookBody, bodyClass: 'book-body' }));
+    write(`places/${p.slug}/book/index.html`, page({ title: `${story.title} · Lucas's book`, desc: `A picture book for Lucas about ${p.title}.`, body: bookBody, bodyClass: 'book-body',
+      theme: '<meta name="theme-color" content="#ead9c3" media="(prefers-color-scheme:light)">\n<meta name="theme-color" content="#3a2a22" media="(prefers-color-scheme:dark)">' }));
   }
 });
 

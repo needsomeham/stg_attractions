@@ -43,6 +43,9 @@ The book should teach Lucas about the place, not just show it. Sand Hollow is th
 - `do`: "Try it", one thing to touch, find, count or copy right there. Keep it safe and possible with a one-year-old.
 - `why`: a short note for grown-ups. Place facts come from the already-checked guide for that place.
 
+The story's `backdrop` replaces the word `BACKDROP` in its prompts. Always use it: a plain "lake" or "river" comes back
+with forest behind it, and this is red rock country. Say "golden" sand when it falls or melts; red sand looks like blood.
+
 `LIZARD` in a prompt is Desi's friend. Books end with a drawing in Desi's little drawing book: Desi draws treasures and never
 takes rocks, sand or feathers home. Older books with only `text` and `cue` still work.
 

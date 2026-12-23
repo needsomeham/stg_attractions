@@ -1,48 +1,49 @@
 {
  "title": "A Castle for Two",
- "cover": "A tall red sandcastle with two little doorways on a red beach by a blue lake. Leaning out from behind it together, smiling: DESI. On top of the castle: LIZARD",
+ "backdrop": "red sandstone cliffs and bare desert mesas along the far shore",
+ "cover": "A red sandcastle on a red beach by a blue lake, BACKDROP. Hugging the castle, smiling: DESI. On top of the castle: LIZARD",
  "pages": [
   {
    "text": "This is Sand Hollow. The sand is red. The water is blue. And here comes Desi, carrying a cozy round house that only has room for one.",
    "do": "Look all around. Point to the red sand. Point to the blue water!",
    "why": "A tortoise's shell is part of its body, joined to its backbone and ribs. Desi can tuck in, but can never climb out, and nobody else can move in.",
-   "prompt": "Wide view of an empty red sand beach and a big blue lake in the morning. Walking alone, small in the scene, side view: DESI"
+   "prompt": "Wide view of an empty red sand beach and a big blue lake, BACKDROP. Walking alone, small in the scene, side view: DESI"
   },
   {
    "text": "Lizard was sitting on a red rock, soaking up the sun. \"I wish you could come inside my house,\" said Desi. Then Desi had an idea. \"Let's build a castle. A castle big enough for two!\"",
    "do": "Find a red rock and pat it. Is it warm or cool? (Grown-ups, feel it first in summer.)",
    "why": "Lizards can't make their own heat the way we do, so they warm up on sunny rocks. This red rock is called Navajo Sandstone, the same rock you see in Zion and Snow Canyon.",
-   "prompt": "Big close side view, walking along a beach by a blue lake and looking down with a smile: DESI. In front of its feet a little red rock, and on the rock, no bigger than a mouse, LIZARD. A blue bucket on the sand"
+   "prompt": "Side view, walking along a red beach by a blue lake, BACKDROP. Looking down with a smile: DESI. In front of its feet a little red rock, and on it, tiny: LIZARD. A blue bucket"
   },
   {
    "text": "Desi scooped up some sand. \"Where does sand come from?\" asked Desi. \"From the rocks!\" said Lizard. \"The rocks crumble into tiny, tiny pieces.\"",
    "do": "Let the sand run through your fingers. How does it feel?",
    "why": "About 200 million years ago this was a sea of sand dunes bigger than today's Sahara. The dunes were buried and turned to stone, and now the stone is crumbling back into sand. A thin coat of rusty iron on each grain makes it red.",
-   "prompt": "A thin stream of orange-red sand trickles down from raised front feet onto a little pile. Holding the sand up and watching it fall, amazed: DESI. On a crumbly red rock close by: LIZARD. Blue lake behind"
+   "prompt": "Dry pale golden-orange sand grains trickle softly from raised front feet onto a small sandy pile. Watching it fall, amazed: DESI. On a crumbly red rock: LIZARD. Blue lake, BACKDROP"
   },
   {
    "text": "Dry sand wouldn't stick. It slid right down! So they dug by the water, where the sand was wet. Pat, pat, pat. Wet sand sticks! One big room for Desi. One tiny room for Lizard.",
    "do": "Squeeze some dry sand. Now squeeze some wet sand. Which one sticks?",
    "why": "A little water between the grains pulls them together. Damp sand works best; soupy sand slumps.",
-   "prompt": "Building a small red sandcastle with two little doorways at the edge of a calm blue lake. Patting the sand with both front feet: DESI. Helping on the other side: LIZARD"
+   "prompt": "Building a small red sandcastle with two little doorways by a calm blue lake, BACKDROP. Patting the sand: DESI. Helping on the other side: LIZARD"
   },
   {
    "text": "They were almost done. Then a boat went zoom! And after the boat came a wave. Swish! Away went the castle.",
    "do": "Can you see a boat? Watch the edge of the water. Here come the waves. Swish!",
    "why": "A moving boat pushes water out of its way. That ripple is called a wake, and it can roll all the way to the beach.",
-   "prompt": "Low foamy ripples of lake water slide around a crumbling little orange sandcastle, one tower tipping over, half of it a soft mound of sand. A tiny motorboat far away. Watching, surprised: DESI. Beside: LIZARD"
+   "prompt": "Low foamy ripples slide around a crumbling little red sandcastle, one tower tipping over. Blue lake with a tiny motorboat, BACKDROP. Watching, surprised: DESI. Beside: LIZARD"
   },
   {
    "text": "Desi looked at the flat, wet sand. Desi's chin wobbled. \"Our castle,\" whispered Desi. Lizard came and sat down close.",
    "do": "Desi feels sad. Can you give Desi a gentle pat? Now a hug for Lucas.",
    "why": "Naming a feeling out loud (\"Desi is sad\") helps little ones learn the word for it. When Lucas's own castle falls down, you can say it again.",
-   "prompt": "Close view, head hanging low, big sad watery eyes and one small tear, looking down at flat wet red sand beside a blue lake: DESI"
+   "prompt": "Close view, head hanging low, big sad watery eyes and one small tear, looking down at flat wet red sand: DESI. Blue lake, BACKDROP"
   },
   {
    "text": "They looked out at the big blue lake. \"Was it always here?\" asked Desi. \"No,\" said Lizard. \"This was a dry, sandy valley. Then people brought the water here from the river.\"",
    "do": "Sit close and look at the whole big lake. Wave hello to the water!",
    "why": "Sand Hollow is a reservoir, finished in 2002. Its water is piped in from the Virgin River after the river leaves Zion, and it is part of the county's water supply.",
-   "prompt": "Seen from behind on an orange sand beach, sitting still and looking out at a wide calm blue lake: DESI. Leaning gently against the shell: LIZARD. Only these two animals, nobody else"
+   "prompt": "Seen from behind on a red sand beach, sitting still, looking out at a wide calm blue lake, BACKDROP: DESI. Leaning gently against the shell: LIZARD. Only these two animals"
   },
   {
    "text": "\"Let's try again,\" said Desi. Dig, dig, dig. Pat, pat, pat. Swish! Another wave! And plop! A pile of sand landed on Desi's head. Lizard giggled. Then Desi giggled too.",
@@ -54,7 +55,7 @@
    "text": "Desi tipped out the bucket. Glug, glug, glug. The water went down, down, down into the sand. All gone! \"Where did it go?\" asked Desi. \"The ground is drinking it,\" said Lizard.",
    "do": "Pour a little water on the dry sand. Watch closely. Where does it go?",
    "why": "The whole lake does this! The rock underneath soaks up water like a sponge, and Sand Hollow was built here on purpose so water would seep down and be stored underground. Wells pump it back up later.",
-   "prompt": "A small blue bucket lies on its side on dry orange sand, the last water running out of it and soaking into a dark wet spot in the sand. Leaning down to look at the spot, curious: DESI. Beside the bucket: LIZARD. Blue lake far behind"
+   "prompt": "A small blue bucket lies on its side on dry red sand, the last water running out and soaking into a dark wet spot. Leaning down to look: DESI. Beside: LIZARD. Blue lake, BACKDROP"
   },
   {
    "text": "Then Desi saw something. A line in the sand! On this side, the sand was dark and wet. On that side, it was light and dry. \"The waves stop at the line!\" said Desi.",
@@ -66,19 +67,19 @@
    "text": "So up they went, past the line. They carried wet sand in the bucket. Dig, dig, dig. Pat, pat, pat. Higher and higher and higher!",
    "do": "Build a castle past the line. How high can you make it? Reach up high!",
    "why": "Fill the bucket with damp sand near the water, pack it down, and flip it over up on the dry sand. Then let Lucas do the best job: knocking it down.",
-   "prompt": "A great big red sandcastle with many towers high on a dry beach, blue lake far behind. Standing on back legs, reaching up to pat a tower: DESI. On the tallest tower: LIZARD"
+   "prompt": "A great big red sandcastle with many towers on a dry beach, blue lake, BACKDROP. Standing on back legs, patting a tower: DESI. On the tallest tower: LIZARD"
   },
   {
    "text": "Lizard climbed to the very top. \"I can see red sand,\" said Lizard. \"I can see blue water. And I can see a black hill, way over there. That came from a volcano!\"",
    "do": "Look across the water. Can you find the dark hill? Red, blue, black!",
    "why": "The dark ridge across the lake is capped with basalt, lava that flowed about a million years ago and cooled into hard black rock.",
-   "prompt": "Across a blue lake, a long low flat hill with a dark black rocky top. In front, on top of a red sandcastle tower, looking out at the hill: LIZARD. Beside the castle, looking the same way: DESI"
+   "prompt": "Across a blue lake, a long low flat-topped hill of black rock above bare red desert slopes. In front, on top of a red sandcastle tower, looking at the hill: LIZARD. Beside it: DESI"
   },
   {
    "text": "Swish! Here came a wave. Closer... closer... and it stopped. Right at the line! \"Hooray!\" said Lizard. \"We did it!\" said Desi.",
    "do": "Watch a wave come in. Wait for it... Stop! Clap, clap, hooray!",
    "why": "Desi tried, noticed something, and tried a new way. That's how scientists work, and how toddlers do too.",
-   "prompt": "Flat calm blue lake, a thin line of white foam at the water's edge, and high up the beach on dry sand a big orange sandcastle. Cheering beside the castle, front feet up high: DESI. Jumping for joy: LIZARD"
+   "prompt": "High on a dry red beach stands a big red sandcastle. Calm blue lake, BACKDROP. Cheering beside the castle, front feet up high: DESI. Jumping for joy: LIZARD"
   },
   {
    "text": "Desi sat in the big room. Lizard sat in the tiny room. \"Welcome to our house,\" said Desi. And this house had room for two.",
