@@ -65,7 +65,7 @@ const nav = active => `
 <header class="top">
   <a class="brand" href="${url('')}"><img src="${asset('img/site/desi-head.webp')}" alt="" width="40" height="40"><span>Lucas &amp; Desi</span></a>
   <nav>
-    <a href="${url('')}#places"${active === 'places' ? ' aria-current="page"' : ''}>Places</a>
+    <a href="${url('places/')}"${active === 'places' ? ' aria-current="page"' : ''}>Places</a>
     <a href="${url('map/')}"${active === 'map' ? ' aria-current="page"' : ''}>Map</a>
     <a href="${url('passport/')}"${active === 'passport' ? ' aria-current="page"' : ''}>Passport</a>
   </nav>
@@ -111,11 +111,6 @@ ${body}
 </html>`;
 
 // ---------- home ----------
-const groups = [
-  { name: 'Right in town', note: 'Under 15 minutes. Perfect for a morning before nap.', test: m => m < 15 },
-  { name: 'A short drive', note: 'Fifteen to forty minutes. Pack snacks.', test: m => m >= 15 && m <= 40 },
-  { name: 'Big day trips', note: 'Worth the car seat time. Plan around naps.', test: m => m > 40 },
-];
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 // "Mar-May (spring blooms)" -> { months: [2,3,4], why: 'spring blooms' }. Year-round entries are skipped:
@@ -131,15 +126,56 @@ function seasons(p) {
     return [{ months, why: (str.match(/\(([^)]+)\)/) || [])[1] || '' }];
   });
 }
-const card = p => `
-<a class="card" href="${url(`places/${p.slug}/`)}" data-slug="${p.slug}" data-seasons="${esc(JSON.stringify(seasons(p)))}">
-  <span class="card-img art"><img src="${coverOf(p)}" alt="" loading="lazy" width="600" height="400"><span class="stamp-badge" hidden>Visited</span><span class="season-badge" hidden></span></span>
-  <span class="card-body">
-    <strong>${esc(p.title)}</strong>
-    <span>${esc(p.tagline)}</span>
-    <small>${esc(p.town)} · ${p.driveMinutes} min drive · ${esc(p.timeNeeded)}</small>
-  </span>
-</a>`;
+const mapArt = name => asset(`img/map/${name}.webp`);
+const STICKERS = {
+  'snow-canyon': { name: 'Snow Canyon', at: [13, 45] },
+  'pine-valley': { name: 'Pine Valley', at: [41, 15] },
+  'red-reef-trail': { name: 'Red Reef', at: [32, 54] },
+  'sand-hollow': { name: 'Sand Hollow', at: [55, 84] },
+  'kolob-canyons': { name: 'Kolob Canyons', at: [72, 18] },
+  zion: { name: 'Zion', at: [88, 42] },
+  'town-square': { name: 'Town Square', at: [29, 42] },
+  'pioneer-park': { name: 'Pioneer Park', at: [32, 13] },
+  'red-hills-desert-garden': { name: 'Desert Garden', at: [64, 14] },
+  'dinosaur-discovery-site': { name: 'Dinosaurs', at: [86, 64] },
+  tonaquint: { name: 'Tonaquint', at: [13, 66] },
+  'thunder-junction': { name: 'Thunder Junction', at: [41, 84] },
+};
+
+// The picker: every place as a sticker, all on one phone screen. "what" is the few-word answer to "what's there?".
+// Buttons light up the matching stickers and leave the rest in place, so nothing jumps around.
+const PICK = {
+  'town-square': { what: 'Carousel, museum', is: ['free', 'splash', 'indoors'] },
+  'pioneer-park': { what: 'Rocks to climb', is: ['free'] },
+  'red-hills-desert-garden': { what: 'Cactus and fish', is: ['free', 'animals', 'dinos'] },
+  'thunder-junction': { what: 'Train and slides', is: ['free', 'splash', 'dinos'] },
+  tonaquint: { what: 'Ducks and turtles', is: ['free', 'animals'] },
+  'dinosaur-discovery-site': { what: 'Real footprints', is: ['indoors', 'dinos'] },
+  'snow-canyon': { what: 'Lava and red sand', is: [] },
+  'red-reef-trail': { what: 'Creek, waterfall', is: ['splash'] },
+  'sand-hollow': { what: 'Beach and castles', is: ['splash'] },
+  'kolob-canyons': { what: 'Red rock fingers', is: [] },
+  'pine-valley': { what: 'Pines and snow', is: ['free'] },
+  zion: { what: 'Walls and a river', is: ['animals'] },
+};
+const FILTERS = [['now', 'Good right now'], ['free', 'Free'], ['stroller', 'Stroller'], ['splash', 'Splashing'], ['animals', 'Animals'], ['dinos', 'Dinosaurs'], ['indoors', 'Indoors']];
+const byDrive = [...places].sort((a, z) => a.driveMinutes - z.driveMinutes);
+const inTown = byDrive.filter(p => p.driveMinutes < 15);
+const outTown = byDrive.filter(p => p.driveMinutes >= 15);
+const tile = p => {
+  const is = [...PICK[p.slug].is, ...(p.stroller === 'yes' ? ['stroller'] : [])];
+  return `
+      <a class="tile map-pin" href="${url(`places/${p.slug}/`)}" data-slug="${p.slug}" data-is="${is.join(' ')}" data-seasons="${esc(JSON.stringify(seasons(p)))}">
+        <img src="${mapArt(p.slug)}" alt="" width="360" height="360"><b>${esc(STICKERS[p.slug].name)}</b><span>${PICK[p.slug].what}</span><small>${p.driveMinutes ? `${p.driveMinutes} min` : '0 min'}</small></a>`;
+};
+const picker = ({ filters = false, level = 'h2' } = {}) => `<div class="picker">
+    ${filters ? `<div class="chips" role="group" aria-label="Show places that are">${FILTERS.map(([k, t]) => `<button class="chip" type="button" data-pick="${k}" aria-pressed="false">${t}</button>`).join('')}</div>
+    <p class="pick-note" role="status"></p>` : ''}
+    <div class="tile-groups">
+    <section><${level}>Right in town</${level}><div class="tiles">${inTown.map(tile).join('')}</div></section>
+    <section><${level}>A drive away</${level}><div class="tiles">${outTown.map(tile).join('')}</div></section>
+    </div>
+  </div>`;
 
 const home = page({
   title: SITE,
@@ -153,7 +189,7 @@ const home = page({
   <div class="hero-text">
     <h1>Lucas &amp; Desi explore St.&nbsp;George</h1>
     <p>Twelve adventures around St. George, each with a guide for the grown-ups and a picture book for Lucas.</p>
-    <a class="btn" href="#places">Pick an adventure</a>
+    <a class="btn" href="${url('places/')}">Pick an adventure</a>
   </div>
 </section>
 
@@ -169,9 +205,9 @@ const home = page({
 <section class="band how">
   <h2>How this guide works</h2>
   <ol class="steps">
-    <li><span class="art"><img src="${asset('img/site/step-read.webp')}" alt="" loading="lazy"></span><strong>Grown-ups read up</strong><span>Each place has the story behind it, the numbers worth knowing, and the practical stuff: fees, parking, shade, bathrooms, and toddler-sized trails.</span></li>
-    <li><span class="art"><img src="${asset('img/site/step-book.webp')}" alt="" loading="lazy"></span><strong>Read Lucas's book</strong><span>A short picture book for every place. Read it at home before you go, then open it on your phone at the spot and find things together.</span></li>
-    <li><span class="art"><img src="${asset('img/site/step-stamp.webp')}" alt="" loading="lazy"></span><strong>Collect a stamp</strong><span>Tap "We went here!" to stamp Lucas's passport with the date and a little memory of the day.</span></li>
+    <li><span class="art"><img src="${asset('img/site/step-read.webp')}" alt="" loading="lazy" width="600" height="400"></span><strong>Grown-ups read up</strong><span>Each place has the story behind it, the numbers worth knowing, and the practical stuff: fees, parking, shade, bathrooms, and toddler-sized trails.</span></li>
+    <li><span class="art"><img src="${asset('img/site/step-book.webp')}" alt="" loading="lazy" width="600" height="400"></span><strong>Read Lucas's book</strong><span>A short picture book for every place. Read it at home before you go, then open it on your phone at the spot and find things together.</span></li>
+    <li><span class="art"><img src="${asset('img/site/step-stamp.webp')}" alt="" loading="lazy" width="600" height="400"></span><strong>Collect a stamp</strong><span>Tap "We went here!" to stamp Lucas's passport with the date and a little memory of the day.</span></li>
   </ol>
   <div class="save-all" id="save-all" hidden>
     <div><strong>Heading somewhere with no signal?</strong><p>Save every book on this phone so they open anywhere. Adding the site to the home screen keeps them saved longest.</p></div>
@@ -182,10 +218,7 @@ const home = page({
 <section class="band places textured" id="places">
   <h2>Pick an adventure</h2>
   <p class="passport-progress" hidden></p>
-  ${groups.map(g => {
-    const list = places.filter(p => g.test(p.driveMinutes));
-    return list.length ? `<h3>${g.name}</h3><p class="group-note">${g.note}</p><div class="grid">${list.map(card).join('')}</div>` : '';
-  }).join('')}
+  ${picker({ level: 'h3' })}
 </section>
 
 <section class="band note textured" id="note">
@@ -200,6 +233,19 @@ const home = page({
 ${footer()}`,
 });
 write('index.html', home);
+
+// ---------- places ----------
+write('places/index.html', page({
+  title: `Places · ${SITE}`,
+  desc: 'All twelve adventures around St. George at a glance.',
+  active: 'places',
+  body: `${nav('places')}
+<main class="band places-page">
+  <h1>Where to today?</h1>
+  ${picker({ filters: true })}
+</main>
+${footer()}`,
+}));
 
 // ---------- place pages ----------
 // Cloth colour of each book's cover board.
@@ -235,7 +281,7 @@ places.forEach((p, i) => {
 <section class="place-hero">
   <span class="art"><img src="${coverOf(p)}" alt="" width="1600" height="1000"></span>
   <div class="place-hero-text">
-    <p class="crumb"><a href="${url('')}#places">All places</a> · ${esc(p.town)}</p>
+    <p class="crumb"><a href="${url('places/')}">All places</a> · ${esc(p.town)}</p>
     <h1>${esc(p.title)}</h1>
     <p class="tagline">${esc(p.tagline)}</p>
     <div class="actions">
@@ -397,21 +443,6 @@ ${footer()}`,
 // ---------- map ----------
 // Two storybook maps painted from real geography by tools/make_map.py (boxes must match MAPS there).
 // Each red pin is the place's true spot; "at" is where its sticker sits, in % of the map, tied to the pin by a string.
-const mapArt = name => asset(`img/map/${name}.webp`);
-const STICKERS = {
-  'snow-canyon': { name: 'Snow Canyon', at: [13, 45] },
-  'pine-valley': { name: 'Pine Valley', at: [41, 15] },
-  'red-reef-trail': { name: 'Red Reef', at: [32, 54] },
-  'sand-hollow': { name: 'Sand Hollow', at: [55, 84] },
-  'kolob-canyons': { name: 'Kolob Canyons', at: [72, 18] },
-  zion: { name: 'Zion', at: [88, 42] },
-  'town-square': { name: 'Town Square', at: [29, 42] },
-  'pioneer-park': { name: 'Pioneer Park', at: [32, 13] },
-  'red-hills-desert-garden': { name: 'Desert Garden', at: [64, 14] },
-  'dinosaur-discovery-site': { name: 'Dinosaurs', at: [86, 64] },
-  tonaquint: { name: 'Tonaquint', at: [13, 66] },
-  'thunder-junction': { name: 'Thunder Junction', at: [41, 84] },
-};
 const DOWNTOWN = { lat: 37.1077, lng: -113.5842 };
 const MAPS = {
   region: { n: 37.515, s: 36.985, w: -113.79, e: -112.87, h: 1302, label: 'Illustrated map of the drives around St. George' },
@@ -436,8 +467,6 @@ function storyMap(id, list, { words = '', extra = '', extraPins = [] }) {
 const shield = (x, y, t) => `<g class="shield"><rect x="${x - 38}" y="${y - 25}" width="76" height="50" rx="16"/><text x="${x}" y="${y + 12}">${t}</text></g>`;
 const compass = (x, y) => `<g class="compass" transform="translate(${x} ${y})"><circle r="58"/><path class="n" d="M0-50 15 0H-15Z"/><path class="s" d="M0 50 15 0H-15Z"/><text y="-70">N</text></g>`;
 const scale = (x, y, w, t) => `<g class="scale"><path d="M${x} ${y - 12}v24M${x} ${y}h${w}M${x + w} ${y - 12}v24"/><text x="${x + w / 2}" y="${y - 24}">${t}</text></g>`;
-const inTown = places.filter(p => p.driveMinutes < 15);
-const outTown = places.filter(p => p.driveMinutes >= 15);
 write('map/index.html', page({
   title: `Map · ${SITE}`,
   desc: 'Desi\'s storybook map of St. George, Utah, drawn from the real roads, rivers and mountains.',

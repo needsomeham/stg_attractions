@@ -52,7 +52,13 @@ takes rocks, sand or feathers home. Older books with only `text` and `cue` still
 ## Adding a place
 1. Write `src/content/places/<slug>.md` in the same format as the others.
 2. Write `src/stories/<slug>.json`, generate and publish its art.
-3. Add the slug to `src/order.json`, then build.
+3. Add the slug to `src/order.json`, `PICK`, `STICKERS` and `CLOTH` in `build.mjs`, then build.
+
+## The places page
+
+`/places/` shows every place as a sticker, sized so all twelve fit on one phone screen. The few-word description and the
+filter tags for each place live in `PICK` in `build.mjs` (stroller comes from `stroller: "yes"`, "Best in <month>" from
+`bestSeasons`). Keep descriptions under about 17 letters so they stay on one line. The home page shows the same stickers.
 
 ## The map page
 

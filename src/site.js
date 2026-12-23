@@ -20,7 +20,6 @@
   let stamps = clean(load(KEY));
   const refresh = () => {
     const n = Object.keys(stamps).length;
-    $$('.card[data-slug]').forEach(c => { const b = $('.stamp-badge', c); if (b) b.hidden = !stamps[c.dataset.slug]; });
     $$('.map-pin').forEach(p => p.classList.toggle('on', !!stamps[p.dataset.slug]));
     const prog = $('.passport-progress');
     if (prog && n) { prog.hidden = false; text(prog, `Lucas has ${n} of ${places.length} stamps so far.`); }
@@ -97,15 +96,29 @@
     save(SPOT, spots);
   });
 
-  // ----- "great right now" badges (from each place's best months) -----
-  const month = new Date().getMonth();
-  const monthName = new Date().toLocaleDateString(undefined, { month: 'long' });
-  $$('.card[data-seasons]').forEach(c => {
-    let list = []; try { list = JSON.parse(c.dataset.seasons); } catch {}
-    const hit = list.find(s => s.months.includes(month));
-    const b = $('.season-badge', c);
-    if (hit && b) { b.hidden = false; text(b, hit.why ? `Great in ${monthName}: ${hit.why}` : `Great in ${monthName}`); }
-  });
+  // ----- places picker: a button lights up the stickers that match -----
+  const chips = $$('.chip[data-pick]');
+  if (chips.length) {
+    const month = new Date().getMonth();
+    const monthName = new Date().toLocaleDateString(undefined, { month: 'long' });
+    const tiles = $$('.tile'), note = $('.pick-note');
+    const good = t => JSON.parse(t.dataset.seasons).find(x => x.months.includes(month));
+    tiles.forEach(t => { if (good(t)) t.dataset.is += ' now'; });
+    const nowChip = chips.find(c => c.dataset.pick === 'now');
+    text(nowChip, `Best in ${monthName}`);
+    nowChip.hidden = !tiles.some(good);
+    chips.forEach(c => c.addEventListener('click', () => {
+      const on = c.getAttribute('aria-pressed') !== 'true', k = c.dataset.pick;
+      chips.forEach(x => x.setAttribute('aria-pressed', String(on && x === c)));
+      let n = 0;
+      tiles.forEach(t => {
+        const hit = on && t.dataset.is.split(' ').includes(k);
+        t.classList.toggle('yes', hit); t.classList.toggle('no', on && !hit); n += hit;
+      });
+      const extra = { splash: 'Splash pads run in the warm months.', free: 'Free to visit. Rides and the museum cost a little.' }[k];
+      text(note, on ? `${n} ${n === 1 ? 'place' : 'places'}. ${extra || ''}` : '');
+    }));
+  }
 
   // ----- offline: save book pictures straight into the cache (no service worker round trip needed) -----
   const MEDIA_CACHE = 'lucas-media';
