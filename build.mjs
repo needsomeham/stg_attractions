@@ -319,12 +319,12 @@ ${footer()}`;
   if (story) {
     const pages = [
       { cover: true, img: img(p.slug, 'cover'), text: story.title },
-      ...story.pages.map((pg, k) => ({ img: img(p.slug, `p${k + 1}`), text: pg.text, cue: pg.cue })),
+      ...story.pages.map((pg, k) => ({ img: img(p.slug, `p${k + 1}`), text: pg.text, cue: pg.cue, do: pg.do, why: pg.why })),
       { end: true, img: asset('img/site/desi-wave.webp'), text: story.end || 'The end. Bye-bye! See you next time, Lucas!' },
     ];
     pages.forEach(pg => media.add(pg.img));
     const bookBody = `
-<main class="book" data-slug="${p.slug}">
+<main class="book${story.pages.some(pg => pg.do) ? ' long' : ''}" data-slug="${p.slug}">
   <div class="book-bar">
     <a class="book-x" href="${url(`places/${p.slug}/`)}" aria-label="Back to ${esc(p.title)}">&larr;</a>
     <span class="book-count" aria-live="polite"></span>
@@ -337,6 +337,8 @@ ${footer()}`;
       <div class="btext">
         ${pg.cover ? `<small>A book for Lucas</small><h1>${esc(pg.text)}</h1>` : `<p>${esc(pg.text)}</p>`}
         ${pg.cue ? `<p class="cue">${esc(pg.cue)}</p>` : ''}
+        ${pg.do ? `<div class="try"><b>Try it</b><span>${esc(pg.do)}</span></div>` : ''}
+        ${pg.why ? `<details class="why"><summary>More for grown-ups</summary><p>${esc(pg.why)}</p></details>` : ''}
         ${pg.end ? `<button class="btn stamp-btn" type="button" id="stamp-end-${p.slug}">We went here! Stamp it</button>` : ''}
       </div>
     </section>`).join('')}

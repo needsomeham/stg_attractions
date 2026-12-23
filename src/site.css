@@ -352,9 +352,43 @@ html:has(.book-body),.book-body{height:100%}
   .bimg img{height:100%;max-height:none}
 }
 
+/* read-together books: story, a "Try it" for the spot you're standing on, and a fold-out note for grown-ups.
+   The picture gives up room when there are more words, and the words scroll if they still don't fit. */
+.long .bpage:not(.cover,.end){grid-template-rows:minmax(150px,calc(100vw / 1.3)) minmax(max-content,1fr);align-content:stretch}
+.long .bpage[hidden]{display:none}
+.long .bpage:not(.cover,.end) .bimg img{width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:cover}
+.long .btext{max-height:calc(100dvh - 150px);overflow-y:auto;justify-content:safe center;overscroll-behavior:contain}
+.long .bpage:not(.cover,.end) .btext{padding-block:var(--s4) max(var(--s4),env(safe-area-inset-bottom))}
+.long .bpage:not(.cover,.end) .btext>p{font-size:clamp(19px,2vw,30px);line-height:1.4;font-weight:600;letter-spacing:0;max-width:32ch;text-wrap:pretty}
+.try{display:flex;align-items:center;gap:var(--s3);max-width:36em;padding:var(--s2) var(--s4);border-radius:var(--r-sm);background:#ffe9a8;color:#2b211c;text-align:left;font:700 clamp(16px,1.35vw,19px)/1.4 var(--text)}
+.try b{flex:none;font:800 1.05em/1.1 var(--display);color:var(--rock-deep)}
+.why{width:100%;max-width:38em;color:var(--soft)}
+.why summary{display:inline-flex;align-items:center;min-height:44px;padding-inline:var(--s3);border-radius:var(--r-pill);font:700 16px var(--display);color:var(--rock-deep);cursor:pointer;list-style:none;transition:transform var(--fast) var(--spring)}
+.why summary::-webkit-details-marker{display:none}
+.why summary::after{content:"+";margin-left:var(--s2);font-size:22px;line-height:1}
+.why[open] summary::after{content:"\2013"}
+.why summary:hover{background:var(--sky-pale)}
+.why summary:active{transform:scale(.96)}
+.btext .why p{font:400 clamp(15px,1.25vw,17px)/1.5 var(--text);letter-spacing:0;max-width:none;text-align:left;margin:0}
+@media (orientation:landscape) and (min-width:700px){
+  .long .bpage:not(.cover,.end){grid-template-rows:none;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+  /* framed, nearly whole picture: friends at the edges matter to the story */
+  .long .bpage:not(.cover,.end) .bimg{padding:72px 0 var(--s6) var(--s6)}
+  .long .bpage:not(.cover,.end) .bimg img{height:auto;max-height:100%;aspect-ratio:1.36;border-radius:var(--r);box-shadow:var(--e2)}
+  .long .btext{max-height:100dvh}
+  .long .bpage:not(.cover,.end) .btext{padding:72px 3vw var(--s5)}
+}
+@media (orientation:landscape) and (max-height:480px){
+  .long .bpage:not(.cover,.end) .bimg{padding:0}
+  .long .bpage:not(.cover,.end) .bimg img{height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none}
+  .long .bpage:not(.cover,.end) .btext{padding:60px var(--s4) var(--s3);gap:var(--s2)}
+  .long .bpage:not(.cover,.end) .btext>p{font-size:16px;line-height:1.35}
+  .try{font-size:14px;padding:6px var(--s3)}
+}
+
 /* ---------- review additions ---------- */
 /* taps on the book's words turn the page too; only real buttons inside catch taps */
-.btext{pointer-events:none}
+.book:not(.long) .btext{pointer-events:none}
 .btext .btn{pointer-events:auto}
 
 .season-badge{position:absolute;z-index:2;left:var(--s3);bottom:var(--s3);max-width:calc(100% - var(--s5));background:rgb(255 255 255 / .92);color:#2b211c;font:700 14px/1.3 var(--display);padding:var(--s1) var(--s3);border-radius:var(--r-pill);box-shadow:var(--e2)}

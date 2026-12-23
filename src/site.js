@@ -145,16 +145,25 @@
     const show = n => {
       i = Math.max(0, Math.min(pages.length - 1, n));
       pages.forEach((p, k) => { p.hidden = k !== i; });
+      const words = $('.btext', pages[i]); if (words) words.scrollTop = 0;
       text($('.book-count'), i === 0 ? 'Tap to start' : `${i} / ${pages.length - 1}`);
       const nx = pages[i + 1]?.querySelector('img'); if (nx) nx.loading = 'eager';
       history.replaceState(null, '', i ? `#${i}` : location.pathname);
     };
     $('#turn-next').addEventListener('click', () => show(i + 1));
     $('#turn-prev').addEventListener('click', () => show(i - 1));
+    // tapping the words turns the page too, except on buttons and the grown-ups' note
+    $$('.btext', book).forEach(t => t.addEventListener('click', e => {
+      if (e.target.closest('button,a,details') || String(getSelection())) return;
+      show(i + (e.clientX < innerWidth * .38 && !matchMedia('(orientation:landscape)').matches ? -1 : 1));
+    }));
+    // open the grown-ups' note once and it stays open from page to page
+    const notes = $$('.why', book);
+    notes.forEach(d => $('summary', d).addEventListener('click', () => { const open = !d.open; notes.forEach(o => { if (o !== d) o.open = open; }); }));
     addEventListener('keydown', e => {
       if (document.querySelector('dialog[open]')) return;
       if (e.target.closest?.('a,input,textarea,select')) return;
-      if ((e.key === ' ' || e.key === 'Enter') && e.target.closest?.('button')) return;   // let the focused button act once
+      if ((e.key === ' ' || e.key === 'Enter') && e.target.closest?.('button,summary')) return;   // let the focused button act once
       if (['ArrowRight', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); show(i + 1); }
       if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(i - 1); }
     });

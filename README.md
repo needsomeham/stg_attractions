@@ -37,6 +37,15 @@ What makes a good book page (learned the hard way):
 - Two pictures were finished by hand after generation: the dinosaur footprints (`dinosaur-discovery-site` p1) and the
   five towers (`kolob-canyons` p5). Regenerating those pages loses that work.
 
+### Read-together books
+The book should teach Lucas about the place, not just show it. Sand Hollow is the model. Each page in the JSON has:
+- `text`: the story, read aloud. Something true about the place happens in the plot (why wet sand sticks, where the lake came from).
+- `do`: "Try it", one thing to touch, find, count or copy right there. Keep it safe and possible with a one-year-old.
+- `why`: a short note for grown-ups. Place facts come from the already-checked guide for that place.
+
+`LIZARD` in a prompt is Desi's friend. Books end with a drawing in Desi's little drawing book: Desi draws treasures and never
+takes rocks, sand or feathers home. Older books with only `text` and `cue` still work.
+
 ## Adding a place
 1. Write `src/content/places/<slug>.md` in the same format as the others.
 2. Write `src/stories/<slug>.json`, generate and publish its art.

@@ -21,6 +21,9 @@ DESI = ("a baby tortoise with a honey-tan domed shell, olive-green skin, big shi
 SLEEPING = ("a sleeping baby tortoise with a honey-tan domed shell, olive-green skin, tightly closed eyes, rosy cheeks "
             "and a teal bandana around the neck")
 
+# Desi's friend in the longer "Story time" books.
+LIZARD = "a tiny golden-tan lizard with big friendly eyes and a bright blue throat"
+
 def call(path, body=None):
     req = urllib.request.Request(GW + path, data=json.dumps(body).encode() if body else None,
                                  headers={'Content-Type': 'application/json'})
@@ -44,7 +47,7 @@ def generate(prompt, count, size='landscape', seed=None):
 
 def full_prompt(p, light='bright daylight'):
     # Lead with the action and the camera angle; if Desi comes first the model always draws the same pose.
-    text = STYLE.replace('LIGHT', light) + p.replace('SLEEPING', SLEEPING).replace('DESI', DESI)
+    text = STYLE.replace('LIGHT', light) + p.replace('SLEEPING', SLEEPING).replace('DESI', DESI).replace('LIZARD', LIZARD)
     if len(text) > 600: raise SystemExit(f'prompt too long ({len(text)}): {p[:60]}...')
     return text
 
