@@ -80,6 +80,7 @@ const footer = () => `
 const page = ({ title, desc = '', body, active = '', bodyClass = '', head = '', theme = '<meta name="theme-color" content="#7cc3e8">' }) => `<!doctype html>
 <html lang="en">
 <head>
+<noscript><style>.panel[hidden]{display:grid!important}.tabs{display:none!important}</style></noscript>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
@@ -254,8 +255,48 @@ const CLOTH = {
   'thunder-junction': '#b23a2e', 'dinosaur-discovery-site': '#4f7a4a', 'snow-canyon': '#a2492a', 'red-reef-trail': '#2f7f94',
   'sand-hollow': '#27699a', zion: '#96402b', 'kolob-canyons': '#a83c2c', 'pine-valley': '#2f5f4c',
 };
-const strollerLabel = { yes: 'Stroller friendly', partly: 'Stroller in parts', no: 'Bring a carrier' };
-const shadeLabel = { little: 'Little shade', some: 'Some shade', lots: 'Lots of shade' };
+// The quick-look strip: the few words a parent needs before anything else. Drive, time, stroller and shade come from the
+// front matter; cost and bathrooms are shortened by hand here (the full details are one tap away in the Plan tab).
+const QUICK = {
+  'town-square': ['Free park', 'Yes'], 'pioneer-park': ['Free', 'Yes'], tonaquint: ['Free', 'Not always'],
+  'red-hills-desert-garden': ['Free', 'Check first'], 'thunder-junction': ['Free, train $2', 'Yes'],
+  'dinosaur-discovery-site': ['$10, Lucas free', 'Yes'], 'snow-canyon': ['$15 a car', 'Yes'], 'red-reef-trail': ['$5 a car', 'Pit toilets'],
+  'sand-hollow': ['$25 a car', 'Yes'], zion: ['$35 a car', 'Yes'], 'kolob-canyons': ['$35 a car', 'Yes'], 'pine-valley': ['Free', 'Plan ahead'],
+};
+const strollerLabel = { yes: 'Yes', partly: 'In parts', no: 'Use a carrier' };
+const shadeLabel = { little: 'A little', some: 'Some', lots: 'Lots' };
+const ICON = Object.fromEntries(Object.entries({
+  drive: '<path d="M3 16v-4l2.2-5A2 2 0 0 1 7 6h10a2 2 0 0 1 1.8 1L21 12v4M3 12h18M3 16h18v2.5h-3V16M3 16v2.5h3V16"/>',
+  time: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+  cost: '<path d="M3 8a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v2a2 2 0 0 0 0 4v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2a2 2 0 0 0 0-4zM14 7v2.500M14 11v2M14 15v2"/>',
+  stroller: '<path d="M4 11a8 8 0 0 1 8-7v7zM4 11h14l2.500-5H22M18 11c0 4-3 6-7 6s-7-2-7-6"/><circle cx="7.500" cy="20" r="1.500"/><circle cx="15" cy="20" r="1.500"/>',
+  shade: '<path d="M12 21V11M12 15l3-2.500M12 3a5.500 5.500 0 0 0-5.300 4A4.200 4.200 0 0 0 7.500 15h9a4.200 4.200 0 0 0 .8-8A5.500 5.500 0 0 0 12 3z"/>',
+  bath: '<path d="M7 11V4.500h9V11M5 11h14a7 7 0 0 1-5 6.700V21H9v-3.500A7 7 0 0 1 5 11z"/>',
+}).map(([k, d]) => [k, `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`]));
+
+// Every bullet in "Plan your visit" and "With Lucas" starts with a bold lead ("**Parking:** ..."). The lead becomes the
+// row's title; anything about safety stays open as a note instead of hiding in a row.
+const rowsOf = md => bullets(md).map(l => {
+  const m = l.match(/^\*\*(.+?)\*\*\s*(.*)$/);
+  if (!m) throw new Error(`Bullet needs a bold lead: ${l.slice(0, 60)}`);
+  const colon = /[:.]$/.test(m[1]);
+  // "**Cell service** is unreliable" reads as one sentence, so keep the lead in the text
+  return { lead: m[1].replace(/[:.]$/, ''), text: colon || /^\(/.test(m[2]) ? m[2] : `${m[1]} ${m[2]}` };
+});
+const WATCH = /safety|edges|caution|hot sand|altitude|closed|closures to know|before you swim|flash flood/i;
+const plain = md => marked.parseInline(md).replace(/<[^>]+>/g, '');
+const rowHtml = ({ lead, text, open }) => {
+  const parts = [].concat(text).filter(Boolean);
+  return `<details class="row"${open ? ' open' : ''}><summary><b>${esc(lead)}</b><span>${plain(parts[0])}</span></summary>${parts.map(t => `<p>${marked.parseInline(t)}</p>`).join('')}</details>`;
+};
+const watchHtml = rows => rows.length ? `<div class="watch"><h3>Good to know first</h3>${rows.map(r => `<p><b>${esc(r.lead)}.</b> ${marked.parseInline(r.text)}</p>`).join('')}</div>` : '';
+// Pull out the rows that answer the same question as a front-matter fact, so each question has one row.
+const merge = (rows, re, lead, ...facts) => {
+  const same = rows.filter(r => re.test(r.lead));
+  same.forEach(r => rows.splice(rows.indexOf(r), 1));
+  const text = [...facts, ...same.map(r => r.text)].filter(Boolean);
+  return text.length ? [{ lead, text }] : [];
+};
 
 function numbers(md) {
   return bullets(md).map(b => {
@@ -269,13 +310,38 @@ places.forEach((p, i) => {
   const prev = places[(i - 1 + places.length) % places.length];
   const next = places[(i + 1) % places.length];
   const spot = bullets(sec(p, 'things lucas can spot'));
-  const facts = [
-    ['Drive', p.driveMinutes ? `${p.driveMinutes} min from downtown` : 'Right downtown'],
-    ['Time', p.timeNeeded],
-    ['Best months', Array.isArray(p.bestSeasons) ? p.bestSeasons.join(', ') : p.bestSeasons],
-    ['Best time', p.bestTime],
+  const [cost, baths] = QUICK[p.slug];
+  const quick = [
+    ['drive', 'Drive', p.driveMinutes ? `${p.driveMinutes} min` : 'Downtown'],
+    ['time', 'Stay', p.timeNeeded.replace(/\s*\(.*\)/, '').replace(/ minutes/, ' min').replace(/(\d) hours?$/, '$1 hr').replace(/(\d)-(\d)/g, '$1–$2').replace(/min-/, 'min–')],
+    ['cost', 'Cost', cost],
+    ['stroller', 'Stroller', strollerLabel[p.stroller]],
+    ['shade', 'Shade', shadeLabel[p.shade]],
+    ['bath', 'Bathrooms', baths],
   ];
-  const tags = [strollerLabel[p.stroller], shadeLabel[p.shade], p.changingTable && /^yes/i.test(p.changingTable) ? 'Changing table' : null].filter(Boolean);
+  const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(p.mapsQuery || `${p.title}, ${p.town}, Utah`)}`;
+  const seasonsText = Array.isArray(p.bestSeasons) ? p.bestSeasons.join(', ') : p.bestSeasons;
+
+  const plan = rowsOf(sec(p, 'plan your visit')), kid = rowsOf(sec(p, 'with lucas'));
+  const take = (rows, re) => { const hit = rows.filter(r => re.test(r.lead)); hit.forEach(r => rows.splice(rows.indexOf(r), 1)); return hit; };
+  const planWatch = take(plan, WATCH), kidWatch = take(kid, WATCH);
+  const planRows = [
+    { lead: 'When to go', text: [`**${seasonsText}.** ${p.bestTime}`], open: true },
+    ...merge(plan, /^getting there$/i, 'Getting there'),
+    ...merge(plan, /^(cost|fees?|tickets)$/i, 'Cost', p.cost, p.reservations && `**Reservations:** ${p.reservations}`),
+    ...merge(plan, /^hours$/i, 'Hours', p.hours),
+    ...merge(plan, /^parking$/i, 'Parking', p.parking),
+    ...plan,
+    { lead: 'Water and dogs', text: [`**Water:** ${p.water}`, `**Dogs:** ${p.dogs}`] },
+  ];
+  const kidRows = [
+    ...merge(kid, /^(stroller|carrier vs stroller|carrier, not stroller|stroller or carrier)$/i, 'Stroller or carrier', p.strollerNote),
+    ...merge(kid, /^bathrooms$/i, 'Bathrooms', p.restrooms, p.changingTable && `**Changing table:** ${p.changingTable}`),
+  ];
+  kidRows.unshift(...kid);
+  const story1 = marked.lexer(sec(p, 'the story')).filter(t => t.type !== 'space');
+  const paras = story1.map(t => marked.parser([t]));
+
   const body = `${nav('places')}
 <main class="place" data-slug="${p.slug}">
 <section class="place-hero">
@@ -286,68 +352,65 @@ places.forEach((p, i) => {
     <p class="tagline">${esc(p.tagline)}</p>
     <div class="actions">
       ${story ? `<a class="btn" href="${url(`places/${p.slug}/book/`)}">Read Lucas's book</a>` : ''}
-      <button class="btn ghost stamp-btn" type="button" id="stamp-${p.slug}">We went here!</button>
+      <a class="btn ghost" href="${directions}" rel="noopener" target="_blank">Directions</a>
     </div>
   </div>
 </section>
 
-<section class="band facts">
-  <dl>${facts.filter(f => f[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-  <ul class="tags">${tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+<section class="band quick">
+  <dl>${quick.map(([k, t, v]) => `<div>${ICON[k]}<dt>${t}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
 </section>
 
-<div class="band two-col">
-  <article class="prose">
-    <h2>The story</h2>
-    ${marked.parse(sec(p, 'the story'))}
-  </article>
-  <aside class="numbers">
-    <h2>By the numbers</h2>
-    <ul>${numbers(sec(p, 'by the numbers'))}</ul>
-  </aside>
+<div class="tabs" role="tablist" aria-label="${esc(p.title)}">
+  ${[['plan', 'Plan'], ['lucas', 'With Lucas'], ['story', 'The story']].map(([k, t], n) => `<button type="button" role="tab" id="tab-${k}" aria-controls="${k}" aria-selected="${n === 0}"${n ? ' tabindex="-1"' : ''}>${t}</button>`).join('')}
 </div>
 
-<section class="band lucas-band textured">
-  <div class="prose">
-    <h2>With Lucas</h2>
-    ${marked.parse(sec(p, 'with lucas'))}
+<section class="band panel" role="tabpanel" id="plan" aria-labelledby="tab-plan">
+  <div>
+    ${watchHtml(planWatch)}
+    <div class="rows">${planRows.map(rowHtml).join('')}</div>
+  </div>
+  <aside>
+    <h2>Don't miss</h2>
+    <ul class="ticks">${bullets(sec(p, "don't miss")).map(x => `<li>${marked.parseInline(x)}</li>`).join('')}</ul>
+    <details class="row"><summary><b>Links</b><span>Official site and more</span></summary>
+    <ul class="links">
+      <li><a href="${esc(p.officialUrl)}" rel="noopener" target="_blank">Official website</a></li>
+      ${(p.links || []).map(l => `<li><a href="${esc(l.url)}" rel="noopener" target="_blank">${esc(l.label)}</a></li>`).join('')}
+    </ul></details>
+    <p class="checked">Last checked ${esc(p.lastChecked)}.</p>
+  </aside>
+</section>
+
+<section class="band panel" role="tabpanel" id="lucas" aria-labelledby="tab-lucas" hidden>
+  <div>
+    ${watchHtml(kidWatch)}
+    <div class="rows">${kidRows.map(rowHtml).join('')}</div>
   </div>
   ${spot.length ? `<div class="spot">
-    <h3>Spot it!</h3>
-    <p>Things to find together. Tap each one when Lucas sees it.</p>
+    <h2>Spot it!</h2>
+    <p>Tap each one when Lucas sees it.</p>
     <ul>${spot.map((s, k) => `<li><label><input type="checkbox" id="spot-${p.slug}-${k}"> <span>${marked.parseInline(s)}</span></label></li>`).join('')}</ul>
     <button class="link-btn" type="button" id="spot-reset">Start over for next visit</button>
   </div>` : ''}
 </section>
 
-<div class="band two-col">
-  <article class="prose">
-    <h2>Plan your visit</h2>
-    ${marked.parse(sec(p, 'plan your visit'))}
-    <h3>The practical bits</h3>
-    <dl class="practical">
-      ${[['Cost', p.cost], ['Hours', p.hours], ['Parking', p.parking], ['Reservations', p.reservations], ['Strollers', p.strollerNote], ['Restrooms', p.restrooms], ['Changing table', p.changingTable], ['Water', p.water], ['Dogs', p.dogs]].filter(x => x[1]).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}
-    </dl>
-  </article>
-  <aside class="dont-miss">
-    <h2>Don't miss</h2>
-    <ul>${bullets(sec(p, "don't miss")).map(b => `<li>${marked.parseInline(b)}</li>`).join('')}</ul>
-    <h3>Links</h3>
-    <ul class="links">
-      <li><a href="${esc(p.officialUrl)}" rel="noopener" target="_blank">Official website</a></li>
-      ${(p.links || []).map(l => `<li><a href="${esc(l.url)}" rel="noopener" target="_blank">${esc(l.label)}</a></li>`).join('')}
-      <li><a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(p.mapsQuery || `${p.title}, ${p.town}, Utah`)}" rel="noopener" target="_blank">Directions</a></li>
-    </ul>
-    <p class="checked">Last checked ${esc(p.lastChecked)}.</p>
+<section class="band panel" role="tabpanel" id="story" aria-labelledby="tab-story" hidden>
+  <aside class="numbers">
+    <h2>By the numbers</h2>
+    <ul>${numbers(sec(p, 'by the numbers'))}</ul>
   </aside>
-</div>
+  <article class="prose">
+    <h2>The story</h2>
+    ${paras.slice(0, 2).join('')}
+    ${paras.length > 2 ? `<details class="more"><summary>Keep reading</summary>${paras.slice(2).join('')}</details>` : ''}
+  </article>
+</section>
 
-${story ? `<section class="band book-teaser textured">
-  <a href="${url(`places/${p.slug}/book/`)}">
-    <span class="art tilt"><img src="${img(p.slug, 'p1')}" alt="" loading="lazy" width="800" height="530"></span>
-    <span><small>Lucas's book</small><strong>${esc(story.title)}</strong><span class="btn">Open the book</span></span>
-  </a>
-</section>` : ''}
+<section class="band went">
+  <p>Been here?</p>
+  <button class="btn stamp-btn" type="button" id="stamp-${p.slug}">We went here!</button>
+</section>
 
 <nav class="band pager">
   <a href="${url(`places/${prev.slug}/`)}"><small>Previous</small>${esc(prev.title)}</a>

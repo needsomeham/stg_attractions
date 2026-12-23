@@ -52,13 +52,22 @@ takes rocks, sand or feathers home. Older books with only `text` and `cue` still
 ## Adding a place
 1. Write `src/content/places/<slug>.md` in the same format as the others.
 2. Write `src/stories/<slug>.json`, generate and publish its art.
-3. Add the slug to `src/order.json`, `PICK`, `STICKERS` and `CLOTH` in `build.mjs`, then build.
+3. Add the slug to `src/order.json`, `PICK`, `QUICK`, `STICKERS` and `CLOTH` in `build.mjs`, then build.
 
 ## The places page
 
 `/places/` shows every place as a sticker, sized so all twelve fit on one phone screen. The few-word description and the
 filter tags for each place live in `PICK` in `build.mjs` (stroller comes from `stroller: "yes"`, "Best in <month>" from
 `bestSeasons`). Keep descriptions under about 17 letters so they stay on one line. The home page shows the same stickers.
+
+## A place's page
+
+Phone first: a quick-look strip (drive, stay, cost, stroller, shade, bathrooms), then three tabs. `#lucas` and `#story` in
+the address open that tab.
+- Every bullet under "Plan your visit" and "With Lucas" must start with a bold lead (`- **Parking:** ...`). The lead becomes
+  a row that opens on tap. The build stops if one is missing.
+- Leads about safety or closures (see `WATCH` in `build.mjs`) stay open in the yellow box, so name them plainly.
+- The short cost and bathroom answers in the strip are in `QUICK` in `build.mjs`. Update them when the details change.
 
 ## The map page
 

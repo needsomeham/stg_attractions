@@ -85,6 +85,34 @@
     } catch { text(e.target, "That code didn't work"); }
   });
 
+  // ----- place page tabs -----
+  const tabs = $$('.tabs [role=tab]');
+  if (tabs.length) {
+    const bar = $('.tabs'), top = $('.top');
+    const setTop = () => bar.style.setProperty('--top-h', `${top.offsetHeight - 1}px`);
+    setTop(); addEventListener('resize', setTop);
+    const pick = (t, jump) => {
+      const stuck = bar.getBoundingClientRect().top <= top.offsetHeight;
+      tabs.forEach(x => {
+        const on = x === t;
+        x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1;
+        document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+      });
+      const panel = document.getElementById(t.getAttribute('aria-controls'));
+      // already reading further down? start the new tab from its top
+      if (jump || stuck) scrollTo({ top: scrollY + panel.getBoundingClientRect().top - top.offsetHeight - bar.offsetHeight, behavior: 'instant' });
+    };
+    tabs.forEach((t, n) => {
+      t.addEventListener('click', () => { pick(t); history.replaceState(null, '', `#${t.getAttribute('aria-controls')}`); });
+      t.addEventListener('keydown', e => {
+        const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (d) { const x = tabs[(n + d + tabs.length) % tabs.length]; x.focus(); x.click(); }
+      });
+    });
+    const asked = tabs.find(t => `#${t.getAttribute('aria-controls')}` === location.hash);
+    if (asked) pick(asked, true);
+  }
+
   // ----- spot-it checklists -----
   const spots = load(SPOT);
   $$('.spot input').forEach(i => {
