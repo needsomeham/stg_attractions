@@ -1,42 +1,74 @@
 {
  "title": "Where Is the Water?",
- "cover": "DESI beside a small waterfall splashing into a clear pool between tall red rock walls, green cottonwood trees",
+ "backdrop": "tall red sandstone canyon walls",
+ "cover": "Beside a small waterfall splashing into a clear pool, happy: DESI. On a red rock by the pool: LIZARD. BACKDROP, one green cottonwood tree",
  "pages": [
   {
-   "text": "The sun is hot. Desi wants to splash!",
-   "cue": "Point to the sun. Phew! Hot, hot, hot.",
-   "prompt": "Big bright yellow sun over red canyon walls. Hot and droopy, tongue out, wiping her forehead with one front foot: DESI, on a dry sandy trail"
+   "text": "The sun was hot. The sand was hot. Desi was hot! \"I want to splash,\" said Desi. \"There's water in this canyon,\" said Lizard. \"But it likes to hide. We have to look for clues.\"",
+   "do": "Point to the sun. Phew! Fan your face with your hand.",
+   "why": "This is the Red Reef Trail. Quail Creek runs through it when there has been rain or melting snow, so some days it splashes and some days it hides.",
+   "prompt": "Big bright yellow sun over a dry sandy trail. Hot and tired, wiping its forehead with one front foot: DESI. On a red rock, pointing up the trail: LIZARD. BACKDROP"
   },
   {
-   "text": "Soft sand. Step, step. No water here!",
-   "cue": "Can Lucas make footprints in the sand?",
-   "prompt": "Seen from behind, plodding away from us along a dry sandy trail that winds between high red canyon walls: DESI, small in a wide view"
+   "text": "The first clue was in the sand. It was dry. But it had ripples in it, like little waves. \"The water was here,\" said Lizard. \"It drew these lines when it went by.\"",
+   "do": "Look at the sand. Can you draw a wavy line with your finger?",
+   "why": "The trail follows a wash, a stream bed that's dry between rains. It can flood fast, even from a storm far away. If rain is forecast, save this one for another day.",
+   "prompt": "A dry sandy stream bed with rows of wavy ripple lines in the golden sand. Tracing a line with one front foot: DESI. Beside: LIZARD. BACKDROP"
   },
   {
-   "text": "A big green tree. Ahh, shade! No water here!",
-   "cue": "Find a shady tree. Ahh!",
-   "prompt": "A giant green cottonwood tree with wide cool shade. Flopped down flat on her belly in the shade at its roots, legs stretched out, relaxed: DESI, red cliffs behind"
+   "text": "The second clue was green. It was a great big tree! \"Trees get thirsty,\" said Lizard. \"A big, green tree in the desert means there's water close by.\" They had a rest in the shade. Ahh!",
+   "do": "Find a big tree. Pat it. Now let's sit in the shade. Ahh!",
+   "why": "These are cottonwoods, and they grow where their roots can reach water. The leaves turn bright yellow in late fall, and the branches are bare in winter.",
+   "prompt": "A giant green cottonwood tree with wide cool shade. Lying on its belly in the shade, legs stretched out, relaxed: DESI. On a root: LIZARD. BACKDROP"
   },
   {
-   "text": "Hello, lizard! Where is the water?",
-   "cue": "Lizards do push-ups. Can Lucas?",
-   "prompt": "DESI watching a small lizard doing push-ups on a warm red rock, both happy"
+   "text": "The third clue was down low. Desi dug a little hole. The sand on top was hot and dry. But the sand underneath was cool... and dark... and wet! \"The water is hiding under us!\" said Desi.",
+   "do": "Dig a little hole. Is the sand cool down there?",
+   "why": "Even when a creek looks dry, water can be moving slowly through the sand below. Desert animals dig for it too. Real tortoises dig little basins to catch the rain.",
+   "prompt": "Digging a small hole in golden sand with its front feet, dark wet sand at the bottom of the hole, delighted: DESI. Looking into the hole: LIZARD. BACKDROP"
   },
   {
-   "text": "Shhh. Listen. Drip, drip, drip...",
-   "cue": "Quiet as can be. Can you hear water?",
-   "prompt": "Clear water drops drip from a mossy ledge of red rock into a tiny puddle. Watching the drops fall, eyes wide, mouth a little round o, very still and quiet: DESI, red canyon behind"
+   "text": "The next clue was the wall. It was smooth and swirly. \"Rocks don't start out smooth,\" said Lizard. \"The water rubbed it, and rubbed it, and rubbed it.\" \"It must be a very big water,\" said Desi.",
+   "do": "Rub the rock with your hand. Rub, rub, rub. Is it smooth?",
+   "why": "Quail Creek cut this whole canyon out of Navajo Sandstone. If you see old pictures on the rock, look but don't touch. The oil on our hands harms them.",
+   "prompt": "A smooth swirly wavy red rock wall with curving lines. Rubbing it with one front foot, impressed: DESI. Climbing on the wall: LIZARD. Blue sky"
   },
   {
-   "text": "Whoosh! A waterfall!",
-   "cue": "Find the little waterfall. Whoosh!",
-   "prompt": "DESI amazed in front of a small waterfall pouring into a clear green pool between red rocks"
+   "text": "They walked, and they walked. There was no water here. There was no water there. \"Maybe it all went away,\" said Desi. \"Shhh,\" said Lizard. \"Shut your eyes. Now listen.\"",
+   "do": "Shut your eyes. Shhh. What can you hear?",
+   "why": "You often hear water before you see it. The canyon walls carry the sound.",
+   "prompt": "Sitting very still on a sandy canyon trail with eyes gently closed, listening: DESI. Beside, eyes closed too, one foot up for quiet: LIZARD. BACKDROP"
   },
   {
-   "text": "Splash, splash, splash! Happy, happy Desi.",
-   "cue": "Dip your fingers in and splash, splash! Hold on tight to Lucas.",
-   "prompt": "Splashing in a shallow clear pool under a small waterfall, front feet up, water drops flying everywhere, eyes shut and laughing with joy: DESI"
+   "text": "Drip. Drip. Drip. There it was! A tiny, tiny trickle. It ran over the rock, no wider than Desi's tail. \"That's it?\" said Desi. \"It's so little!\" \"Follow it,\" said Lizard.",
+   "do": "Say it very quietly. Drip. Drip. Drip.",
+   "why": "The slick rock gets very slippery when it's wet. This is a good place to pick him up.",
+   "prompt": "A very thin trickle of clear water runs down over smooth red rock into a tiny puddle. Watching it closely, eyes wide: DESI. Beside: LIZARD. BACKDROP"
+  },
+  {
+   "text": "They followed the trickle. It met another trickle. Then there was a puddle. Then there was a pool! It got bigger, and bigger, and louder, and louder, and...",
+   "do": "Is it getting louder? Whisper: bigger. Now say it louder. BIGGER!",
+   "why": "The rock bowls here are carved by swirling sand and pebbles. Pools can be deeper than they look, and they change after every flood.",
+   "prompt": "A chain of small clear pools in smooth red rock, a little stream running from one to the next. Trotting along beside the water, excited: DESI. Leading the way: LIZARD. BACKDROP"
+  },
+  {
+   "text": "WHOOSH! A waterfall! \"We found it!\" said Lizard. \"We followed all the clues!\" said Desi.",
+   "do": "Can you find the waterfall? Whoosh! Clap, clap, hooray!",
+   "why": "It's about half a mile from the start to here. This is the place to turn around, because the trail beyond needs climbing. If it's only a trickle today, that's a clue too: it hasn't rained lately.",
+   "prompt": "A small white waterfall pours between red rocks into a clear green pool. In front of it, front feet up, cheering: DESI. Jumping for joy: LIZARD. BACKDROP"
+  },
+  {
+   "text": "Splash, splash, splash! Cool toes. Cool nose. \"Where does it all come from?\" asked Desi. \"From the mountain,\" said Lizard. \"The snow up there melts and runs down, down, down, all the way to you.\"",
+   "do": "Dip your fingers in. Splash, splash! Brrr!",
+   "why": "Look for the Pine Valley Mountains above the canyon. Hold on to Lucas at the edge, don't let him drink it, and remember that creek water is cold even on a warm day.",
+   "prompt": "Splashing in a shallow clear pool, front feet up, water drops flying, laughing: DESI. Splashing beside: LIZARD. Red rocks, and far above a blue mountain with white snow on top"
+  },
+  {
+   "text": "At bedtime, Desi drew it all in a little drawing book. Wavy sand. A green tree. A tiny drip, and a big, big splash. \"It was hiding the whole time,\" said Desi. \"And we found it,\" said Lizard.",
+   "do": "What did we see today? Can you say drip, drip... SPLASH?",
+   "why": "Play it again in the bathtub. Start with one drip from a washcloth, then a trickle, then a splash.",
+   "prompt": "Cozy starry night by lantern light. A little open sketchbook, on its page a crayon drawing of a blue waterfall. Crayons lie in the grass. Looking proudly at the page: DESI. Beside: LIZARD. Red canyon walls"
   }
  ],
- "end": "Bye-bye, waterfall! Splash, splash!"
+ "end": "The end. Where should we go tomorrow, Lucas?"
 }

@@ -1,42 +1,74 @@
 {
  "title": "One, Two, Three, Kolob!",
- "cover": "DESI at a scenic overlook with dramatic tall red rock finger canyons, pine trees and snow on distant peaks",
+ "backdrop": "tall narrow red rock cliffs side by side",
+ "cover": "At a high overlook, one front foot raised to wave: DESI. On top of the shell, waving: LIZARD. BACKDROP, green pine trees, a little snow on top",
  "pages": [
   {
-   "text": "ONE little car. Up, up, up!",
-   "cue": "Hold up one finger. One!",
-   "prompt": "One small yellow car drives up a winding road between red cliffs and green trees. Leaning out of the car window, bandana flying, happy: DESI"
+   "text": "ONE little car went up one long road. Up, up, up! \"We're going to see the fingers,\" said Lizard. \"Whose fingers?\" asked Desi. \"You'll see,\" said Lizard.",
+   "do": "Hold up one finger. One! Now go up, up, up!",
+   "why": "Kolob Canyons Road climbs five miles from the visitor center. It often closes for snow and ice in winter, so check the park's page before you drive up.",
+   "prompt": "One small yellow car drives up a winding road between red cliffs and green trees. Leaning out of the car window, happy: DESI. On the car roof, holding on: LIZARD"
   },
   {
-   "text": "TWO black ravens. Caw, caw!",
-   "cue": "Hold up two fingers. One, two! Can Lucas say caw?",
-   "prompt": "Two black ravens glide side by side in a wide blue sky over red cliffs. Below on a rock, looking up at them with an open happy mouth, waving one front foot: DESI"
+   "text": "TWO black ravens rode on the wind. They didn't flap at all. \"Have you seen the fingers?\" called Desi. Caw! Caw! said the ravens. That means keep going.",
+   "do": "One, two! Hold out your arms and ride the wind. Caw, caw!",
+   "why": "When wind hits a cliff it has to go up, and ravens ride that rising air like an elevator. Ravens are among the cleverest birds there are.",
+   "prompt": "Two black ravens glide side by side with wings stretched wide in a big blue sky over red cliffs. Below on a rock, looking up at them: DESI. Beside: LIZARD"
   },
   {
-   "text": "THREE green trees. Sniff, sniff, sniff!",
-   "cue": "Count and sniff. One, two, three!",
-   "prompt": "Exactly three green pine trees in a row on a red hill. Nose lifted high to smell them, eyes shut, blissful: DESI, in front"
+   "text": "THREE green trees stood in a row. Sniff, sniff, sniff! \"They smell like Christmas,\" said Desi. \"Are these the fingers?\" \"No,\" said Lizard. \"Those are green and prickly.\"",
+   "do": "One, two, three! Find a green tree and sniff it. Sniff, sniff!",
+   "why": "These are pines and junipers. It's higher and cooler here than in St. George, so trees grow where the desert town has bushes.",
+   "prompt": "Exactly three green pine trees in a row on a red hill. In front, nose lifted high to smell them, eyes shut, blissful: DESI. Beside, sniffing: LIZARD"
   },
   {
-   "text": "FOUR round rocks. Step, step, step, step!",
-   "cue": "One, two, three, four! Find four little rocks.",
-   "prompt": "Four big round gray boulders in a neat row on plain bare smooth sand, evenly spaced, nothing else on the ground. Standing on top of the last boulder at the right, proud: DESI, plain pale sky"
+   "text": "FOUR round rocks were on the path. Step, step, step, step! \"Are these the fingers?\" asked Desi. \"No,\" said Lizard. \"The fingers are bigger. Much, much bigger.\"",
+   "do": "One, two, three, four! Can you find four little rocks?",
+   "why": "The overlook trail is just over half a mile each way, with high steps and drop-offs beside it. Use the carrier. Have Lucas hand each rock back to the ground when you've counted it.",
+   "prompt": "Four big round gray boulders in a neat row on plain bare smooth sand, evenly spaced. Standing on top of the last boulder at the right, proud: DESI. On the first boulder: LIZARD"
   },
   {
-   "text": "FIVE red fingers, tall as the sky!",
-   "cue": "Hold up your whole hand. One, two, three, four, five!",
-   "prompt": "Five giant tall narrow red sandstone cliffs stand in a row, evenly spaced, rough rock with flat tops and green trees at their feet, blue sky between them. Very small at the bottom: DESI looking up"
+   "text": "Whoo! went the wind. It was cold up here. Desi tucked in tight. \"I'm still counting,\" said a voice in the shell. \"One nose. One tail. Four cold feet.\"",
+   "do": "Where's your nose? One nose! Where are your feet? One, two!",
+   "why": "The road climbs high. It's windier and colder than home, so bring a hat and one more layer than you think he needs.",
+   "prompt": "Strong wind blows leaves and snowflakes sideways. Crouching flat and low on a red rock, chin on the ground, shivering, bandana flapping: DESI. Clinging on top of its back: LIZARD. Red cliffs, pine trees"
   },
   {
-   "text": "High five, Kolob! High five, Lucas!",
-   "cue": "High five! Again! Again!",
-   "prompt": "Close-up: holding one front foot up flat toward us, big laughing smile: DESI, red canyon cliffs and green pine trees behind"
+   "text": "They came around the last bend. Desi looked up. One. Two. Three. Four. FIVE! There were five great, big, red fingers, reaching for the sky!",
+   "do": "Hold up your whole hand. One, two, three, four, five!",
+   "why": "These are the Finger Canyons of the Kolob, with cliffs about 2,000 feet high. There are more than five. Count as many as you can.",
+   "prompt": "Five giant tall narrow red sandstone cliffs stand in a row, evenly spaced, blue sky between them, green trees at their feet. Very small at the bottom, looking up: DESI. Beside: LIZARD"
   },
   {
-   "text": "And way, way out there... too many mountains to count!",
-   "cue": "Look far, far away. Wave to the blue mountains.",
-   "prompt": "DESI sitting on an overlook looking at faraway blue mountains layered into the distance"
+   "text": "\"Is it a giant's hand?\" whispered Desi. \"It's rock,\" said Lizard. \"It used to be all one piece. Then the streams came down and cut between, and between, and between. Now it looks like fingers.\"",
+   "do": "Put your fingers together. Now open them. Wiggle, wiggle!",
+   "why": "Small streams wore down along cracks in the sandstone, making narrow canyons side by side with tall walls left standing between them.",
+   "prompt": "A small blue stream runs down a narrow green canyon between two giant red cliffs. Looking up between the cliffs: DESI. On a stone in the stream, pointing up: LIZARD"
+  },
+  {
+   "text": "Desi looked at the big red fingers. Then Desi looked at one small green foot. One. Two. Three. Four. Five! \"I have five too!\" said Desi.",
+   "do": "Count Lucas's fingers. Touch each one. One, two, three, four, five!",
+   "why": "Desert tortoises really do have five claws on each front foot, and four on each back foot. They use the front ones for digging.",
+   "prompt": "Animals only. Sitting upright on a red rock, one front leg raised, looking amazed at its own green foot with five toes spread wide: DESI. Beside, looking at its own toes: LIZARD. Red cliffs, pine trees"
+  },
+  {
+   "text": "So Desi held it up, as high as it would go. \"High five, Kolob!\" And the wind went whoosh between the fingers, as if Kolob said it too.",
+   "do": "High five! Again! Again!",
+   "why": "Hold him up facing the cliffs for this one. It makes a good picture. Late afternoon is when the walls turn their deepest red.",
+   "prompt": "Animals only. Standing tall on its back legs, waving at five tall red rock towers, one front leg stretched up to the sky, big happy smile: DESI. Beside, waving too: LIZARD. Pine trees"
+  },
+  {
+   "text": "Way out past the fingers there were mountains. \"One, two, three, four, five, six...\" said Desi. \"There are too many!\" \"Then stop counting,\" said Lizard. \"Let's just look.\" So they did.",
+   "do": "Look far, far away. Point to a mountain. Let's just look.",
+   "why": "From the overlook you can see the Pine Valley Mountains. On a very clear day you may see Mount Trumbull, 100 miles away near the Grand Canyon.",
+   "prompt": "Seen from behind, sitting on an overlook, looking at faraway blue mountains layered into the distance: DESI. Leaning on the shell: LIZARD. Pine branches, soft light"
+  },
+  {
+   "text": "At bedtime, Desi put one foot down on the little drawing book and drew all the way around it. Then Desi colored it red. \"One, two, three, four, five,\" yawned Lizard. \"Goodnight, fingers.\"",
+   "do": "Let's trace your hand. Then count the fingers. Goodnight, one. Goodnight, two...",
+   "why": "Trace Lucas's hand on the same page every year. It works as a goodnight count too, one finger at a time.",
+   "prompt": "Cozy starry night by lantern light. A little open sketchbook, on its page a simple red crayon drawing of a hand shape. Crayons lie in the grass. Looking proudly at the page: DESI. Beside: LIZARD. Pine trees"
   }
  ],
- "end": "Bye-bye, red fingers! One, two, three, bye!"
+ "end": "The end. Where should we go tomorrow, Lucas?"
 }

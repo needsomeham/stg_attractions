@@ -1,42 +1,74 @@
 {
  "title": "Brrr, Desi!",
- "cover": "Wearing a red knit hat with a pompom, catching snowflakes on her tongue: DESI, snowy pine trees and mountains behind",
+ "backdrop": "snowy pine trees and mountains",
+ "cover": "Wearing a red knit hat with a pompom, catching snowflakes, happy: DESI. On top of the shell, wearing a tiny red knit hat: LIZARD. BACKDROP behind",
  "pages": [
   {
-   "text": "Snow! A snowflake lands on Desi's nose.",
-   "cue": "Touch Lucas's nose. Boop!",
-   "prompt": "Close-up: one white snowflake sits on the tip of her nose, eyes crossed looking at it: DESI, soft snowy pine forest behind"
+   "text": "Down in the desert, it was warm. But the road went up, and up, and up. And at the top, everything was white! \"What IS it?\" asked Desi. \"It's snow!\" said Lizard.",
+   "do": "Look all around. What color do you see? (No snow today? Feel how cool the air is!)",
+   "why": "Pine Valley sits at about 6,500 feet, much higher than St. George. That's why it can be snowing here on a day when it's only raining at home.",
+   "prompt": "Wide view of a white snowy valley with pine trees, blue mountains behind. Standing at the edge of the snow, amazed: DESI. On top of the shell, front feet up: LIZARD"
   },
   {
-   "text": "Brrr! Cold nose. Cold toes.",
-   "cue": "Brrr! Rub Lucas's hands warm. (No snow? Feel the cool mountain air.)",
-   "prompt": "Shivering in deep snow, front legs hugging its own body, small worried closed mouth, blue-tinted nose, wiggly shiver lines around: DESI, snowy pine trees"
+   "text": "A snowflake came down. It landed right on Desi's nose. Boop! It was white. It was cold. And then it was gone. \"Where did it go?\" asked Desi. \"It turned into water,\" said Lizard. \"Your nose is warm.\"",
+   "do": "Boop! Touch your nose. If there's snow, hold a little bit. Watch it melt!",
+   "why": "Hold some snow in your own hand and let him poke it. He'll see it go from white to clear to drip.",
+   "prompt": "Close-up: one white snowflake sits on the tip of its nose, eyes crossed looking at it: DESI. Beside, looking at the snowflake: LIZARD. BACKDROP softly behind"
   },
   {
-   "text": "Horse is warm. Fuzzy, fuzzy coat!",
-   "cue": "Can Lucas say neigh? Look for horses in the fields.",
-   "prompt": "A big fluffy brown horse in a snowy field behind a wooden fence, breath puffing. Looking up at it from the snow, shivering: DESI"
+   "text": "Then the rest of Desi got cold. Brrr! Cold toes. Cold tail. \"Horse,\" said Desi, \"how do YOU keep warm?\" \"I grow a fuzzy coat,\" said Horse. \"It gets extra thick when winter comes.\"",
+   "do": "Can you see a horse? Say neigh! Rub your hands together. Brrr!",
+   "why": "Horses, cows and dogs all grow thicker coats for winter and shed them in spring. Look for animals in the pastures around town.",
+   "prompt": "A big fluffy brown horse in a snowy field behind a wooden fence, breath puffing. Looking up at it from the snow, shivering: DESI. On a fence post, shivering: LIZARD"
   },
   {
-   "text": "Squirrel is warm. Big, fluffy tail!",
-   "cue": "Look up in the pine trees. Anybody home?",
-   "prompt": "A cozy red squirrel on a snowy pine branch, wrapped in its own big fluffy tail like a blanket. Looking up from below, shivering: DESI"
+   "text": "\"Squirrel, how do YOU keep warm?\" \"I have a big, fluffy tail,\" said Squirrel. \"I wrap it around me like a blanket.\"",
+   "do": "Wrap your arms around yourself, like Squirrel's tail. Squeeze!",
+   "why": "It's true. Tree squirrels curl up with their tails over them. They also stuff their nests with leaves and moss.",
+   "prompt": "A cozy red squirrel on a snowy pine branch, wrapped in its own big fluffy tail like a blanket. Looking up from below, shivering: DESI. Beside: LIZARD"
   },
   {
-   "text": "Desi hides in the shell. Brrr! Still cold.",
-   "cue": "Hide under a blanket. Where's Lucas?",
-   "prompt": "Hiding inside its shell in falling snow, only the top of the round green face with two big round shiny cartoon eyes peeking out from under the shell rim, snow piled on top: DESI"
+   "text": "\"Tree, how do YOU keep warm?\" The tall pine tree didn't say anything. But it had a thick, thick coat of bark. And it had long, green needles, even in the snow.",
+   "do": "Pat a pine tree. Is it bumpy? Can you find a pinecone?",
+   "why": "These are ponderosa pines. Put your nose close to the bark: many people think it smells like vanilla. Settlers cut lumber here to build the towns below.",
+   "prompt": "The big trunk of a tall ponderosa pine with thick orange-brown bark, long green needles with snow. Touching the bark with one front foot: DESI. On a pinecone on the snow: LIZARD"
   },
   {
-   "text": "A red hat! A red scarf! Warm, warm, warm.",
-   "cue": "Hat on! Is Lucas cozy too?",
-   "prompt": "Snug and smiling with eyes closed, wearing a red knit hat with a pompom and a long red scarf: DESI, soft snow falling, pine trees"
+   "text": "Desi didn't have a fuzzy coat. Desi didn't have a fluffy tail. Desi had a hard, round shell. Desi tucked in tight. \"I'm still cold,\" said a small voice inside.",
+   "do": "Hide under a blanket or a coat. Where's Lucas? There he is!",
+   "why": "A shell protects a tortoise, but it doesn't keep it warm. Real desert tortoises spend winter asleep in burrows. Desi is a very unusual tortoise.",
+   "prompt": "Hiding inside its shell in falling snow, only the round green face with two big shiny eyes peeking out, snow piled on top: DESI. Beside, hugging itself: LIZARD. Pine trees"
   },
   {
-   "text": "Crunch, crunch, crunch! Desi loves the snow!",
-   "cue": "Can Lucas find the white church with the pointy top?",
-   "prompt": "Wearing a red knit hat and red scarf, leaping in the snow and tossing snow up in the air, laughing: DESI, a white wooden church with a pointed steeple and snowy mountains behind"
+   "text": "Then they came to a white church with a pointy top. \"A man who built ships made this,\" said Lizard. \"People say the roof is just like a ship, turned upside down!\" Desi tried to look at it upside down.",
+   "do": "Can you find the pointy top? Now look upside down!",
+   "why": "Ebenezer Bryce, a shipbuilder from Scotland, designed the Pine Valley Chapel, finished in 1868. Bryce Canyon is named for him too. The upside-down ship is a favorite local story, but not everyone agrees he really used shipbuilding methods.",
+   "prompt": "A white wooden church with a pointed steeple in the snow, mountains behind. In front, rolled over on its back on the snow, four feet up in the air, giggling, looking at the church upside down: DESI. Beside: LIZARD"
+  },
+  {
+   "text": "\"People don't have fuzzy coats,\" said Lizard. \"People don't have fluffy tails. So people make their warm!\" And Lizard opened the bag. There was a red hat for Desi. And a teeny tiny red hat for Lizard.",
+   "do": "Where's your hat, Lucas? On it goes! Pat, pat.",
+   "why": "Babies lose heat quickly, so hat, mittens and layers matter up here. Ten or fifteen minutes in the snow is plenty at his age.",
+   "prompt": "Wearing a big red knit hat with a pompom, very pleased: DESI. Beside, wearing a tiny red knit hat: LIZARD. An open brown bag on the snow. BACKDROP"
+  },
+  {
+   "text": "Crunch! went Desi's foot in the snow. Crunch, crunch, crunch! Desi hopped. Desi rolled. Desi threw snow up in the air. \"I LOVE snow!\" said Desi.",
+   "do": "Stomp your feet. Crunch, crunch, crunch!",
+   "why": "Play on public ground around the church and Main Street. Most other land is private, and the recreation area east of town is closed while it recovers from the 2025 fire and floods.",
+   "prompt": "Wearing a red knit hat, leaping in the snow and tossing snow up in the air, laughing: DESI. Jumping, wearing a tiny red knit hat: LIZARD. BACKDROP"
+  },
+  {
+   "text": "The sun went down, and it got cold again. So Lizard snuggled up on one side, and Desi snuggled up on the other. \"This is the warmest one of all,\" said Desi.",
+   "do": "Come and snuggle up. Closer. Closer! Are you warm now?",
+   "why": "Being held really does warm a baby. It's why new parents are told to hold them skin to skin.",
+   "prompt": "Snuggled close together under one big red knitted blanket in the snow, eyes closed, cozy smiles: DESI. Beside, in a tiny red knit hat: LIZARD. Pink evening sky, pine trees"
+  },
+  {
+   "text": "At bedtime, back down in the warm desert, Desi drew it all in a little drawing book. A fuzzy horse. A white church. And two red hats. \"Can we keep the hats on?\" asked Desi. And they did.",
+   "do": "What did we see today? Put a hat on the page! Then a hat on Lucas!",
+   "why": "On the drive home, watch the trees shrink into bushes and the snow turn to sand. In 45 minutes you go from winter to desert.",
+   "prompt": "Cozy starry night by lantern light. A little open sketchbook, on its page a crayon drawing of a white church. Crayons lie in the grass. Looking proudly at the page, in a red knit hat: DESI. Beside: LIZARD. Cactus"
   }
  ],
- "end": "Bye-bye, snow! Bye-bye, mountains!"
+ "end": "The end. Where should we go tomorrow, Lucas?"
 }

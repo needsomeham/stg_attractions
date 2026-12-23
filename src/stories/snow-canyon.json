@@ -1,42 +1,74 @@
 {
  "title": "Where Is Grandpa Tortoise?",
- "cover": "Shading its eyes with one front foot, searching far into the distance from the top of a red rock: DESI, red and white striped canyon cliffs and cold plain black boulders behind",
+ "backdrop": "red and white striped sandstone cliffs",
+ "cover": "Shading its eyes with one front foot, searching far into the distance from the top of a red rock: DESI. On top of the shell, searching too: LIZARD. BACKDROP and black boulders behind",
  "pages": [
   {
-   "text": "Desi is looking for Grandpa. Grandpa is big and round!",
-   "cue": "Make a big round circle with your arms.",
-   "prompt": "DESI on a path in a wide canyon with tall red and white striped sandstone cliffs and black lava rocks"
+   "text": "Desi had a question. \"How do little things get big?\" \"Let's ask Grandpa Tortoise,\" said Lizard. \"He lives here in Snow Canyon. He is very big. He is very round. And he never, ever hurries.\"",
+   "do": "How big is Lucas? Stretch up high. Soooo big!",
+   "why": "There's hardly ever snow here. The canyon is named for Lorenzo and Erastus Snow, two early leaders of the settlements.",
+   "prompt": "On a sandy path in a wide canyon, small, looking up with a curious face: DESI. Beside, pointing ahead: LIZARD. BACKDROP, black lava rocks, blue sky"
   },
   {
-   "text": "Big and round! Is it Grandpa? No! A red rock.",
-   "cue": "Pat the red rock. Pat, pat, pat.",
-   "prompt": "A huge smooth round red boulder shaped a little like a tortoise shell. Hugging and patting its side, much smaller than the boulder: DESI, sandy canyon"
+   "text": "Here was something big and round. \"Grandpa?\" said Desi. Pat, pat, pat. No! It was a rock, with lines all over it. \"Every line is a little more sand,\" said Lizard. \"The wind blew it here, bit by bit, until it was as big as a hill.\"",
+   "do": "Pat the rock. Can you find a line? Follow it with your finger.",
+   "why": "These rocks are sand dunes turned to stone, about 180 million years old. The slanting lines are the old faces of the dunes. Iron makes the red. Where water washed the iron out, the rock is white.",
+   "prompt": "A huge smooth round red boulder with thin slanting lines. Patting its side, much smaller than the boulder: DESI. On the boulder: LIZARD. BACKDROP"
   },
   {
-   "text": "Black and bumpy! Is it Grandpa? No! Lava rock.",
-   "cue": "Touch the bumpy black rock. It came from a volcano!",
-   "prompt": "DESI walking carefully over bumpy black lava rocks with red cliffs behind"
+   "text": "Here was something black and bumpy. \"Grandpa?\" said Desi. No! \"This is lava,\" said Lizard. \"It came out of a volcano. It was hot and runny, like honey. Then it cooled down and got hard.\"",
+   "do": "Find a black rock and a red rock. Touch them both. Which one is bumpy?",
+   "why": "The youngest lava came down the canyon about 27,000 years ago, long after the red dunes. It has sharp edges, so watch bare knees and hands.",
+   "prompt": "Bumpy black lava rocks with little holes. Touching one with a front foot, surprised at the feel: DESI. On a black rock: LIZARD. BACKDROP"
   },
   {
-   "text": "Hello in there! Is it Grandpa? No! A little cave.",
-   "cue": "Call hello! Does the cave say it back?",
-   "prompt": "Seen from behind, a dark round cave mouth in black lava rock. Leaning in at the entrance to call into it, back of shell toward us: DESI"
+   "text": "Here was something dark. \"Grandpa, are you in there?\" called Desi. In there... in there... \"Somebody answered!\" said Desi. \"That was you,\" said Lizard. \"The cave gave your voice back.\"",
+   "do": "Say hello in a big voice. Hellooo! Does it come back?",
+   "why": "Lava tubes are hollow pipes left when the outside of a flow hardened and the inside drained away. With Lucas along, look in from the top. The way down is dark and rocky.",
+   "prompt": "Seen from behind, a dark round cave mouth in black lava rock. Leaning in at the entrance to call into it: DESI. Beside, listening: LIZARD. Red cliffs above"
   },
   {
-   "text": "Up the sand, and... wheee! Down, down, down!",
-   "cue": "Climb up the soft sand. Can Lucas slide down?",
-   "prompt": "Action scene: sliding fast DOWN a steep red sand dune on her belly, legs spread wide in the air, mouth open laughing, sand spraying behind: DESI"
+   "text": "Up a hill of soft, red sand they went. Two steps up. One step down. Two steps up. One step down. No Grandpa at the top. \"But look!\" said Desi. Wheeeee!",
+   "do": "Climb up the sand. Now slide down. Wheeeee!",
+   "why": "The park calls the Sand Dunes a giant sandbox. This sand came from the red cliffs, and the cliffs came from sand. Bring a little shovel.",
+   "prompt": "Action scene: sliding fast down a steep red-orange sand dune on its belly, legs spread wide, laughing, sand spraying: DESI. Riding on the shell: LIZARD. BACKDROP"
   },
   {
-   "text": "Big and round... It's Grandpa! Hello, Grandpa!",
-   "cue": "Walk the short Tortoise Walk to find the giant stone tortoise.",
-   "prompt": "At the right, a giant carved gray granite tortoise statue on a stone base. At the left, face to face with the statue, looking up at it and smiling with joy: DESI, desert bushes, blue sky"
+   "text": "They squeezed between two tall walls. The walls were cool, and smooth, and curvy. \"Who made this?\" asked Desi. \"Water did,\" said Lizard. \"It came with the rain, again and again. It rubbed off a tiny bit each time.\"",
+   "do": "Touch the wall. Is it cool? Is it smooth? Look up, up, up!",
+   "why": "This is Jenny's Canyon, half a mile there and back and mostly flat. It's a good first canyon. Never go into a narrow canyon if rain is forecast.",
+   "prompt": "Inside a narrow slot canyon with tall smooth curving orange walls, a strip of blue sky above. Touching the wall and looking up: DESI. On the wall: LIZARD"
   },
   {
-   "text": "Grandpa is made of stone. Desi hugs him anyway.",
-   "cue": "Give Grandpa a pat. Now a hug for Lucas!",
-   "prompt": "SLEEPING, smiling sweetly, leaning its cheek and one front foot against a giant smooth gray granite tortoise statue in a gentle hug, desert bushes, warm light"
+   "text": "And then Desi stopped. There was something big. Something round. Something very, very still. \"GRANDPA!\"",
+   "do": "Can you find Grandpa Tortoise? Wave hello. Hello, Grandpa!",
+   "why": "Follow the Tortoise Walk, an easy 0.3 mile. The sculpture is granite and weighs 4,200 pounds.",
+   "prompt": "At the right, a giant carved gray granite tortoise statue on a stone base. At the left, running toward it, overjoyed: DESI. Beside: LIZARD. Desert bushes, blue sky"
+  },
+  {
+   "text": "\"Grandpa,\" said Desi, \"how do little things get big?\" Grandpa didn't say a word. Grandpa was made of stone. So Desi sat down and waited. The wind blew. And one tiny bit of sand landed on Desi's nose.",
+   "do": "Touch your nose. Boop! What do you think Grandpa would say?",
+   "why": "Pausing before you turn the page gives Lucas time to look. The quiet pages are often the ones babies like best.",
+   "prompt": "Close view, one tiny grain of sand on the tip of its nose, eyes crossed looking at it: DESI. Behind, a giant carved gray stone tortoise statue. Beside: LIZARD"
+  },
+  {
+   "text": "\"Oh!\" said Desi. \"I know! Little by little by little. Like the sand. Like the canyon. Like ME!\" And Desi gave Grandpa a great big hug.",
+   "do": "Give Grandpa a pat. Now a great big hug for Lucas!",
+   "why": "Real desert tortoises grow very slowly. It can take 15 years or more for one to grow up, and they can live 50 years or longer. If you see a wild one, look but don't touch.",
+   "prompt": "Eyes closed, smiling, hugging the front leg of a giant smooth gray granite tortoise statue: DESI. On top of the statue: LIZARD. Desert bushes, warm light"
+  },
+  {
+   "text": "\"Stand here,\" said Lizard. \"Let's see how big you are.\" Desi stood up straight beside Grandpa. \"I only come up to his toes!\" said Desi. \"Today,\" said Lizard. \"Let's come back and see.\"",
+   "do": "Stand next to Grandpa, Lucas. How big are you today?",
+   "why": "Take a picture of Lucas beside the stone tortoise. Take the same picture every year, and you'll have your own little by little.",
+   "prompt": "Standing up straight and proud on back legs beside the big foot of a giant gray granite tortoise statue: DESI. Beside, pointing up: LIZARD. Desert bushes"
+  },
+  {
+   "text": "At bedtime, Desi drew it all in a little drawing book. Striped rocks. Black rocks. And a very big tortoise next to a very little one. Desi yawned. \"Goodnight, Grandpa,\" said Desi. \"I'm growing. A little bit right now.\"",
+   "do": "What did we see today? Shut your eyes. You're growing right now!",
+   "why": "There's something to it. Children's bodies release much of their growth hormone during deep sleep.",
+   "prompt": "Cozy starry night by lantern light. A little open sketchbook, on its page a crayon drawing of a big gray tortoise. Crayons lie in the grass. Looking proudly at the page: DESI. Beside: LIZARD. Red cliffs"
   }
  ],
- "end": "Bye-bye, Grandpa! See you soon!"
+ "end": "The end. Where should we go tomorrow, Lucas?"
 }

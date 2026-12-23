@@ -1,42 +1,68 @@
 {
- "title": "Up, Up, Up!",
- "cover": "DESI standing proudly on top of a big round red sandstone boulder, more rounded red rocks around, blue sky with puffy clouds",
+ "title": "Up the Sugarloaf",
+ "backdrop": "round red sandstone domes under a big blue sky",
+ "cover": "On top of a big round red sandstone rock, standing proudly, looking out: DESI. Sitting on top of the shell, front foot pointing ahead: LIZARD. BACKDROP",
  "pages": [
   {
-   "text": "Big white letters, way up high! Let's go, Desi!",
-   "cue": "Can Lucas find the big white letters? They spell DIXIE.",
-   "prompt": "DESI looking up at a big red rock hill with the word \"DIXIE\" painted on it in giant white capital letters, wide view, blue sky"
+   "text": "High above the town sits a big, round, red rock. \"What is it?\" asked Desi. \"People long ago thought it looked like a loaf of sugar,\" said Lizard. \"So they named it the Sugarloaf.\" Desi looked up. \"Can we go to the top?\"",
+   "do": "Make a big round rock with your arms. Bigger. Bigger!",
+   "why": "In the 1800s sugar was sold in tall, rounded loaves instead of bags. The settlers who came in 1861 thought this rock looked like the brown sugar kind.",
+   "prompt": "Wide view of one huge rounded red sandstone rock hill, blue sky, desert bushes. Far below on the path, tiny, looking up at it: DESI. Beside: LIZARD"
   },
   {
-   "text": "Up, up, up! Climb, Desi, climb.",
-   "cue": "Lift Lucas up, up, up!",
-   "prompt": "DESI climbing up a gently sloped round red sandstone rock, determined and happy, blue sky behind"
+   "text": "The rock was so big. And Desi was so small. \"How will we ever get there?\" asked Desi. \"We'll take one little step,\" said Lizard. \"And then what?\" \"Then we'll take one more.\"",
+   "do": "Take one little step with me. And then what? One more!",
+   "why": "In 1909 the townspeople built steps and a little bridge so everyone could climb up for a picnic. The rock is steep and uneven, so use a carrier for the climb and save the walking for flat ground.",
+   "prompt": "Close side view at the foot of a sloping red rock, lifting one front foot to take the first small step up, determined: DESI. Just ahead on the slope, looking back: LIZARD. BACKDROP"
   },
   {
-   "text": "Uh-oh! Down, down, down!",
-   "cue": "Oops! Slide Lucas down your legs.",
-   "prompt": "Action scene: sliding backward down a smooth steep red rock on her belly, legs spread wide, surprised round open mouth, motion lines and dust: DESI"
+   "text": "One little step. One little step. The rock felt rough and scratchy under Desi's feet. \"It feels like sand,\" said Desi. \"It used to be sand!\" said Lizard. \"A great big hill of sand. Then it turned into rock.\"",
+   "do": "Rub the rock gently with your fingers. Is it rough or smooth?",
+   "why": "This is Navajo Sandstone, the same rock as Zion and Snow Canyon. It was once a desert of windblown dunes, buried and slowly cemented into stone.",
+   "prompt": "Close view, touching a rough grainy red rock slope with one front foot, looking at it closely, amazed: DESI. On the rock, touching it too: LIZARD. Thin wavy lines in the rock, BACKDROP"
   },
   {
-   "text": "Up, up, up! Hello, lizard!",
-   "cue": "Look on the warm rocks for a lizard. Wave, don't touch.",
-   "prompt": "A small friendly gray lizard doing a push-up on a sloping red rock, and climbing up right beside it, smiling at it: DESI, blue sky"
+   "text": "Next came a crack in the rock. Zip! Lizard ran right through. Desi squeezed, and squeezed, and got stuck! \"Breathe out,\" said Lizard. Whoooo. Pop! Out came Desi.",
+   "do": "Take a big breath in. Now breathe out. Whoooo... Pop!",
+   "why": "Wind and water opened these cracks between the domes. Some are deep, so hold on to Lucas and just peek in.",
+   "prompt": "A very narrow crack between two tall red rock walls. Squeezed tight in the middle with cheeks puffed out, pushing toward us: DESI. In front, cheering: LIZARD"
   },
   {
-   "text": "Up, up, up! Squeeze, Desi, squeeze.",
-   "cue": "Give Lucas a big squeeze!",
-   "prompt": "A very narrow crack between two tall red rock walls. Squeezed tight in the middle with cheeks puffed out, pushing through toward us: DESI"
+   "text": "One little step. One little... whoops! Down slid Desi. Down, down, down, on the smooth red rock, right back to the bottom. \"I can't do it,\" said Desi.",
+   "do": "Slide down my legs. Whoops! Down, down, down!",
+   "why": "It's fine to stay on this page for a bit. \"Desi slid down. Desi feels sad.\" Hearing names for feelings helps him learn his own.",
+   "prompt": "Action scene: sliding backward down a smooth steep red rock on its belly, legs spread wide, surprised round open mouth, dust puffs: DESI. High above, looking down: LIZARD"
   },
   {
-   "text": "The top! Desi did it! Hooray!",
-   "cue": "Arms up high! Hooray for Lucas!",
-   "prompt": "Cheering on the very top of a round red rock dome, standing on her back legs, both front feet high in the air, eyes happily shut, huge puffy white clouds and wide blue sky: DESI"
+   "text": "Lizard ran all the way back down. They sat together in the shade. Lizard didn't say hurry. Lizard just sat. After a while Desi stood up. \"One little step?\" said Desi. \"One little step,\" said Lizard.",
+   "do": "Sit down with me. Let's have a drink of water and a rest.",
+   "why": "The rock has almost no shade and gets very hot. From May through September, come early or in the evening. The park's picnic pavilions are shaded.",
+   "prompt": "In the cool shade of a small red rock overhang, sitting side by side and resting, calm: DESI. Leaning on the shell: LIZARD. BACKDROP"
   },
   {
-   "text": "Way down there, tiny cars. Beep, beep!",
-   "cue": "Look down at the town together. Where is Lucas's house?",
-   "prompt": "DESI on a red rock ledge looking down at a little town far below with tiny cars, roads and green trees"
+   "text": "Up they went. And there were letters, big and white! \"Who painted those?\" asked Desi. \"Some big kids,\" said Lizard. \"First they argued about what to write. Then they picked one word they could all share.\"",
+   "do": "Find the big white letters. Draw a big line in the air with your finger!",
+   "why": "Two high school classes kept painting over each other's years until, as the story goes, they agreed on one word: DIXIE, painted on February 12, 1913. Seniors still repaint it. \"Dixie\" was the area's cotton-growing nickname, and people here still debate it.",
+   "prompt": "The word \"DIXIE\" painted in giant white capital letters on a big red rock face, blue sky. Small below the letters, looking up: DESI. Beside: LIZARD"
+  },
+  {
+   "text": "One little step. One little step. One little step. And then there was no more up! \"We're at the top!\" said Desi. \"We did it with little steps!\"",
+   "do": "Arms up high! Hooray! We did it!",
+   "why": "The top is about 3,090 feet above sea level. There are real drop-offs and no railings, so keep Lucas in the carrier or hold him tight.",
+   "prompt": "Cheering on the very top of a round red rock dome, standing on back legs, both front feet high in the air, laughing: DESI. Front feet up too: LIZARD. Huge white clouds, wide blue sky"
+  },
+  {
+   "text": "They looked down. Tiny cars! Tiny trees! A tiny white temple! \"From down there, the rock looked so big,\" said Desi. \"From up here, the town looks so little!\"",
+   "do": "Look down at the town. Can you find a tiny car? Beep, beep!",
+   "why": "The white building downtown is the St. George Temple. Look for the long black ridges too. They are old lava flows. Can you find your own neighborhood?",
+   "prompt": "Seen from behind, sitting on a high red rock ledge above a wide desert valley: DESI. Beside: LIZARD. Far below, tiny houses and tiny cars, one white castle-like building with a single tall tower, red cliffs beyond"
+  },
+  {
+   "text": "At bedtime, Desi drew it all in a little drawing book. A big red rock. White letters. And lots and lots of dots. \"What are the dots?\" asked Lizard. \"Those are our little steps,\" said Desi.",
+   "do": "What did we see today? Let's make dots on paper. Dot, dot, dot!",
+   "why": "Next time something feels too big, for Lucas or for you, try saying it together: one little step.",
+   "prompt": "Cozy starry night on a flat red rock by lantern light. A little open sketchbook, on its page a crayon drawing of a round red hill. Crayons lie in the grass. Looking proudly at the page: DESI. Beside: LIZARD"
   }
  ],
- "end": "Bye-bye, red rocks! Down, down, down!"
+ "end": "The end. Where should we go tomorrow, Lucas?"
 }

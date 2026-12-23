@@ -1,43 +1,69 @@
 {
  "title": "Goodnight, Desert Garden",
+ "backdrop": "moonlit desert garden with cactus and red hills",
  "light": "soft moonlit night",
  "cover": "Night garden with a big round yellow moon, tall cactus and red hills under deep blue sky, warm string lights. Curled up cozy on soft grass in front, head resting on its front feet, small closed-mouth smile: SLEEPING",
  "pages": [
   {
-   "text": "The sun goes down. The desert is sleepy.",
-   "cue": "Give a big yawn together. Ahhh!",
-   "prompt": "A huge orange sunset sun sinks behind red desert hills, pink and purple sky, cactus silhouettes. Sitting small on the sand, seen from behind, watching the sunset: DESI"
+   "text": "The sun went down behind the red hills. \"Time for bed,\" said Lizard. \"I'm not sleepy,\" said Desi. \"Not even a little?\" \"Not even a little.\" \"Then let's say goodnight to the garden,\" said Lizard.",
+   "do": "Can you find the sun? Wave goodnight. Goodnight, sun!",
+   "why": "The garden is free and open every day from 6 a.m. to 10 p.m. The whole path works with a stroller, which makes it a good place for a walk before bed.",
+   "prompt": "A huge orange sunset sun sinks behind red desert hills, pink and purple sky, cactus shapes. Sitting on the sand, seen from behind, watching: DESI. Beside: LIZARD"
   },
   {
-   "text": "Goodnight, little fish. Swish, swish.",
-   "cue": "Find the window in the rock. Little fish swim behind it!",
-   "prompt": "At night, seen from behind, sitting before a big glowing blue window set in a red rock wall, small silver fish swimming behind the glass: DESI"
+   "text": "There was a window in the rock. Behind it, little fish floated in the quiet water. \"Their eyes are open,\" said Desi. \"Fish can't shut their eyes,\" said Lizard. \"They just float and rest.\" \"Goodnight, little fish,\" said Desi. \"But I'm not sleepy.\"",
+   "do": "Find the window in the rock. Can you see a fish? Swish, swish. Goodnight, fish!",
+   "why": "These are native Virgin River fish, and several kinds are endangered. The stream was stocked with six kinds, so little fish that live almost nowhere else have a home here.",
+   "prompt": "At night, sitting before a big glowing blue window set in a red rock wall, small silver fish floating behind the glass: DESI, seen from behind. Beside: LIZARD"
   },
   {
-   "text": "Goodnight, cactus. Pokey, pokey!",
-   "cue": "Wave to the cactus. Don't touch!",
-   "prompt": "Close in front, facing us and smiling sleepily, lifting one front foot to wave goodnight: DESI. Far in the background across a sandy path, a row of round spiky barrel cactus and tall green cactus with pink flowers under a full moon and stars"
+   "text": "The cactus stood up round and tall. \"It looks full,\" said Desi. \"It is full,\" said Lizard. \"It drinks when it rains, and it saves the water for later.\" \"Goodnight, cactus,\" said Desi. But Desi did not hug the cactus.",
+   "do": "Blow the cactus a kiss. No touching! Pokey, pokey!",
+   "why": "The folds in a cactus open and close like an accordion as it fills and empties. This garden is here to show how pretty a yard can be with very little water. Many plants are spiny at toddler height, so hold his hand.",
+   "prompt": "One big round barrel cactus with folds and spines under a full moon. Standing a careful distance away, waving goodnight: DESI. Beside: LIZARD. BACKDROP"
   },
   {
-   "text": "Goodnight, little stream. Trickle, trickle.",
-   "cue": "Listen to the water. Then look for real dinosaur footprints in the rock!",
-   "prompt": "A little stream winds through a moonlit desert garden, moon reflected in the water. Crossing a small flat bridge, sleepy half-closed eyes: DESI"
+   "text": "Trickle, trickle, trickle. The little stream was singing a quiet song. Desi stopped to listen. Trickle, trickle, trickle. \"Doesn't it ever go to sleep?\" asked Desi. \"No,\" said Lizard. \"It sings all night, so everyone else can sleep.\"",
+   "do": "Shhh. Listen to the water. Trickle, trickle, trickle.",
+   "why": "The stream is 1,150 feet long and was built to be like the Virgin River, with deep pools and shallow, bubbly parts. Hold on to him by the open edges.",
+   "prompt": "A little stream winds through a BACKDROP, the moon reflected in the water. On a small flat bridge, listening, calm half-closed eyes: DESI. Beside: LIZARD"
   },
   {
-   "text": "Goodnight, tortoise cousins. Shhh.",
-   "cue": "Wild tortoises sleep underground all winter. Whisper!",
-   "prompt": "Underground cutaway: a cozy sandy burrow with three plain brown tortoises asleep in a pile, eyes closed. Above ground under the moon, lying on the sand and peeking down into the burrow hole: DESI"
+   "text": "\"Who left this?\" asked Desi. There were three big toes, pressed into the rock. \"A dinosaur,\" said Lizard. \"Is it still here?\" \"No. It went home to bed a long, long, long time ago.\" \"Goodnight, dinosaur,\" whispered Desi.",
+   "do": "Find a dinosaur footprint. Put your hand beside it. One, two, three toes!",
+   "why": "These are real. Dinosaurs left them in mud about 200 million years ago, and some were made by animals paddling in shallow water.",
+   "prompt": "Moonlight. One big smooth empty flat pale rock slab fills the lower left. Standing behind it at the right, looking down at the bare rock, amazed: DESI. Beside: LIZARD. BACKDROP"
   },
   {
-   "text": "Goodnight, stars. Twinkle, twinkle.",
-   "cue": "Point up at the sky. In December, the whole garden twinkles too.",
-   "prompt": "Huge deep blue night sky full of bright stars, warm string lights glowing on cactus below. Lying on her back on a flat rock gazing up, very small: DESI"
+   "text": "A white flower was opening, right there in the dark. \"It's waking up!\" said Desi. \"Can I stay up all night too?\" \"That flower slept all day,\" said Lizard. \"Did you?\" Desi thought about it. \"No,\" said Desi.",
+   "do": "Close your hands up tight. Now open them slowly, slowly, like a flower.",
+   "why": "Some desert flowers, such as evening primrose, open at dusk so night-flying moths can visit them. Spring and summer are the times to look.",
+   "prompt": "A large white desert flower opens in the moonlight, a pale moth flying to it. Watching the flower up close, amazed: DESI. Beside: LIZARD. BACKDROP"
   },
   {
-   "text": "Goodnight, Desi. Goodnight, Lucas.",
-   "cue": "Kiss goodnight. Mwah!",
-   "prompt": "SLEEPING, curled up on soft sand with chin resting on front feet, closed eyes drawn as two small curved lines, peaceful smile. Crescent moon, stars and a dark blue night sky, one cactus"
+   "text": "They peeked into a burrow. Down in the dark, Desi's cousins were fast asleep. \"They sleep all winter long,\" whispered Lizard. \"All winter?\" whispered Desi. And Desi's eyes got just a little bit small.",
+   "do": "Whisper it. Goodnight, tortoises. Shhh!",
+   "why": "The Red Cliffs Desert Reserve starts right next to the garden: 62,000 acres set aside for wild desert tortoises. They doze underground from about November to February. If you ever meet one, look but never pick it up.",
+   "prompt": "Underground cutaway: a cozy sandy burrow with three plain brown tortoises asleep in a pile, eyes closed. Above ground under the moon, peeking down into the burrow hole: DESI. Beside: LIZARD"
+  },
+  {
+   "text": "Desi lay down on a flat rock, just to look at the stars. Twinkle, twinkle. \"I'm only resting,\" said Desi. \"I know,\" said Lizard. \"Just for a minute,\" said Desi. \"I know,\" said Lizard.",
+   "do": "Look up. Can you find a star? Can you find the moon?",
+   "why": "From late November through December 31, the garden twinkles too, with holiday lights every night. Come early in the evening, because it gets crowded.",
+   "prompt": "Huge deep blue night sky full of bright stars, cactus shapes below. Lying on its belly on a flat rock, head resting on its front feet, gazing up with sleepy eyes: DESI. Beside: LIZARD"
+  },
+  {
+   "text": "Lizard opened the little drawing book. Lizard drew the fish, and the cactus, and the moon. \"Are you sleepy now, Desi?\" asked Lizard. Desi didn't answer.",
+   "do": "Look at Desi. Shhh! What do you think? Is Desi asleep?",
+   "why": "Asking \"What do you think?\" and waiting a few seconds, even before he can answer, is one of the best things you can do when you read together.",
+   "prompt": "By soft lantern light, holding a crayon over an open little drawing book: LIZARD. Behind it, curled up on the ground: SLEEPING. BACKDROP, stars"
+  },
+  {
+   "text": "Goodnight, fish. Goodnight, cactus. Goodnight, stream that sings all night. Goodnight, Lizard. Goodnight, Desi. And goodnight, Lucas.",
+   "do": "A kiss on the nose. A kiss on each hand. Goodnight, Lucas.",
+   "why": "This one works at home too. Say goodnight to the things in his own room, in the same order each night.",
+   "prompt": "SLEEPING, curled up on soft sand, chin on its front feet, peaceful smile. Asleep on top of the shell, eyes closed: a tiny golden-tan lizard. Crescent moon, stars, one cactus"
   }
  ],
- "end": "Goodnight, everyone. Sleep tight!"
+ "end": "The end. Sleep tight, Lucas."
 }

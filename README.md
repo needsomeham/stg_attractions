@@ -60,6 +60,11 @@ takes rocks, sand or feathers home. Older books with only `text` and `cue` still
 filter tags for each place live in `PICK` in `build.mjs` (stroller comes from `stroller: "yes"`, "Best in <month>" from
 `bestSeasons`). Keep descriptions under about 17 letters so they stay on one line. The home page shows the same stickers.
 
+## Book pictures: things the image model can't draw
+
+- Three-toed dinosaur tracks always come out as paw prints. Ask for bare, empty rock and draw the tracks on afterwards.
+- "Holding" a crayon or a foot brings in a human hand. Say "Crayons lie in the grass" or "one front leg raised".
+
 ## A place's page
 
 Phone first: a quick-look strip (drive, stay, cost, stroller, shade, bathrooms), then three tabs. `#lucas` and `#story` in

@@ -1,42 +1,74 @@
 {
  "title": "Where Is Little Duck?",
- "cover": "A brown mother duck with a worried face stands at the left of a pond bank. At the right, looking behind a clump of green reeds, searching: DESI. Between them a tiny fluffy yellow duckling hides in the reeds, only its head showing",
+ "backdrop": "pond with green reeds, red desert hills far away",
+ "cover": "At a BACKDROP, peeking around the reeds, searching: DESI. On top of the shell, shading its eyes: LIZARD. Behind the reeds, only its head showing: a tiny fluffy yellow duckling",
  "pages": [
   {
-   "text": "Quack, quack! Where is Little Duck?",
-   "cue": "Look around the pond. Can Lucas say quack?",
-   "prompt": "A brown mother duck on the pond grass quacks with her wings spread wide. Facing her, listening kindly: DESI. Pond and reeds behind"
+   "text": "This is Tonaquint Pond. The water is quiet. The trees are tall. Then... QUACK, QUACK, QUACK! \"That's a loud quack,\" said Lizard. \"That's a worried quack,\" said Desi. \"What's wrong, Mama Duck?\"",
+   "do": "Can you find a duck? Can you say quack, quack?",
+   "why": "Tonaquint is the name of the Southern Paiute band who lived and farmed along this river long before there was a St. George.",
+   "prompt": "A brown mother duck on the grass quacks with wings spread wide, worried. Facing her, listening kindly: DESI. Beside: LIZARD. Behind them a BACKDROP"
   },
   {
-   "text": "Is Little Duck on the log? No! That's a turtle.",
-   "cue": "Look for turtles sitting in the sun.",
-   "prompt": "A small green pond turtle with yellow stripes naps on a log in the water. Leaning over from the bank to look at it, surprised: DESI"
+   "text": "\"I can't find Little Duck!\" said Mama Duck. \"I looked here. I looked there.\" \"We'll help you look,\" said Desi. \"We'll look everywhere.\"",
+   "do": "Look this way. Look that way. Do you see Little Duck?",
+   "why": "The path around the pond is flat and short, good for a stroller or for walking. The banks are open, though, and toddlers move fast toward ducks, so hold his hand.",
+   "prompt": "Walking along a path beside a BACKDROP, looking carefully to the side: DESI. Riding on the shell, looking the other way: LIZARD. Behind them follows a brown mother duck"
   },
   {
-   "text": "Is Little Duck in the water? No! That's a fish.",
-   "cue": "Swish, swish! See anything swimming?",
-   "prompt": "DESI peering into clear pond water at a small orange fish swimming among water plants"
+   "text": "Turtle was stretched out on a log in the sun. \"Have you seen Little Duck?\" asked Desi. Turtle opened one eye. \"No,\" said Turtle. \"But I saw circles on the water. They went that way.\"",
+   "do": "Look for a turtle on a log. Stretch out your arms and legs like Turtle. Ahh!",
+   "why": "Turtles can't make their own body heat, so they climb out to warm up in the sun. Desi is a tortoise, a turtle that lives on dry land. You'll see the most turtles on warm, sunny days.",
+   "prompt": "A small dark green pond turtle with yellow stripes lies stretched on a log in the water. On the bank, talking to it: DESI. Beside: LIZARD. Round ripples on the pond"
   },
   {
-   "text": "Is Little Duck in the tree? No! That's a squirrel.",
-   "cue": "Point up, up, up the tree.",
-   "prompt": "DESI watching a fluffy squirrel run up the trunk of a big tree, leaves overhead"
+   "text": "They followed the circles. Blub! Up popped Fish. \"Have you seen Little Duck?\" asked Desi. \"No,\" said Fish. \"But I saw two little orange feet go by. Paddle, paddle, paddle!\"",
+   "do": "Make your hands go paddle, paddle, paddle. Look for circles on the water!",
+   "why": "A duck's feet are webbed. The skin between the toes spreads out like a paddle to push the water. The circles are called ripples.",
+   "prompt": "A friendly orange fish pokes its head out of clear pond water, round ripples around it. Leaning over the bank to talk to it: DESI. Beside: LIZARD. Green reeds"
   },
   {
-   "text": "Shhh. Peep, peep! Who is in the grass?",
-   "cue": "Whisper it! Get ready...",
-   "prompt": "Tall green reeds fill most of the picture, a few reeds shaking. Crouched low in front, one front foot held up to her mouth for quiet, wide curious eyes: DESI"
+   "text": "Squirrel sat way up in the big tree. \"Have you seen Little Duck?\" called Desi. \"No,\" said Squirrel. \"But I can see the tall green grass. And the grass is wiggling!\"",
+   "do": "Look up, up, up in the trees. Who is up there? Wiggle, wiggle like the grass!",
+   "why": "Rock squirrels and songbirds are often seen here. A squirrel uses its fluffy tail for balance when it climbs. Watch, but don't feed.",
+   "prompt": "A fluffy gray-brown squirrel sits on a high branch of a big tree, pointing with one paw. Far below on the grass, looking up: DESI. Beside: LIZARD. A pond with reeds"
   },
   {
-   "text": "Peep, peep! There you are, Little Duck!",
-   "cue": "Peek-a-boo! Hide your eyes and pop out.",
-   "prompt": "A tiny fluffy yellow duckling bursts out of tall green reeds with wings up, happy. Laughing with open mouth beside it: DESI"
+   "text": "The tall grass was wiggling. Desi wanted to run! \"Softly,\" whispered Lizard. \"Little Duck might be scared.\" So they went on tiptoe. Tip. Tip. Tip.",
+   "do": "Let's walk on tiptoe. Shhh. Tip. Tip. Tip.",
+   "why": "Tall plants at the water's edge are where small animals hide and rest. Going slowly and quietly is the best way to see any wild animal.",
+   "prompt": "Tall green reeds fill most of the picture, a few bending. Creeping on tiptoe toward them, one front foot held to its mouth for quiet: DESI. Behind, on tiptoe: LIZARD"
   },
   {
-   "text": "Mama Duck and Little Duck. Swim, swim, swim.",
-   "cue": "A big hug for Lucas, just like Mama Duck.",
-   "prompt": "A brown mother duck and one tiny fluffy yellow duckling swim close together on a sunny blue pond, seen up close. Small on the far bank, waving one front foot: DESI"
+   "text": "Then they heard it. A tiny, tiny sound. Peep. \"Who's there?\" whispered Desi. Peep... peep? \"I went to look at a dragonfly,\" said a little voice. \"And then I couldn't see my mama.\"",
+   "do": "Can you make a tiny, tiny sound? Peep. Peep.",
+   "why": "Ducklings hatch in spring, so you may not see one today. A good rule to start early, for ducklings and for Lucas: if you can't see your grown-up, stop, stay put, and call.",
+   "prompt": "Between tall green reeds sits a tiny fluffy yellow duckling, big worried eyes. A blue dragonfly flies above. Gently leaning in to greet it: DESI. Beside: LIZARD"
+  },
+  {
+   "text": "\"Don't worry,\" said Desi. \"We'll call her.\" QUAAACK! said Desi. It wasn't a very good quack. QUEEEK! said Lizard. That was even worse. Little Duck giggled.",
+   "do": "Your turn! Do your biggest, loudest quack. QUAAACK!",
+   "why": "Ducklings can hear their mother calling while they're still inside the egg. In their first day out, they learn to know her voice from all the others.",
+   "prompt": "Calling out loudly with a big happy smile and pink tongue, chin up, front foot cupped beside the mouth: DESI. Beside, giggling: LIZARD. Between them a tiny fluffy yellow duckling laughs. Green reeds behind"
+  },
+  {
+   "text": "QUACK! That was a very good quack. It was Mama Duck! She tucked Little Duck under her soft, warm wing. \"I looked and looked for you,\" said Mama Duck. \"I will always look for you.\"",
+   "do": "Come here, Little Duck! Tuck Lucas under your arm for a big, warm hug.",
+   "why": "Mother ducks really do this. Ducklings can't stay warm by themselves at first, so they snuggle under her.",
+   "prompt": "Close view, a brown mother duck with eyes closed, one wing wrapped around a tiny fluffy yellow duckling. Watching from the side, smiling: DESI. Beside: LIZARD. Soft green reeds"
+  },
+  {
+   "text": "Then off they went. Paddle, paddle, paddle. Mama Duck made big circles on the water. Little Duck made little circles. \"Bye-bye!\" said Desi. \"Stay close!\"",
+   "do": "Wave to the ducks. Bye-bye, ducks! Stay close!",
+   "why": "Bread isn't good for ducks. If feeding is allowed, use duck pellets or thawed peas.",
+   "prompt": "A brown mother duck and one tiny fluffy yellow duckling swim close together on a sunny pond making round ripples. Waving from the bank: DESI. Beside: LIZARD. Red desert hills far away"
+  },
+  {
+   "text": "At bedtime, Desi drew it all in a little drawing book. A sleepy turtle. An orange fish. A squirrel up high. And two ducks, very close together. \"If I got lost,\" said Lizard, \"would you look for me?\" \"Everywhere,\" said Desi.",
+   "do": "What did we see today? And if Lucas hides, who will look for him? We will! Everywhere!",
+   "why": "Hide-and-seek at home tells the same story. You always look, and you always find him.",
+   "prompt": "Cozy starry night beside a pond by lantern light. A little open sketchbook, on its page a crayon drawing of a simple yellow duck. Crayons lie in the grass. Looking proudly at the page: DESI. Beside: LIZARD"
   }
  ],
- "end": "Bye-bye, Little Duck! Peep, peep!"
+ "end": "The end. Where should we go tomorrow, Lucas?"
 }

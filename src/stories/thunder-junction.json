@@ -1,42 +1,74 @@
 {
  "title": "Wait for Desi!",
- "cover": "DESI at a colorful playground with friendly giant dinosaur sculptures, a little toy train and a play volcano",
+ "backdrop": "sunny playground park, green grass, red rock cliffs behind",
+ "cover": "A cheerful small red park train with a black smokestack in a BACKDROP, a friendly green dinosaur statue and a brown play volcano. In front, waving: DESI. On top of the shell: LIZARD",
  "pages": [
   {
-   "text": "Choo choo! A train! Wait for Desi!",
-   "cue": "Wave at the little train. Choo choo!",
-   "prompt": "A cheerful small red park train with a black smokestack rolls by from left to right. On a grassy path well away from the track, running and waving one front foot: DESI"
+   "text": "This is Thunder Junction. It has dinosaurs. It has a volcano. And it has a train! Choo choo! \"Let's ride it!\" said Desi. \"Hurry!\" said Lizard. But Desi's legs were short, and Desi's legs were slow.",
+   "do": "Can you hear a train? Say choo choo!",
+   "why": "This is an all-abilities park, built so children of every kind can play in the same place. The park is free, and train tickets are $2.",
+   "prompt": "At the right, a small red park train rolls away. At the left, hurrying after it on short legs: DESI. Between them, running, looking back: LIZARD. BACKDROP"
   },
   {
-   "text": "Chugga chugga! Past the dinosaur. Roar!",
-   "cue": "Can Lucas roar like a dinosaur?",
-   "prompt": "A small red park train passes a giant friendly green long-necked dinosaur statue. Far behind on a path, hurrying with little legs: DESI"
+   "text": "Chugga, chugga, chugga. Away went the train. \"Wait for Desi!\" called Lizard. But it was gone. \"I'm too slow,\" said Desi. \"The track goes in a big loop,\" said Lizard. \"The train will come back. Let's play while we wait!\"",
+   "do": "Make your arms go round like train wheels. Chugga, chugga, chugga!",
+   "why": "The track is 2,700 feet long, about half a mile. The train doesn't run on Sundays, and it is closed for repairs January 4 to March 27, 2027. Check the city's page first.",
+   "prompt": "The back of a small red park train rolls away around a curve. On the grass by the path, sitting down, disappointed: DESI. Patting its foot kindly: LIZARD. BACKDROP"
   },
   {
-   "text": "Chugga chugga! Past the volcano. Puff, puff!",
-   "cue": "Watch for the smoke. It can be loud, so hold hands!",
-   "prompt": "A small red park train rolls past a big brown volcano puffing round white smoke. On a grassy path in front, hurrying, tongue out, tired little legs: DESI, blue sky, green trees"
+   "text": "Up they went. There were no steps to climb. There was a long, smooth ramp! \"Ramps are good for wheels,\" said Lizard. \"And for little legs. And for slow legs.\" \"Those are my legs!\" said Desi.",
+   "do": "Walk up a ramp with me. Slow, slow, slow. There's no hurry!",
+   "why": "Everything here is wheelchair accessible, from the soft rubber ground to the play equipment. The community raised about $5 million to build it, and it opened in 2016.",
+   "prompt": "A long gentle ramp with railings leads up to a colorful playground tower. Walking up the middle of the ramp, happy: DESI. Beside: LIZARD. BACKDROP"
   },
   {
-   "text": "Into the dark tunnel. Where did it go?",
-   "cue": "Hide your face in your hands. Where's Lucas?",
-   "prompt": "A dark empty round tunnel in a red rock hill, a train track going in, no train. Sitting on the grass beside it, puzzled, one front foot scratching her head: DESI"
+   "text": "ROAR! Pop! Desi hid. \"It's only a pretend dinosaur,\" said Lizard. One eye peeked out. Then the other eye. \"Roar,\" said Desi, in a very small voice. And the dinosaur didn't mind at all.",
+   "do": "Do a tiny roar. Now do a BIG roar. ROAR!",
+   "why": "The dinosaurs can be loud, so hold Lucas and watch from a little way off the first time. Real dinosaur tracks have been found all over this county.",
+   "prompt": "A big round green long-necked dinosaur with a sweet smile. In front of it, hiding low inside its shell, only two big eyes and nose peeking out: DESI. Beside, laughing: LIZARD. BACKDROP"
   },
   {
-   "text": "Choo choo! There it is!",
-   "cue": "Peek-a-boo! There's Lucas!",
-   "prompt": "A small red park train with a round smiling front bursts out of a dark red rock tunnel, white steam puffing. On the grass at the side, jumping for joy: DESI"
+   "text": "Rumble, rumble... puff! The volcano puffed out smoke. \"Is it hot?\" asked Desi. \"No, this one just likes to puff,\" said Lizard. \"But long ago, real volcanoes made the black rocks all around here.\"",
+   "do": "Puff up your cheeks. Bigger... Puff!",
+   "why": "The black ridges around St. George are old lava flows. You can see some on the drive home.",
+   "prompt": "A big brown play volcano puffs round white clouds of smoke in a BACKDROP. Watching with puffed-up cheeks: DESI. Beside, puffing too: LIZARD"
   },
   {
-   "text": "The train stops. All aboard, Desi!",
-   "cue": "Climb on up! Lucas rides on a lap.",
-   "prompt": "A small red park train stopped at a little wooden station with a striped roof. Climbing up the step into an open train car, smiling: DESI"
+   "text": "Bong! Bing! Bong! Desi found some pipes that made music. A slow song goes bong... bong... bong. A fast song goes bing, bing, bing! Desi liked the slow song best.",
+   "do": "Tap, tap, tap. Play a slow song. Now play a fast song!",
+   "why": "Look for the musical pieces near the toddler area. Tubes and pipes make a big sound for a small tap. Ziplines and spinners are better saved for later.",
+   "prompt": "A row of colorful upright musical pipes, short to tall, in a playground. Tapping one with a little mallet, eyes closed, enjoying it: DESI. Dancing on top of a pipe: LIZARD. BACKDROP"
   },
   {
-   "text": "Chugga chugga, choo choo! Wheee!",
-   "cue": "Bounce Lucas on your knee like a train.",
-   "prompt": "Riding in the open car of a small red park train, front feet up in the air, mouth wide open laughing, bandana flying in the wind, trees whizzing by: DESI"
+   "text": "There were handprints on the tiles. Big hands. Little hands. \"Whose are they?\" asked Desi. \"They're from people who helped build this park,\" said Lizard. \"They wanted a place where everyone could play.\" \"Even me?\" \"Even you,\" said Lizard.",
+   "do": "Find a handprint. Hold your hand up to it. Is it bigger or smaller?",
+   "why": "Service clubs and neighbors all over town pitched in. The tiles are their thank-you.",
+   "prompt": "A low wall of square tiles, each with one painted handprint in a bright color. Holding one front foot up to a tile, looking closely: DESI. On top of the wall: LIZARD"
+  },
+  {
+   "text": "Choo choo! \"The train is coming back!\" said Lizard. This time, Desi didn't hurry. Desi just started early. One slow step. And one slow step. And look! Desi got there right on time.",
+   "do": "Hide your face. Where's Lucas? Choo choo! There he is!",
+   "why": "Watch the tunnel, where the train disappears and pops back out. Keep well back from the track.",
+   "prompt": "A small red park train comes out of a red rock tunnel, white steam puffing. Far to the side on the grass, walking calmly toward a little wooden station: DESI. Beside: LIZARD"
+  },
+  {
+   "text": "The train stopped. And the train waited. It waited for fast feet, and slow feet, and wheels. It waited for Lizard. And it waited for Desi. \"All aboard!\"",
+   "do": "Climb up, up, up. Sit down. All aboard!",
+   "why": "Ask the staff about lap riders and whether Lucas needs a ticket. Ticket sales stop 10 minutes before closing.",
+   "prompt": "A small red park train stopped at a little wooden station with a striped roof. Climbing up the step into an open train car, smiling: DESI. Already on the seat: LIZARD"
+  },
+  {
+   "text": "Past the dinosaurs! Past the volcano! Into the dark tunnel, and out again! \"WHEEE!\" said Desi. And for one whole ride, Desi was the fastest tortoise in the world.",
+   "do": "Bounce, bounce, bounce on my knee. Wheee!",
+   "why": "The engine is a quarter-size copy of the C.P. Huntington, a real steam engine from the 1800s.",
+   "prompt": "Riding in the open car of a small red park train, front feet up in the air, laughing, bandana flying in the wind, trees whizzing by: DESI. Beside, front feet up: LIZARD"
+  },
+  {
+   "text": "At bedtime, Desi drew it all in a little drawing book. A green dinosaur. A puffy volcano. A bright red train. Desi drew very slowly. \"I'll wait for you,\" said Lizard. \"I always do.\"",
+   "do": "What did we see today? Can you do one more choo choo?",
+   "why": "Toddlers do everything slowly, and that's how they learn it. Starting a little early beats hurrying, for tortoises too.",
+   "prompt": "Cozy starry night on park grass by lantern light. A little open sketchbook, on its page a crayon drawing of a simple red train. Crayons lie in the grass. Looking proudly at the page: DESI. Beside: LIZARD"
   }
  ],
- "end": "Bye-bye, train! Choo choo!"
+ "end": "The end. Where should we go tomorrow, Lucas?"
 }

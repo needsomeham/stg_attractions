@@ -1,42 +1,74 @@
 {
  "title": "Who Went Stomp?",
- "cover": "DESI in a bright sunny museum hall looking up in wonder at a tall friendly dinosaur skeleton, big windows, flat stone slabs on the floor",
+ "backdrop": "bright sunny museum hall with big windows",
+ "cover": "BACKDROP. Looking up in wonder at a tall friendly dinosaur skeleton: DESI. On top of the shell, looking up too: LIZARD. Flat stone slabs on the floor",
  "pages": [
   {
-   "text": "Big footprints in the rock! Who went stomp?",
-   "cue": "Find a big footprint. How many toes? One, two, three!",
-   "prompt": "A big smooth flat empty slab of tan rock fills the lower half of the picture, plain and bare. Standing at the far edge of it, looking down amazed: DESI, sunny museum hall behind"
+   "text": "In this building, the floor is made of rock. It is very, very, very old. Desi looked down. There was a mark in the rock. One, two, three big toes! \"Who went stomp?\" asked Desi.",
+   "do": "Find a footprint. Count the toes with me. One, two, three!",
+   "why": "The museum was built right over the tracks. These aren't copies. They are the real footprints, just where the animals stepped nearly 200 million years ago.",
+   "prompt": "Wide view, a big empty smooth flat tan rock floor fills the whole lower half. Standing far back at the top right edge of it, looking down at the bare rock, amazed: DESI. Beside: LIZARD. BACKDROP"
   },
   {
-   "text": "Was it Duck? Waddle, waddle. No! Too little.",
-   "cue": "Waddle like a duck!",
-   "prompt": "A small white duck waddles past with wings out, wet sand. Watching it and shaking her head: DESI, blue lake behind"
+   "text": "\"Was it you, Lizard?\" \"Not me,\" said Lizard. \"My feet are teeny tiny.\" \"Was it me?\" asked Desi. They didn't step on the footprint. It was much too special. Desi lay down next to it. The footprint was bigger than all of Desi!",
+   "do": "Hold your hand up in front of a footprint. Whose is bigger?",
+   "why": "The biggest prints are 13 to 18 inches long. Please keep little feet off the tracks. They're the original rock and can't be replaced.",
+   "prompt": "Wide view from above, a huge empty smooth flat tan rock floor. Small, lying flat on its belly at the far right edge: DESI. Small, at the top left edge: LIZARD. The middle of the rock is bare. BACKDROP"
   },
   {
-   "text": "Was it Bunny? Hop, hop. No! Too little.",
-   "cue": "Hop, hop, hop with Lucas!",
-   "prompt": "A small brown bunny in mid-hop high in the air, ears flying. Looking up at it, mouth open: DESI, blue lake behind"
+   "text": "\"Let's look for clues,\" said Lizard. The first clue was wavy. Wavy, wavy lines, all over the rock. \"They look like little waves,\" said Desi. \"There was a lake here!\" said Lizard. \"A big one, with a muddy beach.\"",
+   "do": "Look for wavy lines in the rock. Make waves with your hand. Up and down, up and down.",
+   "why": "Scientists call it Lake Dixie. These ripple marks were made by water moving over the mud, and they turned to stone along with it.",
+   "prompt": "A dry flat tan rock floor carved all over with rows of small wavy ripple ridges like beach sand. Pointing down at the ridges with one front foot, curious: DESI. On the edge of the rock: LIZARD. BACKDROP"
   },
   {
-   "text": "Was it Desi? Step, step. No! Too little.",
-   "cue": "Take tiny steps. Step, step, step.",
-   "prompt": "Looking down at her own little front foot, lifted up in front of her face, curious: DESI, on a wide empty sandy lake shore, blue water behind"
+   "text": "The second clue was squishy. \"What happens when you step in mud?\" asked Lizard. Desi thought about mud. Squish! \"You leave a footprint!\" said Desi. \"And then?\" \"And then the mud gets hard,\" said Lizard. \"As hard as rock.\"",
+   "do": "Stomp your feet in pretend mud. Squish, squish, squish!",
+   "why": "New mud filled the footprints and everything slowly turned to stone, so some tracks here stick out like a mold of the foot instead of a dent.",
+   "prompt": "Outdoors on a brown muddy lake shore, stepping through soft mud leaving a neat line of small round footprints behind, giggling: DESI. Beside, muddy feet: LIZARD. Blue lake"
   },
   {
-   "text": "Stomp! Stomp! STOMP! Who is it?",
-   "cue": "Get louder each time. Stomp, stomp, STOMP!",
-   "prompt": "Two gigantic green dinosaur legs with three-toed feet stand like tree trunks, the body too tall to fit in the picture. Tiny between them, looking straight up: DESI, lake shore"
+   "text": "The third clue was long. Three long scratches, side by side. \"This one wasn't walking,\" said Lizard. \"It was swimming! Its toes just tickled the bottom.\" \"It could swim?\" said Desi.",
+   "do": "Swim with your arms! Now wiggle your fingers. Tickle, tickle, tickle!",
+   "why": "The museum has the world's largest and best-preserved collection of dinosaur swim tracks. Before finds like these, scientists argued about whether such marks were real.",
+   "prompt": "Wide view, a big empty smooth flat tan rock floor fills the lower half. Behind it, balancing on its belly with all four feet paddling out like swimming, happy: DESI. Beside: LIZARD. BACKDROP"
   },
   {
-   "text": "It's a dinosaur! ROAR!",
-   "cue": "Long, long ago, dinosaurs walked right here!",
-   "prompt": "a big friendly green cartoon dinosaur stomping happily along a muddy lake shore long ago, a line of deep footprints behind it, DESI cheering from a rock"
+   "text": "The last clue was round. \"This one got tired,\" said Lizard. \"It sat down for a rest.\" Desi sat down too. \"I didn't know they got tired,\" said Desi.",
+   "do": "Let's sit down for a rest. Ahh! Now stand up again.",
+   "why": "One set of tracks shows a dinosaur sitting down, getting up, walking on, and sitting again. Very few places in the world have a record like it. Ask at the desk to be shown where.",
+   "prompt": "Sitting down on a tan rock floor to rest, smiling, back legs stuck out in front: DESI. Sitting the same way beside: LIZARD. The rock in front is smooth and empty. BACKDROP"
   },
   {
-   "text": "Stomp like a dinosaur, Desi! ROAR!",
-   "cue": "Can Lucas stomp and roar?",
-   "prompt": "Standing tall on her back legs like a dinosaur, front feet held up, happy round open mouth with a pink tongue, giggling, one back foot stomping up dust puffs: DESI, plain sandy ground"
+   "text": "Desi thought, and thought, and thought. Three big toes. A muddy lake. Something that could stomp, and swim, and sit down when it was tired. \"I know who it was!\" said Desi. \"It was a...\"",
+   "do": "Shut your eyes and think. Who was it? It was a...",
+   "why": "Wait here a moment before you turn the page. Guessing what comes next is half the fun, and it's how he learns that stories have an order.",
+   "prompt": "Close view, looking up, one front foot on its chin, thinking hard: DESI. Beside, waiting, excited: LIZARD. Above them one big empty white thought cloud, blank inside"
+  },
+  {
+   "text": "DINOSAUR! Stomp! Stomp! STOMP! Along the muddy shore it came, long, long ago. Its feet went stomp. Its tail went swish. And it said ROAR!",
+   "do": "Stomp, stomp, STOMP! ROAR!",
+   "why": "It was probably like Dilophosaurus, a meat-eater with a crest on its head, up to about 19 feet long and 900 pounds. It likely ate fish from the lake.",
+   "prompt": "A big friendly green dinosaur with two small crests on its head walks on two legs along a smooth muddy blue lake shore, sweet closed-mouth smile, big kind round eyes, rosy cheeks. Ferns, golden sky"
+  },
+  {
+   "text": "\"Who found the footprints?\" asked Desi. \"A man named Sheldon,\" said Lizard. \"He turned over a big, flat rock on his farm. And there, on the bottom, was a dinosaur's foot!\"",
+   "do": "Turn over a hand, like Sheldon's rock. What's under there? Tickle, tickle!",
+   "why": "Sheldon Johnson was a retired eye doctor. He found the first tracks in February 2000. He and LaVerna Johnson gave them to the city so everyone could see them.",
+   "prompt": "A big flat red-tan stone slab with a wide smooth empty front face stands upright on its edge at the left of a farm field. At the right, looking at it, amazed: DESI. Beside: LIZARD. Red hills"
+  },
+  {
+   "text": "Outside, Desi found a little patch of mud. Very carefully, Desi put down one foot. Squish. \"There,\" said Desi. \"Now I left one too.\"",
+   "do": "Can you make a footprint? Try sand, or mud, or a wet foot on the ground.",
+   "why": "A wet foot on warm pavement makes a perfect print. Watch it disappear and make another. The Dino Park outside is shaded.",
+   "prompt": "Outdoors, lifting one front foot out of a small patch of smooth brown mud, one little footprint in it, proud smile: DESI. Beside, clapping: LIZARD. Red desert hills, blue sky"
+  },
+  {
+   "text": "At bedtime, Desi drew it all in a little drawing book. Three big toes. Wavy lines. And a great big dinosaur. \"Goodnight, dinosaur,\" said Desi. \"Thank you for leaving us a clue.\"",
+   "do": "What did we see today? One more time, very quietly: stomp, stomp, roar.",
+   "why": "Trace around Lucas's foot and write the date on it. It's a footprint for you to find someday.",
+   "prompt": "Cozy starry night by lantern light. A little open sketchbook, on its page a crayon drawing of a simple green dinosaur. Crayons lie in the grass. Looking proudly at the page: DESI. Beside: LIZARD. Red desert hills"
   }
  ],
- "end": "Bye-bye, dinosaurs! Stomp, stomp!"
+ "end": "The end. Where should we go tomorrow, Lucas?"
 }

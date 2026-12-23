@@ -1,42 +1,74 @@
 {
  "title": "Big Zion, Little Desi",
- "cover": "DESI on a riverside path with enormous towering orange and red canyon walls, a sparkling river and green cottonwood trees",
+ "backdrop": "huge orange and red canyon walls",
+ "cover": "On a riverside path, small, looking up, amazed: DESI. On top of the shell, looking up: LIZARD. Enormous towering orange and red canyon walls, a sparkling river, green cottonwood trees",
  "pages": [
   {
-   "text": "Big, big rocks! Little, little Desi.",
-   "cue": "Look up, up, up! Can Lucas see the top?",
-   "prompt": "Enormous towering red canyon walls fill the whole picture, reaching to the sky. At the very bottom, tiny as a pebble on the path: a tiny baby tortoise with a teal bandana, looking up"
+   "text": "Everything in Zion is big. The walls are big. The trees are big. The sky is big. And Desi was very, very small. \"I'm too little for this place,\" said Desi.",
+   "do": "Look up, up, up! Can you see the top?",
+   "why": "The rock layer in these walls is more than 2,000 feet thick, the thickest it gets anywhere. It was once a desert of sand dunes.",
+   "prompt": "Very far away wide shot from high up: enormous red canyon walls tower over a tiny path. Tiny as ants at the bottom center, a very small DESI and a tiny LIZARD, looking up"
   },
   {
-   "text": "Big, big river! Little, little splash.",
-   "cue": "Listen to the river. Splash!",
-   "prompt": "DESI beside a clear river splashing over round rocks, cottonwood trees, canyon walls behind"
+   "text": "\"Who made such a big place?\" asked Desi. \"The river did,\" said Lizard. Desi looked at the river. It went splish, splash over the stones. \"THAT river?\" said Desi. \"But it's so little!\"",
+   "do": "Find the river. Wave to it. Listen! What does it say?",
+   "why": "This is the Virgin River, and it really did cut this canyon. Look but don't wade: it's cold, it can be fast, and the park warns about harmful algae.",
+   "prompt": "A small shallow clear river splashes over round stones. On the bank, looking at it in surprise: DESI. On a stone, pointing at the water: LIZARD. BACKDROP, cottonwood trees"
   },
   {
-   "text": "Big, big bridge! Little, little steps.",
-   "cue": "Walk across together. Tip, tap, tip, tap!",
-   "prompt": "DESI walking across a little wooden footbridge over a river, big red cliffs behind"
+   "text": "\"The river carries tiny bits of sand,\" said Lizard. \"They go scrub, scrub, scrub on the rock. They scrub a little today, and a little tomorrow, for a very, very long time.\"",
+   "do": "Rub your hands together. Scrub, scrub, scrub!",
+   "why": "Most of the scrubbing happens in sudden muddy floods after storms, not on calm days like this one. The river is still making the canyon deeper.",
+   "prompt": "Close view of clear river water with golden sand grains swirling over smooth round stones. Rubbing its two front feet together: DESI. Beside, doing the same: LIZARD. BACKDROP"
   },
   {
-   "text": "Big, big deer! Little, little deer. Shhh.",
-   "cue": "Look on the grass for deer. Shhh!",
-   "prompt": "A tall brown mother deer with big ears nuzzles her small spotted fawn, both standing on green grass at the right. Far at the left behind some grass, watching quietly: DESI. Red canyon cliffs behind"
+   "text": "They came to a bridge. Tip, tap, tip, tap went Desi's feet. Under the bridge went the water. \"Hello, river!\" called Desi. \"Good job!\"",
+   "do": "Walk across the bridge. Tip, tap, tip, tap. Hello, river!",
+   "why": "The Pa'rus Trail is paved, nearly flat and made for strollers, with several bridges. Bikes share the path, so keep to one side.",
+   "prompt": "Walking across a little wooden footbridge over a small river, happy: DESI. On the bridge railing: LIZARD. BACKDROP, cottonwood trees"
   },
   {
-   "text": "Big, big turkey! Little, little turkeys.",
-   "cue": "Gobble, gobble! Can Lucas gobble?",
-   "prompt": "A big wild turkey walks in a line with four tiny fluffy turkey chicks behind it. Marching along at the end of the line, last in the row: DESI, red cliffs behind"
+   "text": "A big deer was eating the grass. Desi wanted to say hello. A great big voice would have made her run away. \"Hello,\" whispered Desi. The deer looked up. She wiggled her big, soft ears. Desi's little voice was just right.",
+   "do": "Can you see a deer? Whisper hello. Now wiggle your ears!",
+   "why": "These are mule deer, named for ears like a mule's. The lawn at Zion Lodge is a good place to look, morning or evening. Watch from far away and never feed them.",
+   "prompt": "A tall grown-up mule deer, plain gray-brown coat, white rump, very big ears, on green grass, looking down gently. Far below at the left, looking up with a shy smile: DESI. Beside: LIZARD. BACKDROP"
   },
   {
-   "text": "Big, big wall! Little, little drips.",
-   "cue": "Find the wet rocks and green plants. Drip, drip!",
-   "prompt": "DESI looking at water dripping down a wet canyon rock wall covered in little green ferns"
+   "text": "Gobble, gobble, gobble! Along came the turkeys, all in a line. There was a big turkey, and another big turkey. And at the very end was... Desi! \"There's just room for one little one,\" said Lizard.",
+   "do": "Walk like a turkey. Gobble, gobble, gobble!",
+   "why": "Wild turkeys often stroll along the canyon road and the lodge lawn. Give them plenty of space, and don't feed the squirrels either. They bite.",
+   "prompt": "Side view, all walking to the right in a line. In front at the right, two big brown wild turkeys. Last in line at the far left, following behind the turkeys, proud: DESI. On the shell: LIZARD. BACKDROP"
   },
   {
-   "text": "Little, little Desi. Big, BIG hug!",
-   "cue": "Little Lucas, big hug! Squeeze!",
-   "prompt": "Eyes closed and smiling, front legs stretched as wide as they can go, hugging a giant smooth red rock: DESI, warm golden sunset light"
+   "text": "The rock was dripping! Drip. Drip. Drip. \"That's rain,\" said Lizard. \"It fell on top of the cliff long before we were born. It has been sneaking down through the rock ever since.\" And all around the drips grew tiny green plants.",
+   "do": "Hold out your hand like you're catching a drip. Drip! Drip!",
+   "why": "Rain sinks slowly through the sandstone until it hits a harder layer, then comes out the side. Scientists found that some of this water fell more than a thousand years ago. The plants are called hanging gardens. You can see them on the Riverside Walk.",
+   "prompt": "A wet red canyon rock wall covered in little green ferns, clear drops dripping down. Reaching out one front foot to catch the falling drops, delighted: DESI. Among the ferns: LIZARD"
+  },
+  {
+   "text": "Desi leaned on a giant tree. \"This tree was never little,\" said Desi. \"Oh yes, it was,\" said Lizard. \"It was once a seed, as small as a speck.\" A bit of white fluff floated by. \"Just like that one!\"",
+   "do": "Pat the big tree. Now show me teeny tiny with your fingers.",
+   "why": "Cottonwood seeds ride the wind on white fluff in late spring. That's how the tree got its name. A new one needs wet sand by the river to start growing.",
+   "prompt": "The huge trunk of a giant cottonwood tree. Tiny round puffs of white cotton fluff, like dandelion fluff, float in the air. Looking up at one little puff, amazed: DESI. On the bark: LIZARD. BACKDROP"
+  },
+  {
+   "text": "Desi thought about it. There were little bits of sand, and little drips, and one little seed. \"Little things made ALL of this!\" said Desi. \"Yes,\" said Lizard. \"What can a little tortoise do?\"",
+   "do": "What can little Lucas do? Can you clap? Can you wave? Can you blow a kiss?",
+   "why": "Cheer for whatever he does. Around his age, clapping, waving and pointing are how he talks to you.",
+   "prompt": "Sitting on a rock beside a river, chin up, thinking happily with a hopeful face: DESI. Facing it, listening: LIZARD. BACKDROP, golden light"
+  },
+  {
+   "text": "Desi walked up to the great, big wall. Desi stretched out two little arms. And Desi gave Zion the biggest hug it had ever had.",
+   "do": "Open your arms. Wider! Now a big, big hug. Squeeze!",
+   "why": "Near sunset the walls glow. The bridge at Canyon Junction is a well-known view, but stay off the road there.",
+   "prompt": "Eyes closed and smiling, front legs stretched as wide as they can go, hugging a giant smooth red rock wall: DESI. Hugging the wall beside: LIZARD. Warm golden sunset light"
+  },
+  {
+   "text": "At bedtime, Desi drew it all in a little drawing book. The big walls filled up the whole page. Then, down in the corner, Desi drew one tiny dot. \"What's that?\" asked Lizard. \"That's me,\" said Desi. \"I'm just the right size.\"",
+   "do": "What did we see today? What was big? What was little?",
+   "why": "Big and little are some of the easiest opposites to teach. Try them with spoons, shoes and socks at home.",
+   "prompt": "Cozy starry night by lantern light. A little open sketchbook, on its page a crayon drawing of tall red cliffs. Crayons lie in the grass. Looking proudly at the page: DESI. Beside: LIZARD. Tall dark canyon walls"
   }
  ],
- "end": "Bye-bye, big Zion! Bye-bye, little Lucas!"
+ "end": "The end. Where should we go tomorrow, Lucas?"
 }

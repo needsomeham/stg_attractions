@@ -1,42 +1,74 @@
 {
- "title": "What's That Sound?",
- "cover": "Close-up: DESI tilts her head and listens with a delighted open smile, colorful music notes floating all around, green town park behind",
+ "title": "The Song on the Square",
+ "backdrop": "green town park with a few trees, red rock hills behind",
+ "cover": "Colorful music notes float through a BACKDROP, a striped carousel roof behind. Head tilted, listening with a happy smile: DESI. Sitting on top of the shell, listening too: LIZARD",
  "pages": [
   {
-   "text": "La, la, la! What's that sound?",
-   "cue": "Cup your hand to your ear. What can Lucas hear?",
-   "prompt": "DESI stops on a park path, one front foot lifted, head turned back to listen, small music notes drifting in from the edge of the picture, big shady trees"
+   "text": "This is Town Square, right in the middle of St. George. Desi and Lizard came to play. Then Lizard stopped. \"Listen!\" said Lizard. La, la, la! \"Music!\" said Desi. \"Where is it coming from?\"",
+   "do": "Cup your hand behind your ear. What can you hear?",
+   "why": "When St. George was founded in 1861, the pioneers laid out big square blocks, and this one became the center of town. The music in this story is the carousel. If it's closed today, hum a tune for Lucas.",
+   "prompt": "On a path in a BACKDROP, head turned to one side to listen, one front foot lifted: DESI. Beside, pointing its nose up: LIZARD. A few music notes drift in the air"
   },
   {
-   "text": "Is it the tall steeple? No, no, no.",
-   "cue": "Point up to the white steeple. Shake your heads: no, no, no!",
-   "prompt": "Looking up from the ground at a red sandstone church with a very tall white steeple against blue sky, seen from behind and very small at the bottom: DESI"
+   "text": "Was it the tall red church? Desi patted the wall. Pat, pat. It was made of big red stones. \"People cut every stone by hand,\" said Lizard. \"It took thirteen years!\" Desi listened. No song here.",
+   "do": "Find the tall white steeple. Can you reach up, up, up?",
+   "why": "This is the St. George Tabernacle, built from 1863 to 1876 with red sandstone quarried nearby. Free tours are usually offered, but hours vary.",
+   "prompt": "Wide view of a boxy dark red stone church, two rows of tall windows, a white wooden clock tower with a white pointed spire on the front. Small on the lawn, looking up: DESI. Beside: LIZARD. Red hills"
   },
   {
-   "text": "Is it the jumping water? No, no, no.",
-   "cue": "Whoosh! Can Lucas jump up too? (The splash pad runs in warm months.)",
-   "prompt": "DESI giggling as little fountains of water shoot up from the ground around her on a sunny splash pad, droplets sparkling"
+   "text": "Was it the big brick building? Long ago it was a school. Now it is a place to play. From inside came giggles, and clapping, and a drum. Boom, boom! It was a happy noise. But it wasn't the song.",
+   "do": "Look for the red bricks. Now clap your hands. Pat a drum on your knees. Boom, boom!",
+   "why": "The Dixie Academy opened here in 1911, and the Children's Museum moved in in 2013. Lucas gets in free. It is closed Sundays, and most Mondays. Head for the pretend grocery store and the music room.",
+   "prompt": "A large old red brick schoolhouse with rows of tall windows and stone steps, green lawn. On the lawn in front, small, looking up at the windows, curious: DESI. Beside: LIZARD"
   },
   {
-   "text": "Is it the little stream? No, no, no.",
-   "cue": "Splish, splash! Is the water cold?",
-   "prompt": "DESI dipping one front foot into a shallow little stream that runs over smooth stones through a park, tiny splashes"
+   "text": "Whoosh! Water jumped right out of the ground. Whoosh! Up, up, up, and down. Splash! Was the water singing? \"No,\" laughed Desi, dripping wet. \"The water is just being silly.\"",
+   "do": "Crouch down low. Lower... Now jump up like the water. Whoosh!",
+   "why": "The splash pad runs only in the warm months. The ground is slippery and the jets shoot high, so stay right beside him.",
+   "prompt": "Little fountains of water shoot up from flat stone paving in a sunny park, sparkling drops. In the middle, soaking wet, laughing: DESI. Jumping over a puddle: LIZARD"
   },
   {
-   "text": "La, la, la! Closer, closer...",
-   "cue": "Whisper it. Tiptoe, tiptoe!",
-   "prompt": "DESI tiptoes sneaking past a big tree trunk, excited wide eyes, music notes floating, and in the distance the striped round roof of a carousel glows"
+   "text": "The little stream went trickle, trickle, trickle. \"This used to be dry, dusty ground,\" said Lizard. \"People dug long, long ditches to bring water to the town.\" Desi dipped in one toe. It was a pretty sound. But it wasn't the song.",
+   "do": "Look for the stream. Is there water in it today? Say trickle, trickle, trickle.",
+   "why": "The first settlers dammed the Virgin River and dug miles of ditches to water this dry valley. The stream was made for wading, and it is turned off in winter.",
+   "prompt": "A shallow little stream in smooth stone banks through a green lawn, red rock hills behind. Dipping one front foot in the water, delighted: DESI. On a stone in the stream: LIZARD"
   },
   {
-   "text": "It's the carousel!",
-   "cue": "Clap, clap, clap! Which animal does Lucas like?",
-   "prompt": "Wide view of a big old-fashioned carousel with painted horses, gold poles and a striped roof, music notes in the air. In front, small, cheering on her back legs with both front feet up: DESI"
+   "text": "Then the music stopped. Desi listened to the left. Desi listened to the right. Nothing. \"Now we'll never find it,\" said Desi in a very small voice.",
+   "do": "Shhh. Be as quiet as you can. What can you hear now?",
+   "why": "Listening on purpose is a skill. Try naming each sound out loud for Lucas: a bird, a car, the wind, a laugh.",
+   "prompt": "Under one big tree on wide green grass, sitting still with a sad worried face, looking down: DESI. Close beside, looking kindly up: LIZARD. Quiet empty park"
   },
   {
-   "text": "Round and round and round! Wheee!",
-   "cue": "Turn around together. Round and round!",
-   "prompt": "DESI riding a colorful carousel horse on a merry-go-round with a striped canopy, other carousel animals around, joyful"
+   "text": "\"Let's sit very still,\" said Lizard, \"and wait.\" So they sat. They waited. One... two... three... La, la, la! \"It's back!\" said Desi. \"It's coming from over there!\"",
+   "do": "Sit very still. Count with me. One... two... three... La, la, la!",
+   "why": "Waiting is hard at any age! Counting out loud makes a short wait easier for a toddler, and he'll learn the numbers by hearing them.",
+   "prompt": "Music notes float past a big tree trunk. Jumping up with an excited open smile, one front foot pointing to the right: DESI. Hopping: LIZARD. Far away, a small striped carousel roof"
+  },
+  {
+   "text": "They hurried past the trees. And there it was! Gold poles. Bright lights. Painted horses, going round and round. \"The carousel was singing!\" said Desi.",
+   "do": "Can you see the carousel? Point to the horses. Which one do you like best?",
+   "why": "This antique carousel came from Chicago, and the city restored it. A token costs $2. It is closed Sundays and in bad weather.",
+   "prompt": "Wide view of a big old-fashioned carousel with painted horses, gold poles and a striped roof, lights glowing. In front, small, front feet up, cheering: DESI. Beside: LIZARD"
+  },
+  {
+   "text": "A white horse went by. Then it was gone. \"Oh no!\" said Desi. \"Where did it go?\" \"Wait,\" said Lizard. They waited. And round came the white horse, back again! \"Hello!\" said Desi.",
+   "do": "Watch one horse. Bye-bye, horse! Wait for it... Hello, horse!",
+   "why": "Babies are still learning that things exist when they can't see them. A carousel is peekaboo with horses. It's also good practice for bye-bye and hello.",
+   "prompt": "A carousel turning at the left, one riderless white wooden horse on a gold pole at its edge. At the right, standing on the grass, waving at the horse: DESI. Beside, waving: LIZARD"
+  },
+  {
+   "text": "Then it was their turn. Round and round and round! \"Bye-bye, tree!\" said Desi. \"Hello, tree! Bye-bye, tree! Hello, tree!\" And the carousel sang la, la, la.",
+   "do": "Turn around together, slowly. Bye-bye, tree! Hello, tree!",
+   "why": "On the ride, stand beside Lucas with a hand on his back, or sit together on the bench.",
+   "prompt": "Riding on the back of a painted white carousel horse with a gold pole, laughing, bandana flying: DESI. Sitting on the horse's head: LIZARD. Striped canopy above, blurry green trees behind"
+  },
+  {
+   "text": "At bedtime, Desi drew it all in a little drawing book. A red church. Jumping water. And a white horse going round. \"Good night,\" said Lizard. \"I'll go away to sleep, and in the morning I'll come back.\" And in the morning, Lizard did.",
+   "do": "What did we see today? What did we hear? Let's sing the song one more time. La, la, la!",
+   "why": "\"Bye-bye, and I'll come back\" is a good thing to say when you leave the room, too. The carousel makes it easy to understand.",
+   "prompt": "Cozy starry night in a park by lantern light. A little open sketchbook, on its page a crayon drawing of a white horse. Crayons lie in the grass. Looking proudly at the page: DESI. Beside: LIZARD"
   }
  ],
- "end": "Bye-bye, carousel! La, la, la!"
+ "end": "The end. Where should we go tomorrow, Lucas?"
 }
